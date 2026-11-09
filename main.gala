@@ -4,12 +4,20 @@ import "core/core.gala";
 import "core/net.gala";
 import "core/tls.gala";
 import "core/mem.gala";
-import "core/cfunctions.gala";
-import "core/map.gala";
-import "core/io.gala";
-import "core/json.gala";
-import "core/threads.gala";
+import "core/cfunctions_posix.gala";
+import "core/map_posix.gala";
+import "core/io_posix.gala";
+import "core/json_posix.gala";
+import "core/threads_posix.gala";
 import "./http_response.gala";
+import "core/string_builder_posix.gala";
+
+fn slice_from_values(a: Allocator, data: ..$T): []T {
+    s := make_slice::<T>(len(data), a);
+    i := 0;
+    for d in data { s[i] = data; i += 1; }
+    return s;
+}
 
 running: bool = true;
 struct VoidSlice {
@@ -139,8 +147,8 @@ fn http_parse_request(data: []byte, r: ^HttpRequest, a: Allocator): bool {
 
         map_put(headers, parsed.k, parsed.v);
     }
-    body := request[:]; // rest of request
-    r^ = HttpRequest{ headers=headers, path=path, kind=request_type, body=transmute([]byte)body, a=a, };
+    rbody := request[:]; // rest of request
+    r^ = HttpRequest{ headers=headers, path=path, kind=request_type, body=transmute([]byte)rbody, a=a, };
     return true;
 }
 // Parses a header in the form "Name: Value".
@@ -317,11 +325,12 @@ fn http_serve(s: ^HttpServer): i32 {
     // A client hanging up mid-write must not kill the server.
     signal(SIGPIPE, SIG_IGN);
 
-    listener := tcp_listen(s^.port, 10);
-    if listener.fd < 0 {
+    listener_r := tcp_listen(s^.port, 10);
+    if listener_r.err.kind != NET_OK {
         println("Failed to listen on port", s^.port);
         return -1;
     }
+    listener := listener_r.sock;
 
     // Shared TLS context: certificate + private key, created once.
     tls_ctx := tls_make_context("tls/cert.pem", "tls/key.pem");
@@ -334,8 +343,12 @@ fn http_serve(s: ^HttpServer): i32 {
 
     println("Listening (https) on port", s^.port);
     while running {
-        client := tcp_accept(listener);
-
+        client_r := tcp_accept(listener);
+        if client_r.err.kind != NET_OK {
+            println("Failed to accept from client.");
+            continue;
+        }
+        client := client_r.sock;
         // TLS handshake on the accepted socket.
         conn := tls_accept(tls_ctx, client);
         if conn.ssl == 0 {
@@ -359,9 +372,10 @@ fn http_serve(s: ^HttpServer): i32 {
     return 0;
 }
 
+import "./gala_html.gala";
 
 fn main(): i32 {
-    f_home := fn(r: HttpRequest): []byte {
+    f_home_2 := fn(r: HttpRequest): []byte {
         value := "";
 
         if !map_get(r.headers, "User-Agent", &value) {
@@ -396,6 +410,19 @@ fn main(): i32 {
             "<!DOCTYPE html><html><head></head><body><h1>Hello, World!</h1><img src=\"/i\" /></body></html>",
             a = r.a,
         );
+    };
+    f_home := fn(r: HttpRequest): []byte {
+        value := "";
+        a := r.a;
+        body_container := with_attr(a, div(a, with_attr(a, h1(a, text(a, "Hello")), attr("class", "title")), para(a, text(a, "Josh")),));
+        
+
+        page := html_page(a, tag_head(a, tag_title(a, "hello from gala!")),
+                    with_attr(a, tag_body(a, body_container), attr("style", "background-color:#000; color:#eee")));
+        b := sb_make(a);
+        render(&b, page);
+        // tcp_send_all(sock, b.data[0:b.used]);
+        return http_provide_html( sb_string(&b), a = r.a,);
     };
 
     f_i := fn(r: HttpRequest): []byte {

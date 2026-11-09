@@ -1,0 +1,186 @@
+import "core/core.gala";
+import "core/mem.gala";
+import "core/string_builder_posix.gala";
+
+struct Attr {
+    name, value: string,
+}
+
+// tag == "" means a text node (text holds the content).
+struct Comp {
+    tag:        string,
+    text:       string,
+    attributes: []Attr,
+    inner:      []Comp,
+}
+
+
+// ---------- constructors ----------
+
+fn attr(name: string, value: string): Attr {
+    return Attr{name=name, value=value};
+}
+
+fn text(a: Allocator, s: string): Comp {
+    return Comp{
+        tag = "",
+        text = s,
+        attributes = make_slice::<Attr>(0, a),
+        inner = make_slice::<Comp>(0, a),
+    };
+}
+
+fn el(a: Allocator, tag: string, attrs: []Attr, kids: []Comp): Comp {
+    inner := make_slice::<Comp>(len(kids), a);
+    i := 0;
+    for c in kids {
+        inner[i] = c;
+        i += 1;
+    }
+    at := make_slice::<Attr>(len(attrs), a);
+    i = 0;
+    for x in attrs {
+        at[i] = x;
+        i += 1;
+    }
+    return Comp{tag=tag, text="", attributes=at, inner=inner};
+}
+
+// Returns a copy of c with attrs appended.
+fn with_attr(a: Allocator, c: Comp, attrs:..Attr): Comp {
+    at := make_slice::<Attr>(len(c.attributes) + len(attrs), a);
+    i := 0;
+    for x in c.attributes {
+        at[i] = x;
+        i += 1;
+    }
+    for x in attrs {
+        at[i] = x;
+        i += 1;
+    }
+    return Comp{tag=c.tag, text=c.text, attributes=at, inner=c.inner};
+}
+
+fn div(a: Allocator, contents:..Comp): Comp {
+    return el(a, "div", make_slice::<Attr>(0, a), contents);
+}
+
+fn para(a: Allocator, contents:..Comp): Comp {
+    return el(a, "p", make_slice::<Attr>(0, a), contents);
+}
+
+fn h1(a: Allocator, contents:..Comp): Comp {
+    return el(a, "h1", make_slice::<Attr>(0, a), contents);
+}
+
+fn img(a: Allocator, src: string): Comp {
+    return el(a, "img", ([1]Attr{attr("src", src)})[:], make_slice::<Comp>(0, a));
+}
+
+
+// ---------- render ----------
+
+fn html_str_eq(x: string, y: string): bool {
+    n := len(x);
+    if n != len(y) {
+        return false;
+    }
+    i: i64 = 0;
+    while i < n {
+        if x[i] != y[i] {
+            return false;
+        }
+        i += 1;
+    }
+    return true;
+}
+
+fn is_void(tag: string): bool {
+    return html_str_eq(tag, "img")
+        || html_str_eq(tag, "br")
+        || html_str_eq(tag, "hr")
+        || html_str_eq(tag, "meta")
+        || html_str_eq(tag, "link");
+}
+
+fn tag_head(a: Allocator, contents:..Comp): Comp {
+    return el(a, "head", make_slice::<Attr>(0, a), contents);
+}
+
+fn tag_body(a: Allocator, contents:..Comp): Comp {
+    return el(a, "body", make_slice::<Attr>(0, a), contents);
+}
+
+fn tag_title(a: Allocator, s: string): Comp {
+    return el(a, "title", make_slice::<Attr>(0, a), ([1]Comp{text(a, s)})[:]);
+}
+
+fn meta_charset(a: Allocator): Comp {
+    return el(a, "meta", ([1]Attr{attr("charset", "utf-8")})[:], make_slice::<Comp>(0, a));
+}
+
+// hd and bd are named to avoid shadowing head()/body().
+fn html_page(a: Allocator, hd: Comp, bd: Comp): Comp {
+    kids := make_slice::<Comp>(2, a);
+    kids[0] = hd;
+    kids[1] = bd;
+    return el(a, "html", ([1]Attr{attr("lang", "en")})[:], kids);
+}
+
+// Like render, but prefixed with the doctype. Use this for whole pages.
+fn render_page(sb: ^StringBuilder, page: Comp) {
+    sb_append(sb, "<!DOCTYPE html>");
+    render(sb, page);
+}
+
+// Escapes & < > " so text and attribute values are safe.
+fn sb_append_escaped(sb: ^StringBuilder, s: string) {
+    amp := ("&")[0];
+    lt := ("<")[0];
+    gt := (">")[0];
+    quote := ("\"")[0];
+    i: i64 = 0;
+    while i < len(s) {
+        c := s[i];
+        if c == amp {
+            sb_append(sb, "&amp;");
+        } else if c == lt {
+            sb_append(sb, "&lt;");
+        } else if c == gt {
+            sb_append(sb, "&gt;");
+        } else if c == quote {
+            sb_append(sb, "&quot;");
+        } else {
+            sb_append_byte(sb, c);
+        }
+        i += 1;
+    }
+}
+
+fn render(sb: ^StringBuilder, c: Comp) {
+    if len(c.tag) == 0 {
+        sb_append_escaped(sb, c.text);
+        return;
+    }
+    sb_append(sb, "<");
+    sb_append(sb, c.tag);
+    for x in c.attributes {
+        sb_append(sb, " ");
+        sb_append(sb, x.name);
+        sb_append(sb, "=\"");
+        sb_append_escaped(sb, x.value);
+        sb_append(sb, "\"");
+    }
+    sb_append(sb, ">");
+    if is_void(c.tag) {
+        return;
+    }
+    for k in c.inner {
+        render(sb, k);
+    }
+    sb_append(sb, "</");
+    sb_append(sb, c.tag);
+    sb_append(sb, ">");
+}
+
+
