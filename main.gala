@@ -1,5 +1,17 @@
 // main.gala
 
+@if(WINDOWS) {
+import "core/core_windows.gala";
+import "core/net_windows.gala";
+import "core/tls_windows.gala";
+import "core/mem_windows.gala";
+import "core/cfunctions_windows.gala";
+import "core/map_windows.gala";
+import "core/io_windows.gala";
+import "core/json_windows.gala";
+import "core/threads_windows.gala";
+import "core/string_builder_windows.gala";
+} else {
 import "core/core.gala";
 import "core/net.gala";
 import "core/tls.gala";
@@ -9,9 +21,10 @@ import "core/map_posix.gala";
 import "core/io_posix.gala";
 import "core/json_posix.gala";
 import "core/threads_posix.gala";
-import "./http_response.gala";
 import "core/string_builder_posix.gala";
+}
 
+import "./http_response.gala";
 fn slice_from_values(a: Allocator, data: ..$T): []T {
     s := make_slice::<T>(len(data), a);
     i := 0;
@@ -323,7 +336,7 @@ fn handle_connection(client_data: ^struct{ s: ^HttpServer, client: TcpSocket, co
 
 fn http_serve(s: ^HttpServer): i32 {
     // A client hanging up mid-write must not kill the server.
-    signal(SIGPIPE, SIG_IGN);
+    // signal(SIGPIPE, SIG_IGN);
 
     listener_r := tcp_listen(s^.port, 10);
     if listener_r.err.kind != NET_OK {

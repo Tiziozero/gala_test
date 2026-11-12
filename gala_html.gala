@@ -1,6 +1,12 @@
-import "core/core.gala";
-import "core/mem.gala";
-import "core/string_builder_posix.gala";
+@if(WINDOWS) {
+    import "core/string_builder_windows.gala";
+    import "core/core_windows.gala";
+    import "core/mem_windows.gala";
+} else {
+    import "core/string_builder_posix.gala";
+    import "core/core.gala";
+    import "core/mem.gala";
+}
 
 struct Attr {
     name, value: string,

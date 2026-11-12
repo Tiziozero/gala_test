@@ -1,7 +1,12 @@
 // http.gala
 
-import "core/core.gala";
-import "core/mem.gala";
+@if(WINDOWS) {
+import "core/core_windows.gala";
+import "core/mem_windows.gala";
+} else {
+import "core/core_posix.gala";
+import  "core/mem_posix.gala";
+}
 
 fn http_reason(status: i64): string {
     if status == 200 { return "OK"; }
