@@ -1,0 +1,621 @@
+// http.gala
+// HTTP/1.1 server: method+path routing, Response values, ctx pointer.
+// Relies on the platform imports (core, net, tls, mem, map, io, json) done before it.
+
+@if(WINDOWS) {
+import "core/core_windows.gala";
+import "core/net_windows.gala";
+import "core/tls_windows.gala";
+import "core/mem_windows.gala";
+import "core/cfunctions_windows.gala";
+import "core/map_windows.gala";
+import "core/io_windows.gala";
+import "core/json_windows.gala";
+import "core/threads_windows.gala";
+import "core/string_builder_windows.gala";
+} else {
+import "core/core.gala";
+import "core/net.gala";
+import "core/tls.gala";
+import "core/mem.gala";
+import "core/cfunctions_posix.gala";
+import "core/map_posix.gala";
+import "core/io_posix.gala";
+import "core/json_posix.gala";
+import "core/threads_posix.gala";
+import "core/string_builder_posix.gala";
+}
+MAX_HEADER_BYTES: i64 = 16384;
+MAX_BODY_BYTES: i64 = 1048576;
+
+alias Handler = fn(r: ^Request): Response;
+
+struct Request {
+    method: string,
+    path: string,
+    query: string,                     // raw, without the '?'
+    headers: ^Map::<string, string>,   // names are lowercased
+    body: []byte,
+    a: Allocator,                      // per-request arena
+    ctx: rawptr,                       // server-wide, from http_server_make
+    user: rawptr,                      // per-request slot for middleware/sessions
+}
+
+struct Response {
+    status: i64,
+    content_type: string,
+    body: []byte,
+    extra: string,                     // pre-rendered "Name: value\r\n" lines
+}
+
+struct ParsedHeader {
+    k, v: string,
+}
+
+struct HttpServer {
+    port: u16,
+    routes: Map::<string, Handler>,     // "GET /path"
+    prefixes: Map::<string, Handler>,   // "GET /static/"
+    not_found: Handler,
+    ctx: rawptr,
+}
+
+
+// ---------------------------------------------------------------------------
+// Small helpers
+// ---------------------------------------------------------------------------
+
+fn crlf(a: Allocator): string {
+    b := alloc_bytes(2, a);
+    b[0] = 13;
+    b[1] = 10;
+    return transmute(string)b;
+}
+
+fn http_lower(s: string, a: Allocator): string {
+    n := len(s);
+    if n == 0 { return ""; }
+    buf := alloc_bytes(n, a);
+    if len(buf) != n { return ""; }
+    i := 0;
+    while i < n {
+        c := s[i];
+        if c >= 65 && c <= 90 {
+            buf[i] = cast(byte)(cast(u64)c + 32);
+        } else {
+            buf[i] = c;
+        }
+        i += 1;
+    }
+    return transmute(string)buf;
+}
+
+fn http_ends_with(s: string, suffix: string): bool {
+    if len(suffix) > len(s) { return false; }
+    return str_eq(transmute(string)(s[len(s) - len(suffix):]), suffix);
+}
+
+// -1 if s is empty, too long or not all digits.
+fn http_parse_uint(s: string): i64 {
+    if len(s) == 0 || len(s) > 18 { return -1; }
+    v: i64 = 0;
+    i := 0;
+    while i < len(s) {
+        c := s[i];
+        if c < 48 || c > 57 { return -1; }
+        v = v * 10 + (cast(i64)c - 48);
+        i += 1;
+    }
+    return v;
+}
+
+// Returns everything before the first sep and advances the string.
+// No sep: returns the whole string and leaves it empty.
+fn http_take_until(s: ^string, sep: byte): string {
+    i := 0;
+    while i < len(s^) {
+        if s^[i] == sep {
+            result := transmute(string)(s^[:i]);
+            s^ = transmute(string)(s^[i + 1:]);
+            return result;
+        }
+        i += 1;
+    }
+    result := transmute(string)(s^[:i]);
+    s^ = transmute(string)(s^[i:]);
+    return result;
+}
+
+// Next CRLF-terminated line, advancing past it. "" if none (or an empty line).
+fn http_request_next_line(s: ^string): string {
+    i := 0;
+    while i + 1 < len(s^) {
+        if s^[i] == 13 && s^[i + 1] == 10 {
+            result := transmute(string)(s^[:i]);
+            s^ = transmute(string)(s^[i + 2:]);
+            return result;
+        }
+        i += 1;
+    }
+    return "";
+}
+
+// "Name: Value" -> {Name, Value}; k is "" if there is no colon.
+fn http_parse_header(s: string): ParsedHeader {
+    i := 0;
+    while i < len(s) {
+        if s[i] == 58 {
+            key := transmute(string)(s[:i]);
+            value_start := i + 1;
+            if value_start < len(s) && s[value_start] == 32 {
+                value_start += 1;
+            }
+            return ParsedHeader{key, transmute(string)(s[value_start:])};
+        }
+        i += 1;
+    }
+    return ParsedHeader{"", ""};
+}
+
+
+// ---------------------------------------------------------------------------
+// Request accessors (for handlers)
+// ---------------------------------------------------------------------------
+
+// Case-insensitive.
+fn req_header(r: ^Request, name: string, out: ^string): bool {
+    return map_get(r^.headers, http_lower(name, r^.a), out);
+}
+
+// Raw query value (no percent-decoding yet).
+fn req_query(r: ^Request, name: string, out: ^string): bool {
+    rest := r^.query;
+    while len(rest) > 0 {
+        pair := http_take_until(&rest, 38);
+        value := pair;
+        key := http_take_until(&value, 61);
+        if str_eq(key, name) {
+            out^ = value;
+            return true;
+        }
+    }
+    return false;
+}
+
+fn req_json(r: ^Request, out: ^JsonValue): bool {
+    return json_parse(transmute(string)(r^.body), out, r^.a);
+}
+
+
+// ---------------------------------------------------------------------------
+// Responses
+// ---------------------------------------------------------------------------
+
+fn res_text(body: string, status: i64 = 200): Response {
+    return Response{ status = status, content_type = "text/plain; charset=utf-8",
+                     body = transmute([]byte)(body), extra = "" };
+}
+
+fn res_html(body: string, status: i64 = 200): Response {
+    return Response{ status = status, content_type = "text/html; charset=utf-8",
+                     body = transmute([]byte)(body), extra = "" };
+}
+
+// body must already be serialized JSON.
+fn res_json(body: string, status: i64 = 200): Response {
+    return Response{ status = status, content_type = "application/json",
+                     body = transmute([]byte)(body), extra = "" };
+}
+
+fn res_header(r: ^Request, res: ^Response, name: string, value: string) {
+    a := r^.a;
+    res^.extra = aprint(a, "{}{}: {}{}", res^.extra, name, value, crlf(a));
+}
+
+fn res_redirect(r: ^Request, location: string, status: i64 = 302): Response {
+    res := res_text("", status);
+    res_header(r, &res, "Location", location);
+    return res;
+}
+
+fn http_mime(path: string): string {
+    if http_ends_with(path, ".html") { return "text/html; charset=utf-8"; }
+    if http_ends_with(path, ".css") { return "text/css; charset=utf-8"; }
+    if http_ends_with(path, ".js") { return "text/javascript; charset=utf-8"; }
+    if http_ends_with(path, ".json") { return "application/json"; }
+    if http_ends_with(path, ".txt") { return "text/plain; charset=utf-8"; }
+    if http_ends_with(path, ".png") { return "image/png"; }
+    if http_ends_with(path, ".jpg") || http_ends_with(path, ".jpeg") { return "image/jpeg"; }
+    if http_ends_with(path, ".svg") { return "image/svg+xml"; }
+    if http_ends_with(path, ".ico") { return "image/x-icon"; }
+    return "application/octet-stream";
+}
+
+// Empty content_type = guess from the extension.
+fn res_file(r: ^Request, path: string, content_type: string = ""): Response {
+    file := open_file(path, r^.a);
+    if len(file) == 0 {
+        return res_text("Not Found", 404);
+    }
+    ct := content_type;
+    if len(ct) == 0 { ct = http_mime(path); }
+    return Response{ status = 200, content_type = ct, body = file, extra = "" };
+}
+
+fn http_path_unsafe(s: string): bool {
+    i := 0;
+    while i < len(s) {
+        if s[i] == 92 || s[i] == 0 { return true; }
+        if s[i] == 46 && i + 1 < len(s) && s[i + 1] == 46 { return true; }
+        i += 1;
+    }
+    return false;
+}
+
+// Serves root/<rest of path after prefix>. Use from a prefix route.
+fn res_static(r: ^Request, root: string, prefix: string): Response {
+    path := r^.path;
+    if len(path) <= len(prefix) { return res_text("Not Found", 404); }
+    rest := transmute(string)(path[len(prefix):]);
+    if http_path_unsafe(rest) { return res_text("Forbidden", 403); }
+    return res_file(r, aprint(r^.a, "{}/{}", root, rest));
+}
+
+fn http_reason(status: i64): string {
+    if status == 200 { return "OK"; }
+    if status == 201 { return "Created"; }
+    if status == 204 { return "No Content"; }
+    if status == 301 { return "Moved Permanently"; }
+    if status == 302 { return "Found"; }
+    if status == 303 { return "See Other"; }
+    if status == 304 { return "Not Modified"; }
+    if status == 400 { return "Bad Request"; }
+    if status == 401 { return "Unauthorized"; }
+    if status == 403 { return "Forbidden"; }
+    if status == 404 { return "Not Found"; }
+    if status == 405 { return "Method Not Allowed"; }
+    if status == 413 { return "Payload Too Large"; }
+    if status == 431 { return "Request Header Fields Too Large"; }
+    if status == 500 { return "Internal Server Error"; }
+    if status == 501 { return "Not Implemented"; }
+    return "Unknown";
+}
+
+// Head is built with aprint, so it is capped at 4096 bytes.
+fn http_serialize(a: Allocator, res: Response): []byte {
+    nl := crlf(a);
+    status_line := aprint(a, "HTTP/1.1 {} {}", res.status, http_reason(res.status));
+    head := aprint(a, "{}{}Content-Type: {}{}Content-Length: {}{}Connection: close{}{}{}",
+                   status_line, nl, res.content_type, nl, len(res.body), nl, nl, res.extra, nl);
+
+    hn := len(head);
+    bn := len(res.body);
+    out := alloc_bytes(hn + bn, a);
+    if len(out) != hn + bn { return out; }
+
+    mem_copy(cast(rawptr)raw_data(out), cast(rawptr)str_data(head), cast(u64)hn);
+    if bn > 0 {
+        mem_copy(ptr_add(cast(rawptr)raw_data(out), cast(u64)hn),
+                 cast(rawptr)raw_data(res.body), cast(u64)bn);
+    }
+    return out;
+}
+
+
+// ---------------------------------------------------------------------------
+// Request parsing
+// ---------------------------------------------------------------------------
+
+// Parses the request line and headers. `head` ends at the blank line.
+fn http_parse_head(head: []byte, r: ^Request, a: Allocator): bool {
+    request := transmute(string)head;
+
+    request_line := http_request_next_line(&request);
+    if len(request_line) == 0 { return false; }
+
+    parts := request_line;
+    method := http_take_until(&parts, 32);
+    target := http_take_until(&parts, 32);
+    version := http_take_until(&parts, 32);
+    if len(method) == 0 || len(target) == 0 || len(version) == 0 { return false; }
+
+    rest := target;
+    path := http_take_until(&rest, 63);
+    query := rest;
+
+    headers := new::<Map::<string, string>>(a);
+    headers^ = map_make::<string, string>(128, hash_str, eq_str, a);
+
+    while true {
+        line := http_request_next_line(&request);
+        if len(line) == 0 { break; }
+
+        parsed := http_parse_header(line);
+        if len(parsed.k) == 0 { return false; }
+        map_put(headers, http_lower(parsed.k, a), parsed.v);
+    }
+
+    r^ = Request{ method = method, path = path, query = query, headers = headers,
+                  body = ([0]byte{})[:], a = a, ctx = 0, user = 0, };
+    return true;
+}
+
+// Index of the "\r\n\r\n" that ends the headers, or -1.
+fn http_find_header_end(b: []byte, start: i64, limit: i64): i64 {
+    i := start;
+    while i + 3 < limit {
+        if b[i] == 13 && b[i + 1] == 10 && b[i + 2] == 13 && b[i + 3] == 10 {
+            return i;
+        }
+        i += 1;
+    }
+    return -1;
+}
+
+
+// ---------------------------------------------------------------------------
+// Connection abstraction: one handler serves both plain TCP and TLS.
+// ---------------------------------------------------------------------------
+
+struct ConnData {
+    s: ^HttpServer,
+    client: TcpSocket,
+    conn: TlsConn,   // only valid when secure == true
+    secure: bool,
+}
+
+// Bytes read, <= 0 on failure/close (for both plain and TLS).
+fn conn_recv(c: ^ConnData, buf: []byte): i64 {
+    if c^.secure {
+        return tls_recv(c^.conn, buf);
+    }
+    r := tcp_recv(c^.client, buf);
+    if !net_ok(r.err) {
+        return -1;
+    }
+    return r.n;
+}
+
+fn conn_send(c: ^ConnData, data: []byte) {
+    if c^.secure {
+        tls_send(c^.conn, data);
+        return;
+    }
+    err := tcp_send_all(c^.client, data);
+    if !net_ok(err) {
+        println("Failed to send response, error kind:", err.kind);
+    }
+}
+
+fn conn_close(c: ^ConnData) {
+    if c^.secure {
+        tls_close(c^.conn);
+    }
+    tcp_shutdown(c^.client, SHUT_RDWR);
+    tcp_close(c^.client);
+}
+
+// Reads one whole request (headers + Content-Length body) into `req`.
+// Returns 0 on success, -1 to just close, or an HTTP status to reply with.
+fn http_read_request(c: ^ConnData, a: Allocator, req: ^Request): i64 {
+    buf := alloc_bytes(MAX_HEADER_BYTES, a);
+    got: i64 = 0;
+    head_end: i64 = -1;
+
+    while head_end < 0 {
+        if got >= MAX_HEADER_BYTES { return 431; }
+        m := conn_recv(c, buf[got:]);
+        if m <= 0 { return -1; }
+        start := got - 3;
+        if start < 0 { start = 0; }
+        got += m;
+        head_end = http_find_header_end(buf, start, got);
+    }
+
+    head_len := head_end + 4;
+    if !http_parse_head(buf[:head_len], req, a) { return 400; }
+
+    te := "";
+    if map_get(req^.headers, "transfer-encoding", &te) { return 501; }
+
+    cl := "";
+    if !map_get(req^.headers, "content-length", &cl) { return 0; }
+    want := http_parse_uint(cl);
+    if want < 0 { return 400; }
+    if want > MAX_BODY_BYTES { return 413; }
+    if want == 0 { return 0; }
+
+    body := alloc_bytes(want, a);
+    have := got - head_len;
+    if have > want { have = want; }
+    if have > 0 {
+        mem_copy(cast(rawptr)raw_data(body), cast(rawptr)raw_data(buf[head_len:]), cast(u64)have);
+    }
+    while have < want {
+        m := conn_recv(c, body[have:]);
+        if m <= 0 { return -1; }
+        have += m;
+    }
+    req^.body = body;
+    return 0;
+}
+
+
+// ---------------------------------------------------------------------------
+// Server / routing
+// ---------------------------------------------------------------------------
+
+fn http_default_not_found(r: ^Request): Response {
+    return res_text("Not Found", 404);
+}
+
+fn http_server_make(port: u16, ctx: rawptr): HttpServer {
+    return HttpServer{
+        port = port,
+        routes = map_make::<string, Handler>(64, hash_str, eq_str, heap_allocator()),
+        prefixes = map_make::<string, Handler>(16, hash_str, eq_str, heap_allocator()),
+        not_found = http_default_not_found,
+        ctx = ctx,
+    };
+}
+
+fn http_server_free(s: ^HttpServer) {
+    map_free(&s^.routes);
+    map_free(&s^.prefixes);
+}
+
+// Keys live as long as the server (heap, never freed).
+fn http_route(s: ^HttpServer, method: string, path: string, h: Handler) {
+    key := aprint(heap_allocator(), "{} {}", method, path);
+    map_put(&s^.routes, key, h);
+}
+
+fn http_get(s: ^HttpServer, path: string, h: Handler) {
+    http_route(s, "GET", path, h);
+}
+
+fn http_post(s: ^HttpServer, path: string, h: Handler) {
+    http_route(s, "POST", path, h);
+}
+
+// Matches any path starting with `prefix` (which should end in '/').
+fn http_route_prefix(s: ^HttpServer, method: string, prefix: string, h: Handler) {
+    key := aprint(heap_allocator(), "{} {}", method, prefix);
+    map_put(&s^.prefixes, key, h);
+}
+
+// Exact route first, then the longest matching prefix. Leaves *out alone if none.
+fn http_find_handler(s: ^HttpServer, req: ^Request, out: ^Handler): bool {
+    key := aprint(req^.a, "{} {}", req^.method, req^.path);
+    if map_get(&s^.routes, key, out) { return true; }
+
+    i := len(req^.path);
+    while i > 0 {
+        if req^.path[i - 1] == 47 {
+            prefix := transmute(string)(req^.path[:i]);
+            pkey := aprint(req^.a, "{} {}", req^.method, prefix);
+            if map_get(&s^.prefixes, pkey, out) { return true; }
+        }
+        i -= 1;
+    }
+    return false;
+}
+
+fn handle_connection(c: ^ConnData) {
+    s := c^.s;
+
+    arena := arena_make(1024 * 1024 * 16, heap_allocator());
+    allocator := arena_allocator(&arena);
+
+    req := Request{ method = "", path = "", query = "", headers = 0,
+                    body = ([0]byte{})[:], a = allocator, ctx = 0, user = 0, };
+
+    status := http_read_request(c, allocator, &req);
+    if status != 0 {
+        if status > 0 {
+            conn_send(c, http_serialize(allocator, res_text(http_reason(status), status)));
+        }
+        arena_destroy(&arena);
+        conn_close(c);
+        free(cast(rawptr)c);
+        return;
+    }
+    req.ctx = s^.ctx;
+
+    h: Handler = s^.not_found;
+    http_find_handler(s, &req, &h);
+    res := h(&req);
+    println(req.method, req.path, res.status);
+
+    conn_send(c, http_serialize(allocator, res));
+
+    arena_destroy(&arena);
+    conn_close(c);
+    free(cast(rawptr)c);
+}
+
+// Allocates the per-connection data and starts a detached handler thread.
+fn http_spawn_connection(s: ^HttpServer, client: TcpSocket, conn: TlsConn, secure: bool) {
+    c := new::<ConnData>(heap_allocator());
+    c^.s = s;
+    c^.client = client;
+    c^.conn = conn;
+    c^.secure = secure;
+    th := thread_spawn(handle_connection, c);
+    thread_detach(th);
+}
+
+running: bool = true;
+
+// Plain HTTP server.
+fn serve_http(s: ^HttpServer): i32 {
+    // signal(SIGPIPE, SIG_IGN);
+
+    listener_r := tcp_listen(s^.port, 10);
+    if listener_r.err.kind != NET_OK {
+        println("Failed to listen on port", s^.port);
+        return -1;
+    }
+    listener := listener_r.sock;
+
+    println("Listening (http) on port", s^.port);
+    while running {
+        client_r := tcp_accept(listener);
+        if client_r.err.kind != NET_OK {
+            println("Failed to accept from client.");
+            continue;
+        }
+        client := client_r.sock;
+
+        unused := TlsConn{ 0, { 0 } };
+        http_spawn_connection(s, client, unused, false);
+    }
+
+    println("Shutting down.");
+    tcp_close(listener);
+    return 0;
+}
+
+// HTTPS server: cert / key are PEM file paths.
+fn serve_https(s: ^HttpServer, cert: string, key: string): i32 {
+    // signal(SIGPIPE, SIG_IGN);
+
+    listener_r := tcp_listen(s^.port, 10);
+    if listener_r.err.kind != NET_OK {
+        println("Failed to listen on port", s^.port);
+        return -1;
+    }
+    listener := listener_r.sock;
+
+    tls_ctx := tls_make_context(cert, key);
+    if tls_ctx == 0 {
+        println("Failed to set up TLS (check cert / key paths):", cert, key);
+        tcp_close(listener);
+        return -1;
+    }
+
+    println("Listening (https) on port", s^.port);
+    while running {
+        client_r := tcp_accept(listener);
+        if client_r.err.kind != NET_OK {
+            println("Failed to accept from client.");
+            continue;
+        }
+        client := client_r.sock;
+
+        conn := tls_accept(tls_ctx, client);
+        if conn.ssl == 0 {
+            println("TLS handshake failed.");
+            tcp_shutdown(client, SHUT_RDWR);
+            tcp_close(client);
+            continue;
+        }
+
+        http_spawn_connection(s, client, conn, true);
+    }
+
+    println("Shutting down.");
+    SSL_CTX_free(tls_ctx);
+    tcp_close(listener);
+    return 0;
+}

@@ -23,16 +23,21 @@ import "core/json_posix.gala";
 import "core/threads_posix.gala";
 import "core/string_builder_posix.gala";
 }
+BG_COLOR :: "bg-black"
+TEXT_COLOR :: "text-white"
+ACCENT_COLOR :: "pink-300"
 
-import "./http_response.gala";
+import "./http.gala";
+import "./gala_html.gala";
+
+// Kept in case gala_html uses them; delete if nothing complains.
 fn slice_from_values(a: Allocator, data: ..$T): []T {
     s := make_slice::<T>(len(data), a);
     i := 0;
-    for d in data { s[i] = data; i += 1; }
+    for d in data { s[i] = d; i += 1; }
     return s;
 }
 
-running: bool = true;
 struct VoidSlice {
     p: rawptr,
     size: u64,
@@ -43,428 +48,96 @@ fn slice_from_ptr(p: rawptr, size: u64): []void {
 }
 
 
-fn stringcmp(a: string, b: string): bool {
-    if len(a) != len(b) { return false; }
-    i := 0;
-    while i < len(a) {
-        if a[i] != b[i] {
-            return false;
-        }
-        i += 1;
-    }
-    return true;
+af :: aprint
+fn pink_button(a: Allocator, t: string, onclick: Comp): Comp {
+    return with_attr(a, button(a, span(a, text(a, t)), onclick=onclick),
+            class(a, af(a, "border-{}", ACCENT_COLOR),
+            "px-4", "py-1", "border", "rounded-xl", "min-h-8", "min-w-24",
+            "flex", "items-center", "justify-center"))
 }
 
 
-struct HttpRequest {
-    headers: ^Map(string, string),
-    path: string,
-    kind: string,
-    body: []byte,
-    a: Allocator,
+// Shared app state, reached from handlers through r^.ctx.
+// NOTE: handlers run on separate threads; guard this once it matters.
+struct AppState {
+    hits: i64,
 }
 
-struct ParsedHeader {
-    k, v: string,
+fn handle_home(r: ^Request): Response {
+    a := r^.a;
+    body_container := with_attr(a,
+        div(a, with_attr(a, h1(a, text(a, "Hello")), class(a, "text-4xl")),
+            para(a, text(a, "Josh")),
+            pink_button(a, "Hello, World!", action(a, "console.log('hello')")),
+        ), class(a, "bg-black", "m-0", "p-2"));
+
+    head := tag_head(a, tag_title(a, "hello from gala!"),
+        tag_script(a, "https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"))
+
+    body := with_attr(a, tag_body(a, body_container),
+                        class(a, "bg-black", "text-white"),
+                        style(a, "font-family",
+                                "\"Cascadia Code\", monospace",))
+    page := html_page(a, head, body);
+    b := sb_make(a);
+    render(&b, page);
+    return res_html(sb_string(&b));
 }
 
-
-// Returns everything before the first separator and advances the string.
-// If no separator exists, returns the entire string and leaves it empty.
-fn http_take_until(s: ^string, sep: byte): string {
-    i := 0;
-
-    while i < len(s^) {
-        if s^[i] == sep {
-            result := transmute(string)(s^[:i]);
-            s^ = transmute(string)(s^[i + 1:]);
-            return result;
-        }
-
-        i += 1;
-    }
-
-    result := transmute(string)(s^[:i]);
-    s^ = transmute(string)(s^[i:]);
-
-    return result;
+fn handle_image(r: ^Request): Response {
+    return res_file(r, "./apple.png");
 }
 
+fn handle_hits(r: ^Request): Response {
+    st := transmute(^AppState)r^.ctx;
+    st^.hits += 1;
+    return res_text(aprint(r^.a, "hits: {}", st^.hits));
+}
 
-// Returns the next CRLF-terminated line and advances past it.
-// Returns an empty string when no complete line is available.
-fn http_request_next_line(s: ^string): string {
-    i := 0;
-
-    while i + 1 < len(s^) {
-        if s^[i] == 13 && s^[i + 1] == 10 {
-            result := transmute(string)(s^[:i]);
-            s^ = transmute(string)(s^[i + 2:]);
-            return result;
-        }
-
-        i += 1;
+// POST /echo with {"value": 123}; also reads ?name=... if present.
+fn handle_echo(r: ^Request): Response {
+    name := "";
+    if req_query(r, "name", &name) {
+        println("name:", name);
     }
 
-    return "";
-}
-
-
-struct HttpServer {
-    port: u16,
-    handlers: Map(string, RequestHandler),
-}
-
-fn http_parse_request(data: []byte, r: ^HttpRequest, a: Allocator): bool {
-    request := transmute(string)data;
-    whole_request := request;
-
-    // Parse the request line.
-    request_line := http_request_next_line(&request);
-
-    if len(request_line) == 0 {
-        println("Invalid request line:", whole_request);
-        return false;
+    json := JsonValue{0, "", 0, 0};
+    if !req_json(r, &json) {
+        return res_text("Invalid JSON", 400);
     }
-
-    request_parts := request_line;
-
-    request_type := http_take_until(&request_parts, 32);
-    path := http_take_until(&request_parts, 32);
-    version := http_take_until(&request_parts, 32);
-
-    if len(request_type) == 0 || len(path) == 0 || len(version) == 0 {
-        println("Malformed request line:", whole_request);
-        return false;
+    if !map_get_m(json.obj^, "value", &json) {
+        return res_text("Missing value", 400);
     }
-
-
-    headers := cast(^Map(string,string))alloc(size_of(Map(string, string)), a=a);
-    headers^ = map_make::<string,string>(128, hash_str, eq_str, a);
-
-
-    // Parse headers until the empty line separating headers and body.
-    while true {
-        header_line := http_request_next_line(&request);
-
-        if len(header_line) == 0 {
-            break;
-        }
-
-        parsed := http_parse_header(header_line);
-
-        if len(parsed.k) == 0 {
-            println("Malformed header:", header_line);
-            return false;
-        }
-
-        map_put(headers, parsed.k, parsed.v);
-    }
-    rbody := request[:]; // rest of request
-    r^ = HttpRequest{ headers=headers, path=path, kind=request_type, body=transmute([]byte)rbody, a=a, };
-    return true;
-}
-// Parses a header in the form "Name: Value".
-fn http_parse_header(s: string): ParsedHeader {
-    i := 0;
-
-    while i < len(s) {
-        if s[i] == (":")[0] {
-            key := transmute(string)(s[:i]);
-
-            value_start := i + 1;
-            if value_start < len(s) && s[value_start] == 32 {
-                value_start += 1;
-            }
-
-            value := transmute(string)(s[value_start:]);
-
-            return ParsedHeader{key, value};
-        }
-
-        i += 1;
-    }
-
-    return ParsedHeader{"", ""};
+    println("Value:", json.num);
+    return res_text("ok");
 }
 
-// Register a route.
-fn http_register_handler(
-    handlers: ^Map(string, RequestHandler),
-    path: string,
-    handler: RequestHandler,
-) {
-    map_put(handlers, path, handler);
+fn handle_static(r: ^Request): Response {
+    return res_static(r, "./static", "/static/");
 }
 
-
-// Parse the request body as JSON.
-// Returns false if parsing fails.
-fn http_parse_json_body(r: HttpRequest, out: ^JsonValue): bool {
-    return json_parse(transmute(string)(r.body), out, r.a);
+// Debug only: remove before exposing the server publicly.
+fn handle_quit(r: ^Request): Response {
+    running = false;
+    println("shutting down.");
+    return res_text("Shutting down");
 }
-
-
-// Return a text response.
-fn http_provide_text(
-    body: string,
-    status: i64 = 200,
-    a: Allocator = base_allocator,
-): []byte {
-    return make_http_response(
-        transmute([]byte)(body),
-        status = status,
-        a = a,
-        content_type = "text/plain; charset=utf-8",
-    );
-}
-
-
-// Return an HTML response.
-fn http_provide_html(
-    body: string,
-    status: i64 = 200,
-    a: Allocator = base_allocator,
-): []byte {
-    return make_http_response(
-        transmute([]byte)(body),
-        status = status,
-        a = a,
-        content_type = "text/html; charset=utf-8",
-    );
-}
-
-
-// Read a file and return it as a response.
-// An empty file is treated as a read failure, matching the existing code.
-fn http_provide_file(
-    path: string,
-    content_type: string,
-    a: Allocator,
-): []byte {
-    file := open_file(path, a);
-
-    if len(file) == 0 {
-        println("Failed to open file:", path);
-
-        return http_provide_text(
-            "Failed to open file",
-            status = 500,
-            a = a,
-        );
-    }
-
-    return make_http_response(
-        file,
-        status = 200,
-        a = a,
-        content_type = content_type,
-    );
-}
-
-
-// Convenience wrapper for images.
-fn http_provide_image(path: string, content_type: string, a: Allocator): []byte {
-    return http_provide_file(path, content_type, a);
-}
-
-
-alias RequestHandler = fn(r: HttpRequest): []byte;
-
-
-fn handle_connection(client_data: ^struct{ s: ^HttpServer, client: TcpSocket, conn: TlsConn}) {
-    println("spawn");
-
-    data := [1024*8]byte{};
-    conn := client_data^.conn;
-    client := client_data^.client;
-    s := client_data^.s;
-    n := tls_recv(conn, data[:]);
-    if n <= 0 {
-        println("Failed to receive request from client.");
-        tls_close(conn);
-        tcp_shutdown(client, SHUT_RDWR);
-        tcp_close(client);
-        return;
-    }
-
-    // Allocate memory for this request.
-    arena := arena_make(1024 * 1024 * 16);
-    allocator := arena_allocator(&arena);
-    request := HttpRequest{ headers = 0, path = "", kind = "", body = ([0]byte{})[:], a = allocator, };
-
-    // Only parse the n bytes actually received, not the whole 8 KB buffer.
-    if !http_parse_request(data[:n], &request, allocator) {
-        println("Failed to parse http request.");
-        arena_destroy(&arena);
-
-        tls_close(conn);
-        tcp_shutdown(client, SHUT_RDWR);
-        tcp_close(client);
-        return;
-    }
-
-
-    f: RequestHandler = fn(r: HttpRequest):[]byte { return ([0]byte{})[:]; };
-    if !map_get(&s^.handlers, request.path, &f) {
-        println("No handler registered for path:", request.path);
-
-        response := make_http_response(
-            transmute([]byte)("Not Found")[:],
-            status = 404,
-            a = arena_allocator(&arena),
-            content_type = "text/plain; charset=utf-8",
-        );
-        tls_send(conn, response);
-
-    } else {
-        r := f(request);
-        tls_send(conn, r);
-    }
-
-    arena_destroy(&arena);
-
-    tls_close(conn);
-    tcp_shutdown(client, SHUT_RDWR);
-    tcp_close(client);
-    sleep_ms(1000*3);
-    free(cast(rawptr)client_data);
-
-
-    println("end");
-}
-
-fn http_serve(s: ^HttpServer): i32 {
-    // A client hanging up mid-write must not kill the server.
-    // signal(SIGPIPE, SIG_IGN);
-
-    listener_r := tcp_listen(s^.port, 10);
-    if listener_r.err.kind != NET_OK {
-        println("Failed to listen on port", s^.port);
-        return -1;
-    }
-    listener := listener_r.sock;
-
-    // Shared TLS context: certificate + private key, created once.
-    tls_ctx := tls_make_context("tls/cert.pem", "tls/key.pem");
-    if tls_ctx == 0 {
-        println("Failed to set up TLS (check cert.pem / key.pem).");
-        tcp_close(listener);
-        return -1;
-    }
-
-
-    println("Listening (https) on port", s^.port);
-    while running {
-        client_r := tcp_accept(listener);
-        if client_r.err.kind != NET_OK {
-            println("Failed to accept from client.");
-            continue;
-        }
-        client := client_r.sock;
-        // TLS handshake on the accepted socket.
-        conn := tls_accept(tls_ctx, client);
-        if conn.ssl == 0 {
-            println("TLS handshake failed.");
-            tcp_shutdown(client, SHUT_RDWR);
-            tcp_close(client);
-            continue;
-        }
-
-        c := new::<struct{ s: ^HttpServer, client: TcpSocket, conn: TlsConn}>();
-        c^.client = client;
-        c^.conn = conn;
-        c^.s = s;
-        th := thread_spawn(handle_connection, c);
-        thread_detach(th);
-    }
-
-    println("Shutting down.");
-    SSL_CTX_free(tls_ctx);
-    tcp_close(listener);
-    return 0;
-}
-
-import "./gala_html.gala";
 
 fn main(): i32 {
-    f_home_2 := fn(r: HttpRequest): []byte {
-        value := "";
+    state := AppState{ hits = 0 };
+    s := http_server_make(25565, cast(rawptr)(&state));
 
-        if !map_get(r.headers, "User-Agent", &value) {
-            println("Failed to get User-Agent header.");
-        }
+    http_get(&s, "/", handle_home);
+    http_get(&s, "/i", handle_image);
+    http_get(&s, "/hits", handle_hits);
+    http_post(&s, "/echo", handle_echo);
+    http_get(&s, "/quit", handle_quit);
+    http_route_prefix(&s, "GET", "/static/", handle_static);
 
-        if map_get(r.headers, "Content-Type", &value) {
-            if stringcmp(value, "application/json") {
-                json := JsonValue{0, "", 0, 0};
+    // Pick one:
+    c := serve_http(&s);
+    // c := serve_https(&s, "tls/cert.pem", "tls/key.pem");
 
-                if !http_parse_json_body(r, &json) {
-                    return http_provide_text(
-                        "Invalid JSON",
-                        status = 400,
-                        a = r.a,
-                    );
-                }
-
-                if !map_get_m(json.obj^, "value", &json) {
-                    return http_provide_text(
-                        "Missing value",
-                        status = 400,
-                        a = r.a,
-                    );
-                }
-
-                println("Value:", json.num);
-            }
-        }
-
-        return http_provide_html(
-            "<!DOCTYPE html><html><head></head><body><h1>Hello, World!</h1><img src=\"/i\" /></body></html>",
-            a = r.a,
-        );
-    };
-    f_home := fn(r: HttpRequest): []byte {
-        value := "";
-        a := r.a;
-        body_container := with_attr(a, div(a, with_attr(a, h1(a, text(a, "Hello")), attr("class", "title")), para(a, text(a, "Josh")),));
-        
-
-        page := html_page(a, tag_head(a, tag_title(a, "hello from gala!")),
-                    with_attr(a, tag_body(a, body_container), attr("style", "background-color:#000; color:#eee")));
-        b := sb_make(a);
-        render(&b, page);
-        // tcp_send_all(sock, b.data[0:b.used]);
-        return http_provide_html( sb_string(&b), a = r.a,);
-    };
-
-    f_i := fn(r: HttpRequest): []byte {
-        return http_provide_image(
-            "./apple.png",
-            "image/png",
-            r.a,
-        );
-    };
-
-    // Debug only: remove before exposing the server publicly.
-    f_quit := fn(r: HttpRequest): []byte {
-        running = false;
-        println("shutting down.");
-        return http_provide_text("Shutting down", a = r.a);
-    };
-
-    handlers := map_make::<string, RequestHandler>(
-        10,
-        hash_str,
-        eq_str,
-    );
-
-    http_register_handler(&handlers, "/", f_home);
-    http_register_handler(&handlers, "/i", f_i);
-    http_register_handler(&handlers, "/quit", f_quit);
-
-    s := HttpServer{port = 25565, handlers = handlers};
-    c := http_serve(&s);
-    map_free(&handlers);
+    http_server_free(&s);
     return c;
 }

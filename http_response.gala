@@ -1,4 +1,4 @@
-// http.gala
+// http_response.gala
 
 @if(WINDOWS) {
 import "core/core_windows.gala";
@@ -77,7 +77,7 @@ fn http_put_crlf(buf: []byte, pos: i64): i64 {
 // Free with free_bytes(resp, a).
 //   resp := make_http_response(("Hello")[:]);
 //   resp := make_http_response(body, 404, a = arena_allocator(&arena));
-fn make_http_response(body: []byte, status := 200, content_type := "text/plain; charset=utf-8", a: Allocator = base_allocator): []byte {
+fn make_http_response(a: Allocator, body: []byte, status := 200, content_type := "text/plain; charset=utf-8"): []byte {
     reason := http_reason(status);
 
     total := len("HTTP/1.1 ") + http_digits(status) + 1 + len(reason) + 2;

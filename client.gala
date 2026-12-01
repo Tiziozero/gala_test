@@ -1,0 +1,25 @@
+import "core/mem.gala"
+import "core/core.gala"
+import "./http_client.gala"
+import "core/args.gala"
+fn main(): int {
+    arena := arena_make(1024 * 1024 * 16, heap_allocator());
+    a := arena_allocator(&arena);
+
+    args := get_gala_args(a)
+    path := "https://localhost:25565/"
+    if len(args) > 1 {
+        path = args[1]
+    }
+
+    resp := http_get(a, path, max_redirects = 5);
+    if !resp.ok {
+        println("request failed:", resp.err);
+        return 1;
+    }
+    println("status:", resp.status, resp.reason);
+        println(transmute(string)resp.body);
+
+    arena_destroy(&arena);
+    return 0;
+}

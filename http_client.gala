@@ -1,0 +1,692 @@
+// http_client.gala
+// Minimal HTTP/1.1 client (http + https), a bit like curl.
+//
+// Assumed net/tls API (rename to match your libs):
+//   tcp_connect(host: string, port: u16)  same result shape as tcp_listen (.err.kind, .sock)
+//   tcp_send(sock, []byte), tcp_recv(sock, []byte): int
+//   tls_make_client_context(), tls_connect(ctx, sock, host): TlsConn (.ssl == 0 on failure)
+
+@if(WINDOWS) {
+import "core/core_windows.gala";
+import "core/net_windows.gala";
+import "core/tls_windows.gala";
+import "core/mem_windows.gala";
+import "core/map_windows.gala";
+} else {
+import "core/core.gala";
+import "core/net.gala";
+import "core/tls.gala";
+import "core/mem.gala";
+import "core/map_posix.gala";
+}
+
+// Responses bigger than this are rejected (64 MB).
+hc_max_response: i64 = 67108864;
+
+struct Url {
+    https: bool,
+    host: string,
+    port: u16,
+    path: string,
+}
+
+struct ClientHeader {
+    k, v: string,
+}
+
+struct HttpClientResponse {
+    ok: bool,
+    err: string,
+    status: i64,
+    reason: string,
+    headers: ^Map::<string, string>, // keys are lowercased
+    body: []byte,
+}
+
+struct HttpConn {
+    https: bool,
+    sock: TcpSocket,
+    tls: TlsConn,
+}
+
+// Growable byte buffer. Old blocks are never freed, so use an arena.
+struct ByteBuf {
+    data: []byte,
+    n: i64,
+    a: Allocator,
+    failed: bool,
+}
+
+
+// ---------------------------------------------------------------- ByteBuf
+
+fn bb_make(a: Allocator, capacity: i64): ByteBuf {
+    return ByteBuf{ data = alloc_bytes(capacity, a), n = 0, a = a, failed = false };
+}
+
+fn bb_reserve(b: ^ByteBuf, extra: i64): bool {
+    if b^.failed { return false; }
+
+    need := b^.n + extra;
+    capacity := len(b^.data);
+    if need <= capacity { return true; }
+
+    newcap := capacity * 2;
+    if newcap < 4096 { newcap = 4096; }
+    while newcap < need { newcap = newcap * 2; }
+
+    bigger := alloc_bytes(newcap, b^.a);
+    if len(bigger) == 0 {
+        b^.failed = true;
+        return false;
+    }
+
+    if b^.n > 0 {
+        old := b^.data;
+        mem_copy(transmute(rawptr)&bigger[0], transmute(rawptr)&old[0], cast(u64)(b^.n));
+    }
+    b^.data = bigger;
+    return true;
+}
+
+fn bb_put_byte(b: ^ByteBuf, v: byte) {
+    if !bb_reserve(b, 1) { return; }
+    d := b^.data;
+    d[b^.n] = v;
+    b^.n += 1;
+}
+
+fn bb_crlf(b: ^ByteBuf) {
+    bb_put_byte(b, 13);
+    bb_put_byte(b, 10);
+}
+
+fn bb_put_str(b: ^ByteBuf, s: string) {
+    count := len(s);
+    if count == 0 { return; }
+    if !bb_reserve(b, count) { return; }
+    d := b^.data;
+    mem_copy(transmute(rawptr)&d[b^.n], transmute(rawptr)&s[0], cast(u64)count);
+    b^.n += count;
+}
+
+fn bb_put_bytes(b: ^ByteBuf, src: []byte) {
+    count := len(src);
+    if count == 0 { return; }
+    if !bb_reserve(b, count) { return; }
+    d := b^.data;
+    mem_copy(transmute(rawptr)&d[b^.n], transmute(rawptr)&src[0], cast(u64)count);
+    b^.n += count;
+}
+
+fn hc_digits(v: i64): i64 {
+    x := v;
+    count := 1;
+    while x >= 10 {
+        x = x / 10;
+        count += 1;
+    }
+    return count;
+}
+
+fn bb_put_int(b: ^ByteBuf, v: i64) {
+    digits := hc_digits(v);
+    if !bb_reserve(b, digits) { return; }
+    d := b^.data;
+    x := v;
+    i := digits - 1;
+    while i >= 0 {
+        d[b^.n + i] = cast(byte)(48 + x % 10);
+        x = x / 10;
+        i -= 1;
+    }
+    b^.n += digits;
+}
+
+// The filled part of the buffer.
+fn bb_bytes(b: ^ByteBuf): []byte {
+    d := b^.data;
+    return d[:b^.n];
+}
+
+
+// ---------------------------------------------------------------- strings
+
+fn hc_lc(c: byte): byte {
+    if c >= 65 && c <= 90 { return cast(byte)(c + 32); }
+    return c;
+}
+
+fn hc_lower(a: Allocator, s: string): string {
+    count := len(s);
+    if count == 0 { return ""; }
+    out := alloc_bytes(count, a);
+    if len(out) == 0 { return ""; }
+    i := 0;
+    while i < count {
+        out[i] = hc_lc(s[i]);
+        i += 1;
+    }
+    return transmute(string)out;
+}
+
+fn hc_eq_ci(x: string, y: string): bool {
+    if len(x) != len(y) { return false; }
+    i := 0;
+    while i < len(x) {
+        if hc_lc(x[i]) != hc_lc(y[i]) { return false; }
+        i += 1;
+    }
+    return true;
+}
+
+fn hc_has_prefix(s: string, p: string): bool {
+    if len(s) < len(p) { return false; }
+    i := 0;
+    while i < len(p) {
+        if s[i] != p[i] { return false; }
+        i += 1;
+    }
+    return true;
+}
+
+fn hc_contains_ci(hay: string, needle: string): bool {
+    if len(needle) > len(hay) { return false; }
+    i := 0;
+    while i + len(needle) <= len(hay) {
+        j := 0;
+        while j < len(needle) && hc_lc(hay[i + j]) == hc_lc(needle[j]) {
+            j += 1;
+        }
+        if j == len(needle) { return true; }
+        i += 1;
+    }
+    return false;
+}
+
+fn hc_index_of(s: string, ch: byte): i64 {
+    i := 0;
+    while i < len(s) {
+        if s[i] == ch { return i; }
+        i += 1;
+    }
+    return -1;
+}
+
+fn hc_trim(s: string): string {
+    first := 0;
+    last := len(s);
+    while first < last && (s[first] == 32 || s[first] == 9) { first += 1; }
+    while last > first && (s[last - 1] == 32 || s[last - 1] == 9 || s[last - 1] == 13) { last -= 1; }
+    rest := transmute(string)(s[first:]);
+    return transmute(string)(rest[:last - first]);
+}
+
+fn hc_digit(c: byte): i64 {
+    if c >= 48 && c <= 57 { return cast(i64)(c) - 48; }
+    if c >= 97 && c <= 102 { return cast(i64)(c) - 87; }
+    if c >= 65 && c <= 70 { return cast(i64)(c) - 55; }
+    return -1;
+}
+
+// Returns -1 on empty or invalid input.
+fn hc_parse_int(s: string, base: i64): i64 {
+    if len(s) == 0 { return -1; }
+    v := 0;
+    i := 0;
+    while i < len(s) {
+        d := hc_digit(s[i]);
+        if d < 0 || d >= base { return -1; }
+        v = v * base + d;
+        i += 1;
+    }
+    return v;
+}
+
+// Everything before the first sep; advances the string past it.
+fn hc_take_until(s: ^string, sep: byte): string {
+    i := 0;
+    while i < len(s^) {
+        if s^[i] == sep {
+            result := transmute(string)(s^[:i]);
+            s^ = transmute(string)(s^[i + 1:]);
+            return result;
+        }
+        i += 1;
+    }
+    result_all := transmute(string)(s^[:i]);
+    s^ = transmute(string)(s^[i:]);
+    return result_all;
+}
+
+// Next CRLF-terminated line, or "" if none is left.
+fn hc_next_line(s: ^string): string {
+    i := 0;
+    while i + 1 < len(s^) {
+        if s^[i] == 13 && s^[i + 1] == 10 {
+            result := transmute(string)(s^[:i]);
+            s^ = transmute(string)(s^[i + 2:]);
+            return result;
+        }
+        i += 1;
+    }
+    return "";
+}
+
+
+// ---------------------------------------------------------------- bytes
+
+// Index of the CRLF at or after start, or -1.
+fn hc_find_crlf(hay: []byte, start: i64): i64 {
+    i := start;
+    while i + 1 < len(hay) {
+        if hay[i] == 13 && hay[i + 1] == 10 { return i; }
+        i += 1;
+    }
+    return -1;
+}
+
+// Index of the CRLFCRLF that ends the header block, or -1.
+fn hc_find_head_end(hay: []byte, start: i64): i64 {
+    i := start;
+    while i + 3 < len(hay) {
+        if hay[i] == 13 && hay[i + 1] == 10 && hay[i + 2] == 13 && hay[i + 3] == 10 {
+            return i;
+        }
+        i += 1;
+    }
+    return -1;
+}
+
+
+// ---------------------------------------------------------------- url
+
+// Parses http(s)://host[:port][/path?query]. No IPv6 literals.
+fn url_parse(raw: string, out: ^Url): bool {
+    rest := raw;
+    https := false;
+    port := 80;
+
+    if hc_has_prefix(rest, "https://") {
+        https = true;
+        port = 443;
+        rest = transmute(string)(rest[8:]);
+    }
+    if hc_has_prefix(rest, "http://") {
+        rest = transmute(string)(rest[7:]);
+    }
+
+    slash := 0;
+    while slash < len(rest) && rest[slash] != 47 { slash += 1; }
+
+    authority := transmute(string)(rest[:slash]);
+    path := "/";
+    if slash < len(rest) { path = transmute(string)(rest[slash:]); }
+
+    host := authority;
+    colon := hc_index_of(authority, 58);
+    if colon >= 0 {
+        host = transmute(string)(authority[:colon]);
+        port_str := transmute(string)(authority[colon + 1:]);
+        port = hc_parse_int(port_str, 10);
+        if port <= 0 || port > 65535 { return false; }
+    }
+    if len(host) == 0 { return false; }
+
+    out^ = Url{ https = https, host = host, port = cast(u16)port, path = path };
+    return true;
+}
+
+
+// ---------------------------------------------------------------- connection
+
+fn hc_connect(u: Url, c: ^HttpConn): string {
+    r := tcp_connect(u.host, u.port);
+    if r.err.kind != NET_OK { return "tcp connect failed"; }
+
+    // Don't hang forever on a dead server.
+    tcp_set_recv_timeout(r.sock, 30, 0);
+
+    c^.https = u.https;
+    c^.sock = r.sock;
+    if !u.https { return ""; }
+
+    // ctx := tls_make_client_context_with_ca("tls/cert.pem"); // for local cert
+    ctx := tls_make_client_context();
+    if ctx == 0 {
+        tcp_close(r.sock);
+        return "failed to create TLS context";
+    }
+
+    conn := tls_connect(ctx, r.sock, u.host);
+    // The connection keeps its own reference to the context.
+    SSL_CTX_free(ctx);
+    if conn.ssl == 0 {
+        tcp_shutdown(r.sock, SHUT_RDWR);
+        tcp_close(r.sock);
+        return "TLS handshake failed";
+    }
+
+    c^.tls = conn;
+    return "";
+}
+
+// Sends everything or returns false.
+fn hc_send(c: ^HttpConn, data: []byte): bool {
+    if len(data) == 0 { return true; }
+    if c^.https { return tls_send(c^.tls, data) > 0; }
+    return net_ok(tcp_send_all(c^.sock, data));
+}
+
+// Bytes read; <= 0 on close or error.
+fn hc_recv(c: ^HttpConn, buf: []byte): i64 {
+    if c^.https { return tls_recv(c^.tls, buf); }
+    r := tcp_recv(c^.sock, buf);
+    if !net_ok(r.err) { return -1; }
+    return r.n;
+}
+
+fn hc_close(c: ^HttpConn) {
+    if c^.https { tls_close(c^.tls); }
+    tcp_shutdown(c^.sock, SHUT_RDWR);
+    tcp_close(c^.sock);
+}
+
+// Reads more into rb. 1 = got data, 0 = closed/error, -1 = response too big.
+fn hc_fill(c: ^HttpConn, rb: ^ByteBuf): i64 {
+    if rb^.n >= hc_max_response { return -1; }
+    if !bb_reserve(rb, 16384) { return -1; }
+    d := rb^.data;
+    got := hc_recv(c, d[rb^.n:]);
+    if got <= 0 { return 0; }
+    rb^.n += got;
+    return 1;
+}
+
+
+// ---------------------------------------------------------------- request
+
+fn hc_fail(msg: string): HttpClientResponse {
+    return HttpClientResponse{
+        ok = false, err = msg, status = 0, reason = "",
+        headers = 0, body = ([0]byte{})[:],
+    };
+}
+
+fn hc_has_header(headers: []ClientHeader, name: string): bool {
+    for h in headers {
+        if hc_eq_ci(h.k, name) { return true; }
+    }
+    return false;
+}
+
+fn hc_build_request(a: Allocator, method: string, u: Url, headers: []ClientHeader, body: []byte): ByteBuf {
+    b := bb_make(a, 1024);
+
+    bb_put_str(&b, method);
+    bb_put_str(&b, " ");
+    bb_put_str(&b, u.path);
+    bb_put_str(&b, " HTTP/1.1");
+    bb_crlf(&b);
+
+    bb_put_str(&b, "Host: ");
+    bb_put_str(&b, u.host);
+    port := cast(i64)(u.port);
+    if (u.https && port != 443) || (!u.https && port != 80) {
+        bb_put_str(&b, ":");
+        bb_put_int(&b, port);
+    }
+    bb_crlf(&b);
+
+    if !hc_has_header(headers, "User-Agent") {
+        bb_put_str(&b, "User-Agent: gala-http/0.1");
+        bb_crlf(&b);
+    }
+    if !hc_has_header(headers, "Accept") {
+        bb_put_str(&b, "Accept: */*");
+        bb_crlf(&b);
+    }
+    bb_put_str(&b, "Connection: close");
+    bb_crlf(&b);
+
+    if len(body) > 0 {
+        bb_put_str(&b, "Content-Length: ");
+        bb_put_int(&b, len(body));
+        bb_crlf(&b);
+    }
+
+    for h in headers {
+        bb_put_str(&b, h.k);
+        bb_put_str(&b, ": ");
+        bb_put_str(&b, h.v);
+        bb_crlf(&b);
+    }
+
+    bb_crlf(&b);
+    bb_put_bytes(&b, body);
+    return b;
+}
+
+
+// ---------------------------------------------------------------- response
+
+// Decodes a chunked body that starts at `start` in rb into out.
+// Returns "" on success, otherwise an error message.
+fn hc_read_chunked(c: ^HttpConn, rb: ^ByteBuf, start: i64, out: ^ByteBuf): string {
+    pos := start;
+
+    while true {
+        eol := hc_find_crlf(bb_bytes(rb), pos);
+        while eol < 0 {
+            st_line := hc_fill(c, rb);
+            if st_line <= 0 { return "chunked body truncated"; }
+            eol = hc_find_crlf(bb_bytes(rb), pos);
+        }
+
+        all := bb_bytes(rb);
+        line_tail := all[pos:];
+        size_line := transmute(string)(line_tail[:eol - pos]);
+
+        semi := hc_index_of(size_line, 59); // chunk extensions
+        if semi >= 0 { size_line = transmute(string)(size_line[:semi]); }
+
+        size := hc_parse_int(hc_trim(size_line), 16);
+        if size < 0 || size > hc_max_response { return "bad chunk size"; }
+
+        pos = eol + 2;
+        if size == 0 { break; } // trailers are ignored
+
+        while rb^.n < pos + size + 2 {
+            st_data := hc_fill(c, rb);
+            if st_data <= 0 { return "chunked body truncated"; }
+        }
+
+        all_now := bb_bytes(rb);
+        chunk_tail := all_now[pos:];
+        bb_put_bytes(out, chunk_tail[:size]);
+        if out^.failed { return "out of memory"; }
+        pos = pos + size + 2;
+    }
+
+    return "";
+}
+
+fn http_do_once(a: Allocator, method: string, u: Url, headers: []ClientHeader, body: []byte): HttpClientResponse {
+    req := hc_build_request(a, method, u, headers, body);
+    if req.failed { return hc_fail("out of memory building request"); }
+
+    c := new::<HttpConn>(a);
+    cerr := hc_connect(u, c);
+    if len(cerr) != 0 { return hc_fail(cerr); }
+
+    if !hc_send(c, bb_bytes(&req)) {
+        hc_close(c);
+        return hc_fail("failed to send request");
+    }
+
+    // Read until the header block is complete.
+    rb := bb_make(a, 16384);
+    head_end := -1;
+    scan := 0;
+    while true {
+        head_end = hc_find_head_end(bb_bytes(&rb), scan);
+        if head_end >= 0 { break; }
+        if rb.n > 3 { scan = rb.n - 3; }
+        st_head := hc_fill(c, &rb);
+        if st_head <= 0 {
+            hc_close(c);
+            return hc_fail("connection closed before headers were complete");
+        }
+    }
+    body_start := head_end + 4;
+
+    // +2 so the last header line also ends in CRLF.
+    all_head := bb_bytes(&rb);
+    head := transmute(string)(all_head[:head_end + 2]);
+
+    // Status line: "HTTP/1.1 200 OK"
+    status_line := hc_next_line(&head);
+    version := hc_take_until(&status_line, 32);
+    code_str := hc_take_until(&status_line, 32);
+    reason := status_line;
+    status := hc_parse_int(code_str, 10);
+    if status < 100 || !hc_has_prefix(version, "HTTP/") {
+        hc_close(c);
+        return hc_fail("malformed status line");
+    }
+
+    // Headers. Repeated headers overwrite each other (last one wins).
+    hdrs := new::<Map::<string, string>>(a);
+    hdrs^ = map_make::<string, string>(64, hash_str, eq_str, a);
+    while true {
+        line := hc_next_line(&head);
+        if len(line) == 0 { break; }
+        colon := hc_index_of(line, 58);
+        if colon <= 0 { continue; }
+        key := hc_lower(a, transmute(string)(line[:colon]));
+        val := hc_trim(transmute(string)(line[colon + 1:]));
+        map_put(hdrs, key, val);
+    }
+
+    result_body := ([0]byte{})[:];
+
+    no_body := hc_eq_ci(method, "HEAD") || status == 204 || status == 304 || (status >= 100 && status < 200);
+
+    te := "";
+    clen_str := "";
+    is_chunked := false;
+    if map_get(hdrs, "transfer-encoding", &te) {
+        is_chunked = hc_contains_ci(te, "chunked");
+    }
+    has_len := map_get(hdrs, "content-length", &clen_str);
+
+    if no_body {
+        // nothing to read
+    }
+    if !no_body && is_chunked {
+        out := bb_make(a, 4096);
+        merr := hc_read_chunked(c, &rb, body_start, &out);
+        if len(merr) != 0 {
+            hc_close(c);
+            return hc_fail(merr);
+        }
+        result_body = bb_bytes(&out);
+    }
+    if !no_body && !is_chunked && has_len {
+        clen := hc_parse_int(clen_str, 10);
+        if clen < 0 || clen > hc_max_response {
+            hc_close(c);
+            return hc_fail("bad content-length");
+        }
+        while rb.n < body_start + clen {
+            st_body := hc_fill(c, &rb);
+            if st_body <= 0 {
+                hc_close(c);
+                return hc_fail("body truncated");
+            }
+        }
+        all_len := bb_bytes(&rb);
+        len_tail := all_len[body_start:];
+        result_body = len_tail[:clen];
+    }
+    if !no_body && !is_chunked && !has_len {
+        // No framing: the body runs until the server closes the connection.
+        while true {
+            st_close := hc_fill(c, &rb);
+            if st_close < 0 {
+                hc_close(c);
+                return hc_fail("response too large");
+            }
+            if st_close == 0 { break; }
+        }
+        all_eof := bb_bytes(&rb);
+        eof_tail := all_eof[body_start:];
+        result_body = eof_tail[:];
+    }
+
+    hc_close(c);
+    return HttpClientResponse{
+        ok = true, err = "", status = status, reason = reason,
+        headers = hdrs, body = result_body,
+    };
+}
+
+fn hc_is_redirect(status: i64): bool {
+    return status == 301 || status == 302 || status == 303 || status == 307 || status == 308;
+}
+
+// Performs a request. Follows up to max_redirects redirects (0 = none, like plain curl).
+fn http_request(
+    a: Allocator,
+    method: string,
+    url: string,
+    headers: []ClientHeader,
+    body: []byte,
+    max_redirects: i64 = 0,
+): HttpClientResponse {
+    u := Url{ https = false, host = "", port = 0, path = "" };
+    if !url_parse(url, &u) { return hc_fail("invalid url"); }
+
+    m := method;
+    payload := body;
+    hops := 0;
+
+    while true {
+        resp := http_do_once(a, m, u, headers, payload);
+        if !resp.ok { return resp; }
+        if hops >= max_redirects || !hc_is_redirect(resp.status) { return resp; }
+
+        loc := "";
+        if !map_get(resp.headers, "location", &loc) { return resp; }
+
+        next := Url{ https = false, host = "", port = 0, path = "" };
+        if hc_has_prefix(loc, "http://") || hc_has_prefix(loc, "https://") {
+            if !url_parse(loc, &next) { return hc_fail("bad redirect url"); }
+        }
+        if !hc_has_prefix(loc, "http://") && !hc_has_prefix(loc, "https://") {
+            if len(loc) == 0 || loc[0] != 47 { return hc_fail("unsupported relative redirect"); }
+            next = Url{ https = u.https, host = u.host, port = u.port, path = loc };
+        }
+        u = next;
+
+        // Like curl: everything except 307/308 turns into a GET without a body.
+        if resp.status != 307 && resp.status != 308 && !hc_eq_ci(m, "HEAD") {
+            m = "GET";
+            payload = ([0]byte{})[:];
+        }
+        hops += 1;
+    }
+
+    return hc_fail("unreachable");
+}
+
+fn http_get(a: Allocator, url: string, max_redirects: i64 = 0): HttpClientResponse {
+    return http_request(a, "GET", url, ([0]ClientHeader{})[:], ([0]byte{})[:], max_redirects);
+}
+
+fn http_post(a: Allocator, url: string, body: string, content_type: string): HttpClientResponse {
+    hs := [1]ClientHeader{};
+    hs[0] = ClientHeader{ k = "Content-Type", v = content_type };
+    return http_request(a, "POST", url, hs[:], transmute([]byte)(body), 0);
+}
+

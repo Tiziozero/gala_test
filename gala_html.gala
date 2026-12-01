@@ -67,8 +67,77 @@ fn with_attr(a: Allocator, c: Comp, attrs:..Attr): Comp {
     return Comp{tag=c.tag, text=c.text, attributes=at, inner=c.inner};
 }
 
+fn class(a: Allocator, names:..string): Attr {
+    sb := sb_make(a);
+
+    i := 0;
+    for name in names {
+        if i > 0 {
+            sb_append(&sb, " ");
+        }
+        sb_append(&sb, name);
+        i += 1;
+    }
+
+    return attr("class", sb_string(&sb));
+}
+
+fn style(a: Allocator, pairs:..string): Attr {
+    if len(pairs) % 2 != 0 {
+        panic("style() expects property/value pairs");
+    }
+
+    sb := sb_make(a);
+
+    i := 0;
+    for pair in pairs {
+        if i % 2 == 0 {
+            if i > 0 {
+                sb_append(&sb, "; ");
+            }
+            sb_append(&sb, pair);
+            sb_append(&sb, ": ");
+        } else {
+            sb_append(&sb, pair);
+        }
+        i += 1;
+    }
+
+    return attr("style", sb_string(&sb));
+}
+fn tag_script(a: Allocator, src: string): Comp {
+    return el(a, "script",
+        ([1]Attr{attr("src", src)})[:],
+        make_slice::<Comp>(0, a),
+    );
+}
+
+fn script(a: Allocator, src: string): Comp {
+    return el(a, "script",
+        make_slice::<Attr>(0, a),
+        ([1]Comp{text(a, src)})[:],
+    );
+}
 fn div(a: Allocator, contents:..Comp): Comp {
     return el(a, "div", make_slice::<Attr>(0, a), contents);
+}
+fn span(a: Allocator, contents:..Comp): Comp {
+    return el(a, "span", make_slice::<Attr>(0, a), contents);
+}
+fn button(a: Allocator, contents:..Comp,
+          onclick: Comp = {"", "", ([0]Attr{})[:], ([0]Comp{})[:]}): Comp {
+
+    attrs := make_slice::<Attr>(0, a);
+
+    if len(onclick.text) > 0 {
+        attrs = make_slice::<Attr>(1, a);
+        attrs[0] = attr("onclick", onclick.text);
+    }
+
+    return el(a, "button", attrs, contents);
+}
+fn action(a: Allocator, js: string): Comp {
+    return text(a, js);
 }
 
 fn para(a: Allocator, contents:..Comp): Comp {

@@ -108,15 +108,14 @@ def compile_gala(src, out, timeout=None, debug=False):
 
     cmd = [
         GALAC,
-        "-o",
-        out,
         src,
-        "--abi",
-        ABI,
+        f"-o:{out}",
+        "-l:/usr/lib/x86_64-linux-gnu/libssl.so.3",
+        "-l:/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
     ]
 
     if debug:
-        cmd.append("-d")
+        cmd.append("-debug")
 
     return run_captured(cmd, timeout=timeout)
 
