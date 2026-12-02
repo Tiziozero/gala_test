@@ -1,0 +1,20 @@
+@(title)
+@import "components/ui.html"
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>{{title}}</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.8"></script>
+    <style>
+body {
+  font-family: "Cascadia Code", monospace;
+}
+    </style>
+  </head>
+  <body class="bg-black text-white p-2">
+    <p hx-get="/endpoint" hx-target="#d1" hx-swap="innerHTML">Hello, World!</p>
+    <div id="d1"></div>
+    @card("Hi", @pink_button("Go"))
+  </body>
+</html>

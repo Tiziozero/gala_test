@@ -29,6 +29,7 @@ ACCENT_COLOR :: "pink-300"
 
 import "./http.gala";
 import "./gala_html.gala";
+import "./templates.gala";
 
 // Kept in case gala_html uses them; delete if nothing complains.
 fn slice_from_values(a: Allocator, data: ..$T): []T {
@@ -87,6 +88,12 @@ fn handle_home(r: ^Request): Response {
 fn handle_image(r: ^Request): Response {
     return res_file(r, "./apple.png");
 }
+fn handle_html(r: ^Request): Response {
+    return res_file(r, "./index.html");
+}
+fn handle_endpoint(r: ^Request): Response {
+    return res_file(r, "./comp_1.html");
+}
 
 fn handle_hits(r: ^Request): Response {
     st := transmute(^AppState)r^.ctx;
@@ -123,12 +130,19 @@ fn handle_quit(r: ^Request): Response {
     return res_text("Shutting down");
 }
 
+fn handle_index(r: ^Request): Response {
+    return res_template(r, "index.html", "Worl, Hello!");
+}
 fn main(): i32 {
+    template_cache_enable("components/ui.html");
     state := AppState{ hits = 0 };
-    s := http_server_make(25565, cast(rawptr)(&state));
+    s := http_server_make(8000, cast(rawptr)(&state));
 
     http_get(&s, "/", handle_home);
     http_get(&s, "/i", handle_image);
+    http_get(&s, "/page", handle_html);
+    http_get(&s, "/index", handle_index);
+    http_get(&s, "/endpoint", handle_endpoint);
     http_get(&s, "/hits", handle_hits);
     http_post(&s, "/echo", handle_echo);
     http_get(&s, "/quit", handle_quit);

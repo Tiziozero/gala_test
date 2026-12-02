@@ -1,0 +1,815 @@
+// template.gala: HTML templates with @def components, @import and {{vars}}.
+//
+// components/ui.html:
+//     @def card(title, body, ..rest)
+//     <div class="{{rest}}"><h2>{{title}}</h2>{{{body}}}</div>
+//
+// pages/index.html:
+//     @(title, hits)
+//     @import "components/ui.html"
+//     <body><h1>{{title}}</h1>@card("Hi", "hits: {{hits}}")</body>
+//
+// handler:
+//     return res_template(r, "pages/index.html", "my site", st^.hits);
+//
+// - A page may start with "@(a, b, ..rest)" as its very first line: it names
+//   the values passed to res_template. The line is not part of the output.
+// - "@def" and "@import" must start a line (column 0), followed by a space.
+// - A file may hold any number of @defs; a def's body runs to the next @def.
+// - Text before a file's first @def is its own content (the output, for a page).
+// - Component names have nothing to do with file names.
+// - Paths are relative to the server's working directory.
+// - Everything is read fresh on every render, so edits show up on refresh.
+
+@if(WINDOWS) {
+    import "core/string_builder_windows.gala";
+    import "core/core_windows.gala";
+    import "core/mem_windows.gala";
+    import "core/map_windows.gala";
+    import "core/io_windows.gala";
+} else {
+    import "core/string_builder_posix.gala";
+    import "core/core.gala";
+    import "core/mem.gala";
+    import "core/map_posix.gala";
+    import "core/io_posix.gala";
+}
+import "./gala_html.gala";   // html_str_eq, sb_append_escaped
+import "./http.gala";        // Request, Response, res_html, res_text
+
+MAX_ARGS  :: 32
+MAX_DEPTH :: 16
+MAX_DEFS  :: 256
+MAX_FILES :: 64
+
+struct Cursor {
+    s:   string,
+    pos: i64,
+}
+
+struct Scope {
+    names:  []string,
+    values: []string,
+}
+
+struct Def {
+    name:         string,
+    names:        []string,
+    variadic:     string,
+    has_variadic: bool,
+    body:         string,
+}
+
+// Everything one render knows: the allocator, the components found so far
+// and the files already loaded. Built fresh per render.
+struct Env {
+    a:       Allocator,
+    defs:    []Def,
+    ndefs:   i64,
+    files:   []string,
+    nfiles:  i64,
+}
+
+
+// ---------- env / registry ----------
+
+fn empty_def(a: Allocator): Def {
+    return Def{
+        name = "",
+        names = make_slice::<string>(0, a),
+        variadic = "",
+        has_variadic = false,
+        body = "",
+    };
+}
+
+fn env_make(a: Allocator): Env {
+    return Env{
+        a = a,
+        defs = make_slice::<Def>(MAX_DEFS, a),
+        ndefs = 0,
+        files = make_slice::<string>(MAX_FILES, a),
+        nfiles = 0,
+    };
+}
+
+// Latest definition wins.
+fn env_find(e: ^Env, name: string, out: ^Def): bool {
+    i := e^.ndefs - 1;
+    while i >= 0 {
+        d := e^.defs[i];
+        if html_str_eq(d.name, name) {
+            out^ = d;
+            return true;
+        }
+        i -= 1;
+    }
+    return false;
+}
+
+fn env_add(e: ^Env, d: Def, path: string) {
+    if e^.ndefs >= MAX_DEFS {
+        println("gala: too many components, ignoring", d.name);
+        return;
+    }
+    old := d;
+    if env_find(e, d.name, &old) {
+        println("gala: component", d.name, "defined twice, using the one from", path);
+    }
+    e^.defs[e^.ndefs] = d;
+    e^.ndefs += 1;
+}
+
+// Records `path` as loaded. False if it already was (or the table is full).
+fn env_mark_loaded(e: ^Env, path: string): bool {
+    i: i64 = 0;
+    while i < e^.nfiles {
+        if html_str_eq(e^.files[i], path) {
+            return false;
+        }
+        i += 1;
+    }
+    if e^.nfiles >= MAX_FILES {
+        println("gala: too many imported files, skipping", path);
+        return false;
+    }
+    e^.files[e^.nfiles] = path;
+    e^.nfiles += 1;
+    return true;
+}
+
+
+// ---------- file loading + cache ----------
+
+// Off by default: every render re-reads its files (handy while developing).
+// template_cache_enable("pages/index.html", ...) turns caching on: the listed
+// pages and everything they @import are read once, right now, onto the heap.
+// After that handlers only read the cache, so it needs no lock. Files that
+// aren't in it are still read from disk each time. Edits need a restart.
+
+file_cache: rawptr = 0;      // ^Map::<string, string>, made by template_cache_enable
+cache_filling: bool = false; // true only while template_cache_enable runs (single-threaded)
+
+fn cache_get(path: string, out: ^string): bool {
+    if file_cache == 0 {
+        return false;
+    }
+    m := cast(^Map::<string, string>)file_cache;
+    return map_get(m, path, out);
+}
+
+// Whole file as a string allocated from `a` (or straight from the cache).
+// An empty or missing file counts as "not found" (open_file can't tell them apart).
+fn load_file(a: Allocator, path: string, out: ^string): bool {
+    if cache_get(path, out) {
+        return true;
+    }
+
+    if cache_filling && file_cache != 0 {
+        // read onto the heap, and keep a heap copy of the key too: `path` may
+        // point into the scratch arena that's freed after warming
+        hdata := open_file(path, heap_allocator());
+        if len(hdata) == 0 {
+            return false;
+        }
+        contents := transmute(string)hdata;
+        m := cast(^Map::<string, string>)file_cache;
+        map_put(m, clone_string(path, heap_allocator()), contents);
+        out^ = contents;
+        return true;
+    }
+
+    data := open_file(path, a);
+    if len(data) == 0 {
+        return false;
+    }
+    out^ = transmute(string)data;
+    return true;
+}
+
+// Reads one page and everything it imports into the cache.
+fn template_cache_page(path: string) {
+    arena := arena_make(1024 * 1024, heap_allocator());
+    e := env_make(arena_allocator(&arena));
+    env_mark_loaded(&e, path);
+    ignored := "";
+    if !load_into(&e, path, &ignored) {
+        println("gala: couldn't cache page", path);
+    }
+    arena_destroy(&arena);
+}
+
+// Call once at startup, before serving:
+//     template_cache_enable("pages/index.html", "pages/about.html");
+fn template_cache_enable(pages: ..string) {
+    if file_cache == 0 {
+        m := new::<Map::<string, string>>(heap_allocator());
+        m^ = map_make::<string, string>(64, hash_str, eq_str, heap_allocator());
+        file_cache = cast(rawptr)m;
+    }
+    cache_filling = true;
+    for p in pages {
+        template_cache_page(p);
+    }
+    cache_filling = false;
+    println("gala: template cache on");
+}
+
+
+// ---------- small helpers ----------
+
+fn ch(s: string): byte {
+    return s[0];
+}
+
+fn sub(s: string, from_: i64, to: i64): string {
+    bs := transmute([]byte)s;
+    part := bs[from_:to];
+    return transmute(string)part;
+}
+
+fn is_ident_start(c: byte): bool {
+    return (c >= ch("a") && c <= ch("z"))
+        || (c >= ch("A") && c <= ch("Z"))
+        || c == ch("_");
+}
+
+fn is_ident_char(c: byte): bool {
+    return is_ident_start(c) || (c >= ch("0") && c <= ch("9"));
+}
+
+fn is_space(c: byte): bool {
+    return c == ch(" ") || c == ch("\n") || c == ch("\t") || c == ch("\r");
+}
+
+fn skip_ws(cur: ^Cursor) {
+    while cur^.pos < len(cur^.s) && is_space(cur^.s[cur^.pos]) {
+        cur^.pos += 1;
+    }
+}
+
+fn read_ident(cur: ^Cursor): string {
+    start := cur^.pos;
+    while cur^.pos < len(cur^.s) && is_ident_char(cur^.s[cur^.pos]) {
+        cur^.pos += 1;
+    }
+    return sub(cur^.s, start, cur^.pos);
+}
+
+// Does the text at the cursor start with `lit`?
+fn cur_at(cur: ^Cursor, lit: string): bool {
+    n := len(lit);
+    if cur^.pos + n > len(cur^.s) {
+        return false;
+    }
+    i: i64 = 0;
+    while i < n {
+        if cur^.s[cur^.pos + i] != lit[i] {
+            return false;
+        }
+        i += 1;
+    }
+    return true;
+}
+
+fn line_is(s: string, pos: i64, lit: string): bool {
+    cur := Cursor{s = s, pos = pos};
+    return cur_at(&cur, lit);
+}
+
+fn scope_get(sc: Scope, name: string, out: ^string): bool {
+    i: i64 = 0;
+    while i < len(sc.names) {
+        if html_str_eq(sc.names[i], name) {
+            out^ = sc.values[i];
+            return true;
+        }
+        i += 1;
+    }
+    return false;
+}
+
+fn empty_scope(a: Allocator): Scope {
+    return Scope{
+        names  = make_slice::<string>(0, a),
+        values = make_slice::<string>(0, a),
+    };
+}
+
+fn comment_error(sb: ^StringBuilder, msg: string, name: string) {
+    sb_append(sb, "<!-- gala: ");
+    sb_append(sb, msg);
+    sb_append(sb, " ");
+    sb_append(sb, name);
+    sb_append(sb, " -->");
+    println("gala:", msg, name);
+}
+
+
+// ---------- parameter lists: (a, b, ..rest) ----------
+
+// cur sits just past "(". Fills names / variadic / has_variadic of `out` and
+// leaves the cursor just past ")". False on a malformed list.
+fn parse_param_list(a: Allocator, cur: ^Cursor, out: ^Def): bool {
+    tmp := make_slice::<string>(MAX_ARGS, a);
+    n: i64 = 0;
+    variadic := "";
+    has_variadic := false;
+    closed := false;
+
+    while cur^.pos < len(cur^.s) {
+        skip_ws(cur);
+        if cur_at(cur, ")") {
+            cur^.pos += 1;
+            closed = true;
+            break;
+        }
+        if cur_at(cur, "..") {
+            cur^.pos += 2;
+            variadic = read_ident(cur);
+            if len(variadic) == 0 {
+                return false;
+            }
+            has_variadic = true;
+        } else {
+            id := read_ident(cur);
+            if len(id) == 0 || n >= MAX_ARGS {
+                return false;
+            }
+            tmp[n] = id;
+            n += 1;
+        }
+        skip_ws(cur);
+        if cur_at(cur, ",") {
+            cur^.pos += 1;
+        } else if cur_at(cur, ")") {
+            cur^.pos += 1;
+            closed = true;
+            break;
+        } else {
+            return false;
+        }
+    }
+    if !closed {
+        return false;
+    }
+
+    out^.names = tmp[0:n];
+    out^.variadic = variadic;
+    out^.has_variadic = has_variadic;
+    return true;
+}
+
+
+// ---------- scanning a file: @import and @def ----------
+
+// `ls` is at "@def ". Parses "@def name(a, b, ..rest)" into `out` (body left
+// empty). Returns the position of the line after the signature, or -1.
+fn parse_def(a: Allocator, src: string, ls: i64, out: ^Def): i64 {
+    cur := Cursor{s = src, pos = ls + 4};
+    skip_ws(&cur);
+    name := read_ident(&cur);
+    if len(name) == 0 || !cur_at(&cur, "(") {
+        return -1;
+    }
+    cur.pos += 1;
+
+    d := empty_def(a);
+    d.name = name;
+    if !parse_param_list(a, &cur, &d) {
+        return -1;
+    }
+
+    // body starts on the line after the signature
+    while cur.pos < len(src) && src[cur.pos] != ch("\n") {
+        cur.pos += 1;
+    }
+    if cur.pos < len(src) {
+        cur.pos += 1;
+    }
+
+    out^ = d;
+    return cur.pos;
+}
+
+// A page may start with "@(a, b, ..rest)". Fills the names into `out` and
+// returns the offset where the rest of the page starts (the line after the
+// signature), or 0 if the page has no signature line.
+fn parse_page_params(a: Allocator, page: string, out: ^Def): i64 {
+    cur := Cursor{s = page, pos = 0};
+    if !cur_at(&cur, "@(") {
+        return 0;
+    }
+    cur.pos += 2;
+    if !parse_param_list(a, &cur, out) {
+        println("gala: bad @(...) parameter list at the top of the page");
+        return 0;
+    }
+    while cur.pos < len(page) && page[cur.pos] != ch("\n") {
+        cur.pos += 1;
+    }
+    if cur.pos < len(page) {
+        cur.pos += 1;
+    }
+    return cur.pos;
+}
+
+// Reads `path`, registers its @defs, follows its @imports.
+// *preamble gets the text before the first @def.
+fn load_into(e: ^Env, path: string, preamble: ^string): bool {
+    src := "";
+    if !load_file(e^.a, path, &src) {
+        println("gala: can't read", path);
+        return false;
+    }
+    scan_file(e, path, src, preamble);
+    return true;
+}
+
+fn import_file(e: ^Env, path: string) {
+    if !env_mark_loaded(e, path) {
+        return;
+    }
+    ignored := "";
+    load_into(e, path, &ignored);
+}
+
+fn scan_file(e: ^Env, path: string, src: string, preamble: ^string) {
+    n := len(src);
+    ls: i64 = 0;              // start of the current line
+    pre_end: i64 = n;         // preamble ends at the first @def
+    have_def := false;
+    cur_def := empty_def(e^.a);
+    body_start: i64 = 0;
+    first_def := true;
+
+    while ls < n {
+        le := ls;
+        while le < n && src[le] != ch("\n") {
+            le += 1;
+        }
+
+        if line_is(src, ls, "@def ") {
+            if have_def {
+                cur_def.body = sub(src, body_start, ls);
+                env_add(e, cur_def, path);
+                have_def = false;
+            }
+            if first_def {
+                pre_end = ls;
+                first_def = false;
+            }
+            next := parse_def(e^.a, src, ls, &cur_def);
+            if next < 0 {
+                println("gala: bad @def in", path, "at byte", ls);
+            } else {
+                have_def = true;
+                body_start = next;
+            }
+        } else if line_is(src, ls, "@import ") {
+            cur := Cursor{s = src, pos = ls + 8};
+            while cur.pos < le && src[cur.pos] == ch(" ") {
+                cur.pos += 1;
+            }
+            if cur.pos < le && src[cur.pos] == ch("\"") {
+                cur.pos += 1;
+                start := cur.pos;
+                while cur.pos < le && src[cur.pos] != ch("\"") {
+                    cur.pos += 1;
+                }
+                import_file(e, sub(src, start, cur.pos));
+            } else {
+                println("gala: bad @import in", path, "(expected a quoted path)");
+            }
+        }
+
+        ls = le + 1;
+    }
+
+    if have_def {
+        cur_def.body = sub(src, body_start, n);
+        env_add(e, cur_def, path);
+    }
+    preamble^ = sub(src, 0, pre_end);
+}
+
+
+// ---------- call arguments ----------
+
+// cur sits on "(". On success it ends just past ")".
+fn parse_args(e: ^Env, cur: ^Cursor, sc: Scope, depth: i64, args: ^[]string): bool {
+    cur^.pos += 1;
+    tmp := make_slice::<string>(MAX_ARGS, e^.a);
+    n: i64 = 0;
+
+    skip_ws(cur);
+    if cur_at(cur, ")") {
+        cur^.pos += 1;
+        args^ = tmp[0:0];
+        return true;
+    }
+
+    while cur^.pos < len(cur^.s) {
+        if n >= MAX_ARGS {
+            return false;
+        }
+        v := "";
+        if !parse_arg(e, cur, sc, depth, &v) {
+            return false;
+        }
+        tmp[n] = v;
+        n += 1;
+
+        skip_ws(cur);
+        if cur_at(cur, ",") {
+            cur^.pos += 1;
+        } else if cur_at(cur, ")") {
+            cur^.pos += 1;
+            args^ = tmp[0:n];
+            return true;
+        } else {
+            return false;
+        }
+    }
+    return false;
+}
+
+// "literal" | identifier (looked up in scope) | @component(...)
+fn parse_arg(e: ^Env, cur: ^Cursor, sc: Scope, depth: i64, out: ^string): bool {
+    skip_ws(cur);
+    if cur^.pos >= len(cur^.s) {
+        return false;
+    }
+    c := cur^.s[cur^.pos];
+
+    if c == ch("\"") {
+        cur^.pos += 1;
+        vsb := sb_make(e^.a);
+        while cur^.pos < len(cur^.s) {
+            d := cur^.s[cur^.pos];
+            if d == ch("\"") {
+                cur^.pos += 1;
+                out^ = sb_string(&vsb);
+                return true;
+            }
+            if d == ch("\\") && cur^.pos + 1 < len(cur^.s) {
+                cur^.pos += 1;
+                esc := cur^.s[cur^.pos];
+                if esc == ch("n") {
+                    sb_append(&vsb, "\n");
+                } else {
+                    sb_append_byte(&vsb, esc);
+                }
+            } else {
+                sb_append_byte(&vsb, d);
+            }
+            cur^.pos += 1;
+        }
+        return false;   // unterminated string
+    }
+
+    if c == ch("@") {
+        cur^.pos += 1;
+        name := read_ident(cur);
+        if len(name) == 0 || !cur_at(cur, "(") {
+            return false;
+        }
+        def := empty_def(e^.a);
+        if !env_find(e, name, &def) {
+            return false;
+        }
+        args := make_slice::<string>(0, e^.a);
+        if !parse_args(e, cur, sc, depth, &args) {
+            return false;
+        }
+        tmp := sb_make(e^.a);
+        render_component(e, &tmp, def, args, depth + 1);
+        out^ = sb_string(&tmp);
+        return true;
+    }
+
+    if is_ident_start(c) {
+        name := read_ident(cur);
+        return scope_get(sc, name, out);
+    }
+    return false;
+}
+
+
+// ---------- rendering ----------
+
+fn render_component(e: ^Env, sb: ^StringBuilder, def: Def, args: []string, depth: i64) {
+    if depth > MAX_DEPTH {
+        comment_error(sb, "component nesting too deep:", def.name);
+        return;
+    }
+    a := e^.a;
+
+    np := len(def.names);
+    total := np;
+    if def.has_variadic {
+        total += 1;
+    }
+    names  := make_slice::<string>(total, a);
+    values := make_slice::<string>(total, a);
+
+    i: i64 = 0;
+    while i < np {
+        names[i] = def.names[i];
+        if i < len(args) {
+            values[i] = args[i];
+        } else {
+            values[i] = "";
+            println("gala: @", def.name, "missing argument", def.names[i]);
+        }
+        i += 1;
+    }
+
+    if def.has_variadic {
+        names[np] = def.variadic;
+        vsb := sb_make(a);
+        j := np;
+        while j < len(args) {
+            if j > np {
+                sb_append(&vsb, " ");
+            }
+            sb_append(&vsb, args[j]);
+            j += 1;
+        }
+        values[np] = sb_string(&vsb);
+    } else if len(args) > np {
+        println("gala: @", def.name, "got", len(args), "args, takes", np);
+    }
+
+    scope := Scope{names = names, values = values};
+    render_text(e, sb, def.body, scope, depth);
+}
+
+// Returns the position after the call, or -1 if this "@" isn't a component call.
+// Flushes the pending literal text s[lit:i] only once it knows it's a call.
+fn try_call(e: ^Env, sb: ^StringBuilder, s: string, i: i64, lit: i64,
+            sc: Scope, depth: i64): i64 {
+    cur := Cursor{s = s, pos = i + 1};
+    if cur.pos >= len(s) || !is_ident_start(s[cur.pos]) {
+        return -1;
+    }
+    name := read_ident(&cur);
+    if !cur_at(&cur, "(") {
+        return -1;
+    }
+    def := empty_def(e^.a);
+    if !env_find(e, name, &def) {
+        println("gala: no component", name, "- leaving as text (missing @import?)");
+        return -1;
+    }
+
+    sb_append(sb, sub(s, lit, i));
+
+    args := make_slice::<string>(0, e^.a);
+    if !parse_args(e, &cur, sc, depth, &args) {
+        comment_error(sb, "bad arguments in call to", name);
+        return cur.pos;
+    }
+    render_component(e, sb, def, args, depth + 1);
+    return cur.pos;
+}
+
+// {{x}} (escaped) or {{{x}}} (raw). Returns the position after it, or -1.
+fn try_var(sb: ^StringBuilder, s: string, i: i64, lit: i64, sc: Scope): i64 {
+    is_raw := i + 2 < len(s) && s[i + 2] == ch("{");
+    cur := Cursor{s = s, pos = i + 2};
+    closer := "}}";
+    if is_raw {
+        cur.pos = i + 3;
+        closer = "}}}";
+    }
+    skip_ws(&cur);
+    if cur.pos >= len(s) || !is_ident_start(s[cur.pos]) {
+        return -1;
+    }
+    name := read_ident(&cur);
+    skip_ws(&cur);
+    if !cur_at(&cur, closer) {
+        return -1;
+    }
+    cur.pos += len(closer);
+
+    v := "";
+    found := scope_get(sc, name, &v);
+
+    sb_append(sb, sub(s, lit, i));
+    if !found {
+        comment_error(sb, "unknown variable", name);
+    } else if is_raw {
+        sb_append(sb, v);
+    } else {
+        sb_append_escaped(sb, v);
+    }
+    return cur.pos;
+}
+
+fn render_text(e: ^Env, sb: ^StringBuilder, s: string, sc: Scope, depth: i64) {
+    n := len(s);
+    i: i64 = 0;
+    lit: i64 = 0;     // start of the pending literal run
+
+    while i < n {
+        c := s[i];
+
+        if c == ch("@") {
+            if i + 1 < n && s[i + 1] == ch("@") {
+                sb_append(sb, sub(s, lit, i));
+                sb_append(sb, "@");
+                i += 2;
+                lit = i;
+                continue;
+            }
+            // "@import" lines were handled when the file was scanned: drop them
+            at_line_start := i == 0 || s[i - 1] == ch("\n");
+            if at_line_start && line_is(s, i, "@import ") {
+                sb_append(sb, sub(s, lit, i));
+                while i < n && s[i] != ch("\n") {
+                    i += 1;
+                }
+                if i < n {
+                    i += 1;
+                }
+                lit = i;
+                continue;
+            }
+            end := try_call(e, sb, s, i, lit, sc, depth);
+            if end >= 0 {
+                i = end;
+                lit = end;
+                continue;
+            }
+        } else if c == ch("{") && i + 1 < n && s[i + 1] == ch("{") {
+            end := try_var(sb, s, i, lit, sc);
+            if end >= 0 {
+                i = end;
+                lit = end;
+                continue;
+            }
+        }
+        i += 1;
+    }
+    sb_append(sb, sub(s, lit, n));
+}
+
+
+// ---------- public API ----------
+
+// Strings pass through as they are (no length cap); everything else is
+// formatted like println would.
+fn any_to_string(a: Allocator, v: any): string {
+    s := any_as::<string>(v);
+    if s != cast(^string)0 {
+        return s^;
+    }
+    b := builder_make();
+    fmt_any(&b, v);
+    return builder_to_string(&b, a);
+}
+
+fn anys_to_strings(a: Allocator, data: []any): []string {
+    out := make_slice::<string>(len(data), a);
+    i: i64 = 0;
+    for v in data {
+        out[i] = any_to_string(a, v);
+        i += 1;
+    }
+    return out;
+}
+
+// Renders a page file into a new string owned by `a`. `args` bind to the
+// page's leading "@(...)". Components come from the page's own @defs and its
+// @imports. False if the page can't be loaded.
+fn render_template_file(a: Allocator, path: string, args: []string, out: ^string): bool {
+    e := env_make(a);
+    env_mark_loaded(&e, path);
+    page := "";
+    if !load_into(&e, path, &page) {
+        return false;
+    }
+
+    // the page behaves like a component whose signature is its first line
+    pagedef := empty_def(a);
+    pagedef.name = path;
+    start := parse_page_params(a, page, &pagedef);
+    pagedef.body = sub(page, start, len(page));
+
+    sb := sb_make(a);
+    render_component(&e, &sb, pagedef, args, 0);
+    out^ = sb_string(&sb);
+    return true;
+}
+
+// For handlers: return res_template(r, "pages/index.html", "my site", st^.hits);
+fn res_template(r: ^Request, path: string, data: ..any): Response {
+    page := "";
+    args := anys_to_strings(r^.a, data);
+    if !render_template_file(r^.a, path, args, &page) {
+        return res_text("template not found", 500);
+    }
+    return res_html(page);
+}
