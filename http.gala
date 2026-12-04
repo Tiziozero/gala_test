@@ -459,12 +459,26 @@ fn http_server_make(port: u16, ctx: rawptr): HttpServer {
     };
 }
 
+// Frees the heap-allocated "METHOD /path" key strings of a route map.
+fn http_free_keys(m: ^Map::<string, Handler>) {
+    i := 0;
+    while i < map_slots(m) {
+        if map_slot_full(m, i) {
+            k := m^.keys[i];
+            del(raw_data(cast([]byte)(k)), heap_allocator());
+        }
+        i += 1;
+    }
+}
+
 fn http_server_free(s: ^HttpServer) {
+    http_free_keys(&s^.routes);
+    http_free_keys(&s^.prefixes);
     map_free(&s^.routes);
     map_free(&s^.prefixes);
 }
 
-// Keys live as long as the server (heap, never freed).
+// Keys are heap strings; http_server_free releases them.
 fn http_route(s: ^HttpServer, method: string, path: string, h: Handler) {
     key := aprint(heap_allocator(), "{} {}", method, path);
     map_put(&s^.routes, key, h);
@@ -567,6 +581,14 @@ fn serve_http(s: ^HttpServer): i32 {
         }
         client := client_r.sock;
 
+        // /quit was hit while we were blocked in accept: drop this client
+        // instead of spawning a thread that would still be running at exit.
+        if !running {
+            tcp_shutdown(client, SHUT_RDWR);
+            tcp_close(client);
+            break;
+        }
+
         unused := TlsConn{ 0, { 0 } };
         http_spawn_connection(s, client, unused, false);
     }
@@ -602,6 +624,12 @@ fn serve_https(s: ^HttpServer, cert: string, key: string): i32 {
             continue;
         }
         client := client_r.sock;
+
+        if !running {
+            tcp_shutdown(client, SHUT_RDWR);
+            tcp_close(client);
+            break;
+        }
 
         conn := tls_accept(tls_ctx, client);
         if conn.ssl == 0 {

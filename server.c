@@ -25,51 +25,36 @@ typedef struct T272 T272;
 typedef struct T288 T288;
 typedef struct T297 T297;
 typedef struct T336 T336;
-typedef struct T340 T340;
+typedef struct T338 T338;
 typedef struct T346 T346;
 typedef struct T348 T348;
-typedef struct T367 T367;
-typedef struct T374 T374;
+typedef struct T370 T370;
 typedef struct T380 T380;
-typedef struct T396 T396;
-typedef struct T404 T404;
-typedef struct T405 T405;
-typedef struct T406 T406;
+typedef struct T383 T383;
+typedef struct T399 T399;
 typedef struct T407 T407;
-typedef struct T425 T425;
-typedef struct T426 T426;
-typedef struct T444 T444;
-typedef struct T465 T465;
-typedef struct T466 T466;
-typedef struct T467 T467;
+typedef struct T408 T408;
+typedef struct T409 T409;
+typedef struct T410 T410;
+typedef struct T428 T428;
+typedef struct T429 T429;
+typedef struct T447 T447;
 typedef struct T468 T468;
-typedef struct T492 T492;
-typedef struct T509 T509;
-typedef struct T510 T510;
-typedef struct T536 T536;
-typedef struct T537 T537;
-typedef struct T538 T538;
-typedef struct T539 T539;
-typedef struct T577 T577;
-typedef struct T580 T580;
-typedef struct T592 T592;
-typedef struct T593 T593;
-typedef struct T594 T594;
-typedef struct T595 T595;
-typedef struct T596 T596;
-typedef struct T597 T597;
-typedef struct T598 T598;
-typedef struct T599 T599;
-typedef struct T600 T600;
-typedef struct T601 T601;
-typedef struct T602 T602;
-typedef struct T603 T603;
-typedef struct T604 T604;
-typedef struct T605 T605;
-typedef struct T606 T606;
-typedef struct T607 T607;
-typedef struct T608 T608;
-typedef struct T609 T609;
+typedef struct T469 T469;
+typedef struct T470 T470;
+typedef struct T471 T471;
+typedef struct T495 T495;
+typedef struct T513 T513;
+typedef struct T514 T514;
+typedef struct T540 T540;
+typedef struct T541 T541;
+typedef struct T542 T542;
+typedef struct T543 T543;
+typedef struct T583 T583;
+typedef struct T586 T586;
+typedef struct T587 T587;
+typedef struct T588 T588;
+typedef struct T589 T589;
 typedef struct T610 T610;
 typedef struct T611 T611;
 typedef struct T612 T612;
@@ -123,6 +108,30 @@ typedef struct T659 T659;
 typedef struct T660 T660;
 typedef struct T661 T661;
 typedef struct T662 T662;
+typedef struct T663 T663;
+typedef struct T664 T664;
+typedef struct T665 T665;
+typedef struct T666 T666;
+typedef struct T667 T667;
+typedef struct T668 T668;
+typedef struct T669 T669;
+typedef struct T670 T670;
+typedef struct T671 T671;
+typedef struct T672 T672;
+typedef struct T673 T673;
+typedef struct T674 T674;
+typedef struct T675 T675;
+typedef struct T676 T676;
+typedef struct T677 T677;
+typedef struct T678 T678;
+typedef struct T679 T679;
+typedef struct T680 T680;
+typedef struct T681 T681;
+typedef struct T682 T682;
+typedef struct T683 T683;
+typedef struct T684 T684;
+typedef struct T685 T685;
+typedef struct T686 T686;
 
 // slice
 struct T9 {
@@ -261,7 +270,7 @@ struct T336 {
     T245 f7;
 };
 // JsonValue
-struct T340 {
+struct T338 {
     uint32_t f0;
     T9 f1;
     double f2;
@@ -290,55 +299,55 @@ struct T348 {
     T245 f7;
 };
 // DirEntry
-struct T367 {
+struct T370 {
     T9 f0;
     uint64_t f1;
 };
 // DynArray
-struct T374 {
-    T9 f0;
-    uint64_t f1;
-    T245 f2;
-};
-// JsonParser
 struct T380 {
     T9 f0;
     uint64_t f1;
     T245 f2;
 };
+// JsonParser
+struct T383 {
+    T9 f0;
+    uint64_t f1;
+    T245 f2;
+};
 // JsonWriter
-struct T396 {
-    T374 f0;
+struct T399 {
+    T380 f0;
     bool f1;
 };
-struct T405 { uint64_t v[5]; };
+struct T408 { uint64_t v[5]; };
 // Mutex
-struct T404 {
-    T405 f0;
+struct T407 {
+    T408 f0;
 };
-struct T407 { uint64_t v[6]; };
+struct T410 { uint64_t v[6]; };
 // Cond
-struct T406 {
-    T407 f0;
+struct T409 {
+    T410 f0;
 };
 // Thread
-struct T425 {
+struct T428 {
     uint64_t f0;
     bool f1;
 };
 // ThreadStart
-struct T426 {
+struct T429 {
     void* f0;
     void* f1;
 };
 // StringBuilder
-struct T444 {
+struct T447 {
     T9 f0;
     uint64_t f1;
     T245 f2;
 };
 // Request
-struct T465 {
+struct T468 {
     T9 f0;
     T9 f1;
     T9 f2;
@@ -349,19 +358,19 @@ struct T465 {
     void* f7;
 };
 // Response
-struct T466 {
+struct T469 {
     uint64_t f0;
     T9 f1;
     T9 f2;
     T9 f3;
 };
 // ParsedHeader
-struct T467 {
+struct T470 {
     T9 f0;
     T9 f1;
 };
 // HttpServer
-struct T468 {
+struct T471 {
     uint16_t f0;
     T348 f1;
     T348 f2;
@@ -369,36 +378,36 @@ struct T468 {
     void* f4;
 };
 // ConnData
-struct T492 {
+struct T495 {
     void* f0;
     T156 f1;
     T235 f2;
     bool f3;
 };
 // Attr
-struct T509 {
+struct T513 {
     T9 f0;
     T9 f1;
 };
 // Comp
-struct T510 {
+struct T514 {
     T9 f0;
     T9 f1;
     T9 f2;
     T9 f3;
 };
 // Cursor
-struct T536 {
+struct T540 {
     T9 f0;
     uint64_t f1;
 };
 // Scope
-struct T537 {
+struct T541 {
     T9 f0;
     T9 f1;
 };
 // Def
-struct T538 {
+struct T542 {
     T9 f0;
     T9 f1;
     T9 f2;
@@ -406,7 +415,7 @@ struct T538 {
     T9 f4;
 };
 // Env
-struct T539 {
+struct T543 {
     T245 f0;
     T9 f1;
     uint64_t f2;
@@ -414,85 +423,94 @@ struct T539 {
     uint64_t f4;
 };
 // VoidSlice
-struct T577 {
+struct T583 {
     void* f0;
     uint64_t f1;
 };
 // AppState
-struct T580 {
+struct T586 {
     uint64_t f0;
 };
-struct T592 { uint8_t v[256]; };
-struct T593 { T10 v[5]; };
-struct T594 { T10 v[2]; };
-struct T595 { T10 v[1]; };
-struct T596 { T10 v[4]; };
-struct T597 { T10 v[4]; };
-struct T598 { T10 v[5]; };
-struct T599 { T10 v[6]; };
-struct T600 { T10 v[6]; };
-struct T601 { T10 v[1]; };
-struct T602 { uint8_t v[40]; };
-struct T603 { T10 v[5]; };
-struct T604 { T10 v[3]; };
-struct T605 { T10 v[3]; };
-struct T606 { T10 v[10]; };
-struct T607 { uint8_t v[1]; };
-struct T608 { T10 v[2]; };
-struct T609 { T10 v[3]; };
-struct T610 { T10 v[3]; };
-struct T611 { T10 v[3]; };
-struct T612 { T10 v[3]; };
-struct T613 { T10 v[3]; };
-struct T614 { T10 v[2]; };
-struct T615 { T10 v[2]; };
-struct T616 { T10 v[1]; };
-struct T617 { T10 v[1]; };
-struct T618 { T10 v[2]; };
-struct T619 { T10 v[3]; };
-struct T620 { T10 v[2]; };
-struct T621 { T10 v[1]; };
-struct T622 { T10 v[1]; };
-struct T623 { T10 v[1]; };
-struct T624 { T10 v[1]; };
-struct T625 { T509 v[1]; };
-struct T626 { T510 v[1]; };
-struct T627 { T10 v[2]; };
-struct T628 { T10 v[4]; };
-struct T629 { T10 v[2]; };
-struct T630 { T10 v[2]; };
-struct T631 { T10 v[1]; };
-struct T632 { T10 v[3]; };
-struct T633 { T10 v[1]; };
-struct T634 { T10 v[2]; };
-struct T635 { T10 v[3]; };
-struct T636 { T10 v[4]; };
-struct T637 { T10 v[4]; };
-struct T638 { T10 v[6]; };
-struct T639 { T10 v[3]; };
-struct T640 { T510 v[1]; };
-struct T641 { T510 v[1]; };
-struct T642 { T10 v[2]; };
-struct T643 { T9 v[10]; };
-struct T644 { T509 v[1]; };
-struct T645 { T510 v[1]; };
-struct T646 { T9 v[1]; };
-struct T647 { T509 v[1]; };
-struct T648 { T510 v[1]; };
-struct T649 { T510 v[3]; };
-struct T650 { T9 v[3]; };
-struct T651 { T509 v[1]; };
-struct T652 { T510 v[2]; };
-struct T653 { T510 v[1]; };
-struct T654 { T9 v[2]; };
-struct T655 { T9 v[2]; };
-struct T656 { T509 v[2]; };
-struct T657 { T10 v[2]; };
-struct T658 { T10 v[2]; };
-struct T659 { T10 v[2]; };
-struct T660 { T10 v[1]; };
-struct T661 { T10 v[1]; };
-struct T662 { T9 v[1]; };
+struct T587 { uint8_t v[12800]; };
+struct T588 { uint64_t v[64]; };
+struct T589 { bool v[64]; };
+struct T610 { uint8_t v[256]; };
+struct T611 { T10 v[5]; };
+struct T612 { T10 v[2]; };
+struct T613 { T10 v[1]; };
+struct T614 { T10 v[4]; };
+struct T615 { T10 v[4]; };
+struct T616 { T10 v[5]; };
+struct T617 { T10 v[6]; };
+struct T618 { T10 v[6]; };
+struct T619 { T10 v[1]; };
+struct T620 { uint8_t v[40]; };
+struct T621 { T10 v[5]; };
+struct T622 { T10 v[3]; };
+struct T623 { T10 v[3]; };
+struct T624 { T10 v[10]; };
+struct T625 { uint8_t v[1]; };
+struct T626 { T10 v[2]; };
+struct T627 { T10 v[3]; };
+struct T628 { T10 v[3]; };
+struct T629 { T10 v[3]; };
+struct T630 { T10 v[3]; };
+struct T631 { T10 v[3]; };
+struct T632 { T10 v[2]; };
+struct T633 { T10 v[2]; };
+struct T634 { T10 v[1]; };
+struct T635 { T10 v[1]; };
+struct T636 { T10 v[2]; };
+struct T637 { T10 v[3]; };
+struct T638 { T10 v[2]; };
+struct T639 { T10 v[1]; };
+struct T640 { T10 v[1]; };
+struct T641 { T10 v[1]; };
+struct T642 { T10 v[1]; };
+struct T643 { T513 v[1]; };
+struct T644 { T514 v[1]; };
+struct T645 { T10 v[2]; };
+struct T646 { T10 v[4]; };
+struct T647 { T10 v[2]; };
+struct T648 { T10 v[2]; };
+struct T649 { T10 v[1]; };
+struct T650 { T10 v[3]; };
+struct T651 { T10 v[1]; };
+struct T652 { T10 v[2]; };
+struct T653 { T10 v[3]; };
+struct T654 { T10 v[4]; };
+struct T655 { T10 v[4]; };
+struct T656 { T10 v[6]; };
+struct T657 { T10 v[3]; };
+struct T658 { T10 v[4]; };
+struct T659 { T514 v[1]; };
+struct T660 { T514 v[1]; };
+struct T661 { T10 v[2]; };
+struct T662 { T9 v[10]; };
+struct T663 { T513 v[1]; };
+struct T664 { T514 v[1]; };
+struct T665 { T9 v[1]; };
+struct T666 { T513 v[1]; };
+struct T667 { T514 v[1]; };
+struct T668 { T514 v[3]; };
+struct T669 { T9 v[3]; };
+struct T670 { T513 v[1]; };
+struct T671 { T514 v[2]; };
+struct T672 { T514 v[1]; };
+struct T673 { T9 v[2]; };
+struct T674 { T9 v[2]; };
+struct T675 { T513 v[2]; };
+struct T676 { T10 v[1]; };
+struct T677 { T10 v[2]; };
+struct T678 { T10 v[2]; };
+struct T679 { T10 v[2]; };
+struct T680 { T10 v[1]; };
+struct T681 { T10 v[1]; };
+struct T682 { T10 v[2]; };
+struct T683 { T10 v[1]; };
+struct T684 { T10 v[1]; };
+struct T685 { T10 v[5]; };
+struct T686 { T10 v[1]; };
 
 extern uint32_t printf(void*, ...);
 extern uint32_t fprintf(void*, void*, ...);
@@ -768,29 +786,30 @@ T245 _G9mem_posix18tracking_allocator(void*);
 void _G9mem_posix15tracking_report(void*);
 void* _G9mem_posix10panic_proc(void*, uint32_t, uint64_t, uint64_t, void*, uint64_t);
 __attribute__((weak)) void _G9mem_posix3delI4PMap9AllocatorE(void*, T245);
+__attribute__((weak)) void _G9mem_posix3delI5Pbyte9AllocatorE(void*, T245);
 __attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE(uint64_t, T245);
-__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_229(uint64_t, T245);
 __attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_230(uint64_t, T245);
 __attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_231(uint64_t, T245);
 __attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_232(uint64_t, T245);
+__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_233(uint64_t, T245);
 __attribute__((weak)) void* _G9mem_posix3newI9AllocatorE(T245);
-__attribute__((weak)) void* _G9mem_posix3newI9AllocatorE_234(T245);
 __attribute__((weak)) void* _G9mem_posix3newI9AllocatorE_235(T245);
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI5Pbyte3i64E(void*, uint64_t);
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI7Pstring3i64E(void*, uint64_t);
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI10PJsonValue3i64E(void*, uint64_t);
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI26Pfn_r__PRequest___Response3i64E(void*, uint64_t);
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI9PDirEntry3i64E(void*, uint64_t);
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI5PAttr3i64E(void*, uint64_t);
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI5PComp3i64E(void*, uint64_t);
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI4PDef3i64E(void*, uint64_t);
+__attribute__((weak)) void* _G9mem_posix3newI9AllocatorE_236(T245);
 __attribute__((weak)) void _G9mem_posix9del_sliceI5Abyte9AllocatorE(T9, T245);
 __attribute__((weak)) void _G9mem_posix9del_sliceI7Astring9AllocatorE(T9, T245);
 __attribute__((weak)) void _G9mem_posix9del_sliceI10AJsonValue9AllocatorE(T9, T245);
 __attribute__((weak)) void _G9mem_posix9del_sliceI26Afn_r__PRequest___Response9AllocatorE(T9, T245);
-__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_248(uint64_t, T245);
-__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_249(uint64_t, T245);
-__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_250(uint64_t, T245);
+__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_241(uint64_t, T245);
+__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_242(uint64_t, T245);
+__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_243(uint64_t, T245);
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI5Pbyte3i64E(void*, uint64_t);
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI9PDirEntry3i64E(void*, uint64_t);
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI5PComp3i64E(void*, uint64_t);
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI5PAttr3i64E(void*, uint64_t);
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI7Pstring3i64E(void*, uint64_t);
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI4PDef3i64E(void*, uint64_t);
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI10PJsonValue3i64E(void*, uint64_t);
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI26Pfn_r__PRequest___Response3i64E(void*, uint64_t);
 bool _G3mem8copy_any(T10, void*, T245);
 uint64_t _G9map_posix8hash_i64(uint64_t);
 bool _G9map_posix6eq_i64(uint64_t, uint64_t);
@@ -798,33 +817,35 @@ uint64_t _G9map_posix8hash_i32(uint32_t);
 bool _G9map_posix6eq_i32(uint32_t, uint32_t);
 uint64_t _G9map_posix8hash_str(T9);
 bool _G9map_posix6eq_str(T9, T9);
-__attribute__((weak)) uint64_t _G9map_posix9map_slotsI4PMapE(void*);
 __attribute__((weak)) bool _G9map_posix9map_get_mI3Map6string10PJsonValueE(T336, T9, void*);
-__attribute__((weak)) void _G9map_posix8map_freeI4PMapE(void*);
-__attribute__((weak)) void _G9map_posix8map_freeI4PMapE_264(void*);
-__attribute__((weak)) bool _G9map_posix7map_putI4PMap6string9JsonValueE(void*, T9, T340);
+__attribute__((weak)) bool _G9map_posix7map_putI4PMap6string9JsonValueE(void*, T9, T338);
 __attribute__((weak)) bool _G9map_posix7map_putI4PMap6string6stringE(void*, T9, T9);
 __attribute__((weak)) bool _G9map_posix7map_putI4PMap6string25fn_r__PRequest___ResponseE(void*, T9, void*);
-__attribute__((weak)) bool _G9map_posix13map_slot_fullI4PMap3i64E(void*, uint64_t);
-__attribute__((weak)) T336 _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE(uint64_t, void*, void*, T245);
-__attribute__((weak)) T346 _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_270(uint64_t, void*, void*, T245);
-__attribute__((weak)) T348 _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_271(uint64_t, void*, void*, T245);
 __attribute__((weak)) bool _G9map_posix7map_getI4PMap6string10PJsonValueE(void*, T9, void*);
 __attribute__((weak)) bool _G9map_posix7map_getI4PMap6string7PstringE(void*, T9, void*);
 __attribute__((weak)) bool _G9map_posix7map_getI4PMap6string26Pfn_r__PRequest___ResponseE(void*, T9, void*);
+__attribute__((weak)) T336 _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE(uint64_t, void*, void*, T245);
+__attribute__((weak)) T346 _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_270(uint64_t, void*, void*, T245);
+__attribute__((weak)) T348 _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_271(uint64_t, void*, void*, T245);
+__attribute__((weak)) uint64_t _G9map_posix9map_slotsI4PMapE(void*);
+__attribute__((weak)) uint64_t _G9map_posix9map_slotsI4PMapE_273(void*);
+__attribute__((weak)) void _G9map_posix8map_freeI4PMapE(void*);
+__attribute__((weak)) void _G9map_posix8map_freeI4PMapE_275(void*);
 __attribute__((weak)) void* _G9map_posix11map_get_ptrI4PMap6stringE(void*, T9);
-__attribute__((weak)) void _G9map_posix17map_insert_nogrowI4PMap6string9JsonValueE(void*, T9, T340);
-__attribute__((weak)) void _G9map_posix17map_insert_nogrowI4PMap6string6stringE(void*, T9, T9);
-__attribute__((weak)) void _G9map_posix17map_insert_nogrowI4PMap6string25fn_r__PRequest___ResponseE(void*, T9, void*);
+__attribute__((weak)) bool _G9map_posix13map_slot_fullI4PMap3i64E(void*, uint64_t);
+__attribute__((weak)) bool _G9map_posix13map_slot_fullI4PMap3i64E_278(void*, uint64_t);
 __attribute__((weak)) bool _G9map_posix10map_resizeI4PMap3i64E(void*, uint64_t);
 __attribute__((weak)) bool _G9map_posix10map_resizeI4PMap3i64E_280(void*, uint64_t);
 __attribute__((weak)) bool _G9map_posix10map_resizeI4PMap3i64E_281(void*, uint64_t);
-__attribute__((weak)) uint64_t _G9map_posix8map_findI4PMap6stringE(void*, T9);
-__attribute__((weak)) uint64_t _G9map_posix8map_findI4PMap6stringE_283(void*, T9);
-__attribute__((weak)) uint64_t _G9map_posix8map_findI4PMap6stringE_284(void*, T9);
+__attribute__((weak)) void _G9map_posix17map_insert_nogrowI4PMap6string9JsonValueE(void*, T9, T338);
+__attribute__((weak)) void _G9map_posix17map_insert_nogrowI4PMap6string6stringE(void*, T9, T9);
+__attribute__((weak)) void _G9map_posix17map_insert_nogrowI4PMap6string25fn_r__PRequest___ResponseE(void*, T9, void*);
 __attribute__((weak)) bool _G9map_posix11map_reserveI4PMap3i64E(void*, uint64_t);
 __attribute__((weak)) bool _G9map_posix11map_reserveI4PMap3i64E_286(void*, uint64_t);
 __attribute__((weak)) bool _G9map_posix11map_reserveI4PMap3i64E_287(void*, uint64_t);
+__attribute__((weak)) uint64_t _G9map_posix8map_findI4PMap6stringE(void*, T9);
+__attribute__((weak)) uint64_t _G9map_posix8map_findI4PMap6stringE_289(void*, T9);
+__attribute__((weak)) uint64_t _G9map_posix8map_findI4PMap6stringE_290(void*, T9);
 T9 _G8io_posix9open_file(T9, T245);
 uint8_t _G8io_posix11dirent_byte(void*, uint64_t);
 bool _G8io_posix13dirent_is_dot(void*);
@@ -832,16 +853,16 @@ uint64_t _G8io_posix11dirent_kind(void*);
 bool _G8io_posix13dir_name_less(T9, T9);
 void _G8io_posix16sort_dir_entries(T9);
 T9 _G8io_posix8list_dir(T9, T245);
-__attribute__((weak)) T374 _G14dynarray_posix8dyn_makeI3i649AllocatorE(uint64_t, T245);
-__attribute__((weak)) bool _G14dynarray_posix8dyn_pushI9PDynArray4byteE(void*, uint8_t);
-__attribute__((weak)) void _G14dynarray_posix8dyn_freeI9PDynArrayE(void*);
 __attribute__((weak)) T9 _G14dynarray_posix9dyn_sliceI9PDynArrayE(void*);
+__attribute__((weak)) void _G14dynarray_posix8dyn_freeI9PDynArrayE(void*);
+__attribute__((weak)) bool _G14dynarray_posix8dyn_pushI9PDynArray4byteE(void*, uint8_t);
+__attribute__((weak)) T380 _G14dynarray_posix8dyn_makeI3i649AllocatorE(uint64_t, T245);
 __attribute__((weak)) bool _G14dynarray_posix8dyn_growI9PDynArray3i644byteE(void*, uint64_t, uint8_t);
 void _G10json_posix9json_fail(void*, T9, uint64_t);
 void _G10json_posix12json_skip_ws(void*);
 uint64_t _G10json_posix9json_hex4(T9, uint64_t);
 void _G10json_posix9json_emit(T9, bool, uint64_t, uint8_t);
-void _G10json_posix9json_free(T340, T245);
+void _G10json_posix9json_free(T338, T245);
 uint64_t _G10json_posix11json_decode(void*, uint64_t, T9, bool, void*);
 bool _G10json_posix17json_parse_string(void*, void*);
 bool _G10json_posix17json_parse_number(void*, void*);
@@ -849,16 +870,16 @@ bool _G10json_posix13json_obj_fail(void*, void*);
 bool _G10json_posix17json_parse_object(void*, void*, uint64_t);
 bool _G10json_posix16json_parse_value(void*, void*, uint64_t);
 bool _G10json_posix10json_parse(T9, void*, T245);
-T340 _G10json_posix11json_object(T245);
-bool _G10json_posix8json_set(T340, T9, T340);
-bool _G10json_posix8json_get(T340, T9, void*);
+T338 _G10json_posix11json_object(T245);
+bool _G10json_posix8json_set(T338, T9, T338);
+bool _G10json_posix8json_get(T338, T9, void*);
 void _G10json_posix8json_put(void*, uint8_t);
 void _G10json_posix12json_put_str(void*, T9);
 uint8_t _G10json_posix14json_hex_digit(uint8_t);
 void _G10json_posix17json_write_string(void*, T9);
 void _G10json_posix17json_write_number(void*, double);
-void _G10json_posix16json_write_value(void*, T340);
-T9 _G10json_posix9json_dump(T340, T245);
+void _G10json_posix16json_write_value(void*, T338);
+T9 _G10json_posix9json_dump(T338, T245);
 extern uint32_t pthread_create(void*, void*, void*, void*);
 extern uint32_t pthread_join(uint64_t, void*);
 extern uint32_t pthread_detach(uint64_t);
@@ -877,10 +898,10 @@ extern uint32_t pthread_cond_destroy(void*);
 extern uint32_t sched_yield(void);
 extern uint32_t usleep(uint32_t);
 void* _G13threads_posix17thread_trampoline(void*);
-uint32_t _G13threads_posix11thread_join(T425);
-uint32_t _G13threads_posix13thread_detach(T425);
-T425 _G13threads_posix11thread_self(void);
-bool _G13threads_posix12thread_equal(T425, T425);
+uint32_t _G13threads_posix11thread_join(T428);
+uint32_t _G13threads_posix13thread_detach(T428);
+T428 _G13threads_posix11thread_self(void);
+bool _G13threads_posix12thread_equal(T428, T428);
 void _G13threads_posix12thread_yield(void);
 uint32_t _G13threads_posix10mutex_init(void*);
 uint32_t _G13threads_posix10mutex_lock(void*);
@@ -892,8 +913,8 @@ uint32_t _G13threads_posix9cond_wait(void*, void*);
 uint32_t _G13threads_posix11cond_signal(void*);
 uint32_t _G13threads_posix14cond_broadcast(void*);
 uint32_t _G13threads_posix12cond_destroy(void*);
-__attribute__((weak)) T425 _G13threads_posix12thread_spawnI24fn_arg__PConnData___void9PConnDataE(void*, void*);
-T444 _G20string_builder_posix7sb_make(T245);
+__attribute__((weak)) T428 _G13threads_posix12thread_spawnI24fn_arg__PConnData___void9PConnDataE(void*, void*);
+T447 _G20string_builder_posix7sb_make(T245);
 void _G20string_builder_posix7sb_init(void*, T245);
 void _G20string_builder_posix8sb_clear(void*);
 uint64_t _G20string_builder_posix6sb_len(void*);
@@ -919,29 +940,30 @@ bool _G4http14http_ends_with(T9, T9);
 uint64_t _G4http15http_parse_uint(T9);
 T9 _G4http15http_take_until(void*, uint8_t);
 T9 _G4http22http_request_next_line(void*);
-T467 _G4http17http_parse_header(T9);
+T470 _G4http17http_parse_header(T9);
 bool _G4http10req_header(void*, T9, void*);
 bool _G4http9req_query(void*, T9, void*);
 bool _G4http8req_json(void*, void*);
-T466 _G4http8res_text(T9, uint64_t);
-T466 _G4http8res_html(T9, uint64_t);
-T466 _G4http8res_json(T9, uint64_t);
+T469 _G4http8res_text(T9, uint64_t);
+T469 _G4http8res_html(T9, uint64_t);
+T469 _G4http8res_json(T9, uint64_t);
 void _G4http10res_header(void*, void*, T9, T9);
-T466 _G4http12res_redirect(void*, T9, uint64_t);
+T469 _G4http12res_redirect(void*, T9, uint64_t);
 T9 _G4http9http_mime(T9);
-T466 _G4http8res_file(void*, T9, T9);
+T469 _G4http8res_file(void*, T9, T9);
 bool _G4http16http_path_unsafe(T9);
-T466 _G4http10res_static(void*, T9, T9);
+T469 _G4http10res_static(void*, T9, T9);
 T9 _G4http11http_reason(uint64_t);
-T9 _G4http14http_serialize(T245, T466);
+T9 _G4http14http_serialize(T245, T469);
 bool _G4http15http_parse_head(T9, void*, T245);
 uint64_t _G4http20http_find_header_end(T9, uint64_t, uint64_t);
 uint64_t _G4http9conn_recv(void*, T9);
 void _G4http9conn_send(void*, T9);
 void _G4http10conn_close(void*);
 uint64_t _G4http17http_read_request(void*, T245, void*);
-T466 _G4http22http_default_not_found(void*);
-T468 _G4http16http_server_make(uint16_t, void*);
+T469 _G4http22http_default_not_found(void*);
+T471 _G4http16http_server_make(uint16_t, void*);
+void _G4http14http_free_keys(void*);
 void _G4http16http_server_free(void*);
 void _G4http10http_route(void*, T9, T9, void*);
 void _G4http8http_get(void*, T9, void*);
@@ -952,35 +974,35 @@ void _G4http17handle_connection(void*);
 void _G4http21http_spawn_connection(void*, T156, T235, bool);
 uint32_t _G4http10serve_http(void*);
 uint32_t _G4http11serve_https(void*, T9, T9);
-T509 _G9gala_html4attr(T9, T9);
-T510 _G9gala_html4text(T245, T9);
-T510 _G9gala_html2el(T245, T9, T9, T9);
-T510 _G9gala_html9with_attr(T245, T510, T9);
-T509 _G9gala_html5class(T245, T9);
-T509 _G9gala_html5style(T245, T9);
-T510 _G9gala_html10tag_script(T245, T9);
-T510 _G9gala_html6script(T245, T9);
-T510 _G9gala_html3div(T245, T9);
-T510 _G9gala_html4span(T245, T9);
-T510 _G9gala_html6button(T245, T510, T9);
-T510 _G9gala_html6action(T245, T9);
-T510 _G9gala_html4para(T245, T9);
-T510 _G9gala_html2h1(T245, T9);
-T510 _G9gala_html3img(T245, T9);
+T513 _G9gala_html4attr(T9, T9);
+T514 _G9gala_html4text(T245, T9);
+T514 _G9gala_html2el(T245, T9, T9, T9);
+T514 _G9gala_html9with_attr(T245, T514, T9);
+T513 _G9gala_html5class(T245, T9);
+T513 _G9gala_html5style(T245, T9);
+T514 _G9gala_html10tag_script(T245, T9);
+T514 _G9gala_html6script(T245, T9);
+T514 _G9gala_html3div(T245, T9);
+T514 _G9gala_html4span(T245, T9);
+T514 _G9gala_html6button(T245, T514, T9);
+T514 _G9gala_html6action(T245, T9);
+T514 _G9gala_html4para(T245, T9);
+T514 _G9gala_html2h1(T245, T9);
+T514 _G9gala_html3img(T245, T9);
 bool _G9gala_html11html_str_eq(T9, T9);
 bool _G9gala_html7is_void(T9);
-T510 _G9gala_html8tag_head(T245, T9);
-T510 _G9gala_html8tag_body(T245, T9);
-T510 _G9gala_html9tag_title(T245, T9);
-T510 _G9gala_html12meta_charset(T245);
-T510 _G9gala_html9html_page(T245, T510, T510);
-void _G9gala_html11render_page(void*, T510);
+T514 _G9gala_html8tag_head(T245, T9);
+T514 _G9gala_html8tag_body(T245, T9);
+T514 _G9gala_html9tag_title(T245, T9);
+T514 _G9gala_html12meta_charset(T245);
+T514 _G9gala_html9html_page(T245, T514, T514);
+void _G9gala_html11render_page(void*, T514);
 void _G9gala_html17sb_append_escaped(void*, T9);
-void _G9gala_html6render(void*, T510);
-T538 _G9templates9empty_def(T245);
-T539 _G9templates8env_make(T245);
+void _G9gala_html6render(void*, T514);
+T542 _G9templates9empty_def(T245);
+T543 _G9templates8env_make(T245);
 bool _G9templates8env_find(void*, T9, void*);
-void _G9templates7env_add(void*, T538, T9);
+void _G9templates7env_add(void*, T542, T9);
 bool _G9templates15env_mark_loaded(void*, T9);
 bool _G9templates9cache_get(T9, void*);
 bool _G9templates9load_file(T245, T9, void*);
@@ -995,8 +1017,8 @@ void _G9templates7skip_ws(void*);
 T9 _G9templates10read_ident(void*);
 bool _G9templates6cur_at(void*, T9);
 bool _G9templates7line_is(T9, uint64_t, T9);
-bool _G9templates9scope_get(T537, T9, void*);
-T537 _G9templates11empty_scope(T245);
+bool _G9templates9scope_get(T541, T9, void*);
+T541 _G9templates11empty_scope(T245);
 void _G9templates13comment_error(void*, T9, T9);
 bool _G9templates16parse_param_list(T245, void*, void*);
 uint64_t _G9templates9parse_def(T245, T9, uint64_t, void*);
@@ -1004,28 +1026,39 @@ uint64_t _G9templates17parse_page_params(T245, T9, void*);
 bool _G9templates9load_into(void*, T9, void*);
 void _G9templates11import_file(void*, T9);
 void _G9templates9scan_file(void*, T9, T9, void*);
-bool _G9templates10parse_args(void*, void*, T537, uint64_t, void*);
-bool _G9templates9parse_arg(void*, void*, T537, uint64_t, void*);
-void _G9templates16render_component(void*, void*, T538, T9, uint64_t);
-uint64_t _G9templates8try_call(void*, void*, T9, uint64_t, uint64_t, T537, uint64_t);
-uint64_t _G9templates7try_var(void*, T9, uint64_t, uint64_t, T537);
-void _G9templates11render_text(void*, void*, T9, T537, uint64_t);
+bool _G9templates10parse_args(void*, void*, T541, uint64_t, void*);
+bool _G9templates9parse_arg(void*, void*, T541, uint64_t, void*);
+void _G9templates16render_component(void*, void*, T542, T9, uint64_t);
+uint64_t _G9templates8try_call(void*, void*, T9, uint64_t, uint64_t, T541, uint64_t);
+uint64_t _G9templates7try_var(void*, T9, uint64_t, uint64_t, T541);
+void _G9templates11render_text(void*, void*, T9, T541, uint64_t);
 T9 _G9templates13any_to_string(T245, T10);
 T9 _G9templates15anys_to_strings(T245, T9);
 bool _G9templates20render_template_file(T245, T9, T9, void*);
-T466 _G9templates12res_template(void*, T9, T9);
+T469 _G9templates12res_template(void*, T9, T9);
+bool _G9templates21render_component_file(T245, T9, T9, T9, void*);
+T469 _G9templates13res_component(void*, T9, T9, T9);
 T9 _G4main14slice_from_ptr(void*, uint64_t);
-T510 _G4main11pink_button(T245, T9, T510);
-T466 _G4main11handle_home(void*);
-T466 _G4main12handle_image(void*);
-T466 _G4main11handle_html(void*);
-T466 _G4main15handle_endpoint(void*);
-T466 _G4main11handle_hits(void*);
-T466 _G4main11handle_echo(void*);
-T466 _G4main13handle_static(void*);
-T466 _G4main11handle_quit(void*);
-T466 _G4main12handle_index(void*);
+T514 _G4main11pink_button(T245, T9, T514);
+T469 _G4main11handle_home(void*);
+T469 _G4main12handle_image(void*);
+T469 _G4main11handle_html(void*);
+T469 _G4main15handle_endpoint(void*);
+T469 _G4main11handle_hits(void*);
+T469 _G4main11handle_echo(void*);
+T469 _G4main13handle_static(void*);
+T469 _G4main11handle_quit(void*);
+T469 _G4main12handle_index(void*);
+T469 _G4main13handle_button(void*);
+T469 _G4main11handle_ball(void*);
+T9 _G4main9todo_text(uint64_t);
+T469 _G4main12render_todos(void*);
+T469 _G4main15handle_todo_add(void*);
+T469 _G4main18handle_todo_toggle(void*);
+T469 _G4main15handle_todo_del(void*);
+T469 _G4main16handle_todo_page(void*);
 uint32_t gala_main(void);
+bool _G4main9parse_i64(T9, void*);
 void gala_init_globals(void);
 
 static T11 gala_type_info[6] = {
@@ -1134,6 +1167,10 @@ uint64_t _G4http14MAX_BODY_BYTES = ((uint64_t)1048576ULL);
 bool _G4http7running = ((bool)1);
 void* _G9templates10file_cache = ((void*)0ULL);
 bool _G9templates13cache_filling = ((bool)0);
+T587 _G4main8todo_buf = ((T587){ 0 });
+T588 _G4main8todo_len = ((T588){ 0 });
+T589 _G4main9todo_done = ((T589){ 0 });
+uint64_t _G4main10todo_count = ((uint64_t)0ULL);
 
 uint64_t _G10core_posix8write_fd(uint32_t l0, T9 l1) {
     uint64_t l2; // total
@@ -1838,7 +1875,7 @@ __attribute__((weak)) void* _G4core8raw_dataI10AJsonValueE(T9 l0) {
     if (((bool)(((l0).f1) == (((uint64_t)0ULL))))) {
         return ((void*)(uintptr_t)(((uint64_t)0ULL)));
     }
-    return ((void*)&((*(T340*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(T340)))))));
+    return ((void*)&((*(T338*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(T338)))))));
 }
 
 __attribute__((weak)) void* _G4core8raw_dataI26Afn_r__PRequest___ResponseE(T9 l0) {
@@ -2095,7 +2132,7 @@ T160 _G9net_posix12net_send_raw(T156 l0, void* l1, uint64_t l2) {
 }
 
 T159 _G9net_posix11tcp_connect(T9 l0, uint16_t l1) {
-    T592 l2; // host_buf
+    T610 l2; // host_buf
     uint64_t l3; // i
     T158 l4; // port_buf
     uint64_t l5; // pv
@@ -2112,7 +2149,7 @@ T159 _G9net_posix11tcp_connect(T9 l0, uint16_t l1) {
     if (((bool)((((bool)(((l0).f1) == (((uint64_t)0ULL))))) || (((bool)((int64_t)((l0).f1) >= (int64_t)(((uint64_t)256ULL)))))))) {
         return _G10net_common12net_sock_err(_G10net_common9net_error(_G10net_common19NET_ERR_BAD_ADDRESS, ((uint32_t)0ULL)));
     }
-    l2 = ((T592){ 0 });
+    l2 = ((T610){ 0 });
     l3 = ((uint64_t)0ULL);
     for (;;) {
         if (!(((bool)((int64_t)(l3) < (int64_t)((l0).f1))))) break;
@@ -2333,17 +2370,17 @@ void _G9tls_posix10tls_report(void* l0, T9 l1, uint32_t l2) {
     uint32_t l6; // $box
     T9 l7; // $box
     uint64_t l8; // $box
-    T593 l9; // $va
+    T611 l9; // $va
     uint64_t l10; // e
-    T592 l11; // buf
+    T610 l11; // buf
     uint64_t l12; // n
     T9 l13; // $box
     uint64_t l14; // $lo
     uint64_t l15; // $hi
     T9 l16; // $box
-    T594 l17; // $va
+    T612 l17; // $va
     l3 = SSL_get_error(l0, l2);
-    (void)(_G4core7println(({ l9 = ((T593){ { ({ l4 = l1;
+    (void)(_G4core7println(({ l9 = ((T611){ { ({ l4 = l1;
 ((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }), ({ l5 = ((T9){ (void*)"failed: SSL_get_error =", 23 });
 ((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }), ({ l6 = l3;
 ((T10){ ((void*)&(l6)), ((uint64_t)1ULL) }); }), ({ l7 = ((T9){ (void*)" verify_result =", 16 });
@@ -2356,7 +2393,7 @@ void _G9tls_posix10tls_report(void* l0, T9 l1, uint32_t l2) {
         if (((bool)((l10) == (((uint64_t)0ULL))))) {
             goto L0_brk;
         }
-        l11 = ((T592){ 0 });
+        l11 = ((T610){ 0 });
         (void)(ERR_error_string_n(l10, ((void*)&((l11).v[((uint64_t)0ULL)])), ((uint64_t)256ULL)));
         l12 = ((uint64_t)0ULL);
         for (;;) {
@@ -2367,7 +2404,7 @@ void _G9tls_posix10tls_report(void* l0, T9 l1, uint32_t l2) {
         L1_brk: ;
         l14 = ((uint64_t)0ULL);
         l15 = l12;
-        (void)(_G4core7println(({ l17 = ((T594){ { ({ l13 = ((T9){ (void*)"  openssl:", 10 });
+        (void)(_G4core7println(({ l17 = ((T612){ { ({ l13 = ((T9){ (void*)"  openssl:", 10 });
 ((T10){ ((void*)&(l13)), ((uint64_t)0ULL) }); }), ({ l16 = ({ T9 bc0_s = ((T9){ ((void*)((uint8_t*)(((void*)&(l11))) + (int64_t)(int64_t)(l14) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l15) - (l14))) }); T9 bc0_d; __builtin_memcpy(&bc0_d, &bc0_s, sizeof(bc0_d)); bc0_d; });
 ((T10){ ((void*)&(l16)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l17)), ((uint64_t)2ULL) }); })));
@@ -2442,13 +2479,13 @@ T235 _G9tls_posix10tls_accept(void* l0, T156 l1) {
 }
 
 T235 _G9tls_posix11tls_connect(void* l0, T156 l1, T9 l2) {
-    T592 l3; // host_buf
+    T610 l3; // host_buf
     uint64_t l4; // i
     void* l5; // ssl
     T9 l6; // $box
-    T595 l7; // $va
+    T613 l7; // $va
     uint32_t l8; // ret
-    l3 = ((T592){ 0 });
+    l3 = ((T610){ 0 });
     if (((bool)((((bool)(((l2).f1) == (((uint64_t)0ULL))))) || (((bool)((int64_t)((l2).f1) >= (int64_t)(((uint64_t)256ULL)))))))) {
         return ((T235){ ((void*)0ULL), l1 });
     }
@@ -2467,7 +2504,7 @@ T235 _G9tls_posix11tls_connect(void* l0, T156 l1, T9 l2) {
     (void)(SSL_set_fd(l5, ((uint32_t)((l1).f0))));
     (void)(SSL_ctrl(l5, _G9tls_posix28SSL_CTRL_SET_TLSEXT_HOSTNAME, _G9tls_posix25TLSEXT_NAMETYPE_host_name, ({ void* bc1_s = ((void*)&((l3).v[((uint64_t)0ULL)])); void* bc1_d; __builtin_memcpy(&bc1_d, &bc1_s, sizeof(bc1_d)); bc1_d; })));
     if (((bool)((SSL_set1_host(l5, ((void*)&((l3).v[((uint64_t)0ULL)])))) != (((uint32_t)1ULL))))) {
-        (void)(_G4core7println(({ l7 = ((T595){ { ({ l6 = ((T9){ (void*)"SSL_set1_host failed", 20 });
+        (void)(_G4core7println(({ l7 = ((T613){ { ({ l6 = ((T9){ (void*)"SSL_set1_host failed", 20 });
 ((T10){ ((void*)&(l6)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l7)), ((uint64_t)1ULL) }); })));
         (void)(SSL_free(l5));
@@ -2786,25 +2823,25 @@ void* _G9mem_posix10arena_proc(void* l0, uint32_t l1, uint64_t l2, uint64_t l3, 
     uint64_t l9; // $box
     uint64_t l10; // $box
     uint64_t l11; // $box
-    T596 l12; // $va
+    T614 l12; // $va
     void* l13; // p
     T9 l14; // $box
     uint64_t l15; // $box
     uint64_t l16; // $box
     uint64_t l17; // $box
-    T597 l18; // $va
+    T615 l18; // $va
     void* l19; // p
     T9 l20; // $box
     uint64_t l21; // $box
     uint64_t l22; // $box
     uint64_t l23; // $box
     uint64_t l24; // $box
-    T598 l25; // $va
+    T616 l25; // $va
     l6 = ({ void* bc10_s = l0; void* bc10_d; __builtin_memcpy(&bc10_d, &bc10_s, sizeof(bc10_d)); bc10_d; });
     if (((bool)((l1) == (_G9mem_posix10MODE_ALLOC)))) {
         l7 = _G9mem_posix10arena_push(l6, l2, l3);
         if (((bool)((l7) == (((void*)0ULL))))) {
-            (void)(_G4core5panic(({ l12 = ((T596){ { ({ l8 = ((T9){ (void*)"Arena out of memory: tried to allocate {} bytes, {} of {} used.", 63 });
+            (void)(_G4core5panic(({ l12 = ((T614){ { ({ l8 = ((T9){ (void*)"Arena out of memory: tried to allocate {} bytes, {} of {} used.", 63 });
 ((T10){ ((void*)&(l8)), ((uint64_t)0ULL) }); }), ({ l9 = l2;
 ((T10){ ((void*)&(l9)), ((uint64_t)3ULL) }); }), ({ l10 = ((*(T272*)(l6))).f2;
 ((T10){ ((void*)&(l10)), ((uint64_t)3ULL) }); }), ({ l11 = ((*(T272*)(l6))).f1;
@@ -2827,7 +2864,7 @@ void* _G9mem_posix10arena_proc(void* l0, uint32_t l1, uint64_t l2, uint64_t l3, 
         if (((bool)((l4) == (((void*)0ULL))))) {
             l13 = _G9mem_posix10arena_push(l6, l2, l3);
             if (((bool)((l13) == (((void*)0ULL))))) {
-                (void)(_G4core5panic(({ l18 = ((T597){ { ({ l14 = ((T9){ (void*)"Arena out of memory: tried to allocate {} bytes, {} of {} used.", 63 });
+                (void)(_G4core5panic(({ l18 = ((T615){ { ({ l14 = ((T9){ (void*)"Arena out of memory: tried to allocate {} bytes, {} of {} used.", 63 });
 ((T10){ ((void*)&(l14)), ((uint64_t)0ULL) }); }), ({ l15 = l2;
 ((T10){ ((void*)&(l15)), ((uint64_t)3ULL) }); }), ({ l16 = ((*(T272*)(l6))).f2;
 ((T10){ ((void*)&(l16)), ((uint64_t)3ULL) }); }), ({ l17 = ((*(T272*)(l6))).f1;
@@ -2845,7 +2882,7 @@ void* _G9mem_posix10arena_proc(void* l0, uint32_t l1, uint64_t l2, uint64_t l3, 
         }
         l19 = _G9mem_posix10arena_push(l6, l2, l3);
         if (((bool)((l19) == (((void*)0ULL))))) {
-            (void)(_G4core5panic(({ l25 = ((T598){ { ({ l20 = ((T9){ (void*)"Arena out of memory: tried to grow an allocation from {} to {} bytes, {} of {} used.", 84 });
+            (void)(_G4core5panic(({ l25 = ((T616){ { ({ l20 = ((T9){ (void*)"Arena out of memory: tried to grow an allocation from {} to {} bytes, {} of {} used.", 84 });
 ((T10){ ((void*)&(l20)), ((uint64_t)0ULL) }); }), ({ l21 = l5;
 ((T10){ ((void*)&(l21)), ((uint64_t)3ULL) }); }), ({ l22 = l2;
 ((T10){ ((void*)&(l22)), ((uint64_t)3ULL) }); }), ({ l23 = ((*(T272*)(l6))).f2;
@@ -3066,15 +3103,15 @@ void _G9mem_posix15tracking_report(void* l0) {
     uint64_t l4; // $box
     T9 l5; // $box
     uint64_t l6; // $box
-    T599 l7; // $va
+    T617 l7; // $va
     T9 l8; // $box
     uint64_t l9; // $box
     T9 l10; // $box
     uint64_t l11; // $box
     T9 l12; // $box
     uint64_t l13; // $box
-    T600 l14; // $va
-    (void)(_G4core7println(({ l7 = ((T599){ { ({ l1 = ((T9){ (void*)"allocs:", 7 });
+    T618 l14; // $va
+    (void)(_G4core7println(({ l7 = ((T617){ { ({ l1 = ((T9){ (void*)"allocs:", 7 });
 ((T10){ ((void*)&(l1)), ((uint64_t)0ULL) }); }), ({ l2 = ((*(T297*)(l0))).f1;
 ((T10){ ((void*)&(l2)), ((uint64_t)2ULL) }); }), ({ l3 = ((T9){ (void*)"frees:", 6 });
 ((T10){ ((void*)&(l3)), ((uint64_t)0ULL) }); }), ({ l4 = ((*(T297*)(l0))).f2;
@@ -3082,7 +3119,7 @@ void _G9mem_posix15tracking_report(void* l0) {
 ((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }), ({ l6 = ((*(T297*)(l0))).f3;
 ((T10){ ((void*)&(l6)), ((uint64_t)2ULL) }); }) } });
 ((T9){ ((void*)&(l7)), ((uint64_t)6ULL) }); })));
-    (void)(_G4core7println(({ l14 = ((T600){ { ({ l8 = ((T9){ (void*)"live bytes:", 11 });
+    (void)(_G4core7println(({ l14 = ((T618){ { ({ l8 = ((T9){ (void*)"live bytes:", 11 });
 ((T10){ ((void*)&(l8)), ((uint64_t)0ULL) }); }), ({ l9 = ((*(T297*)(l0))).f4;
 ((T10){ ((void*)&(l9)), ((uint64_t)2ULL) }); }), ({ l10 = ((T9){ (void*)"peak:", 5 });
 ((T10){ ((void*)&(l10)), ((uint64_t)0ULL) }); }), ({ l11 = ((*(T297*)(l0))).f5;
@@ -3094,8 +3131,8 @@ void _G9mem_posix15tracking_report(void* l0) {
 
 void* _G9mem_posix10panic_proc(void* l0, uint32_t l1, uint64_t l2, uint64_t l3, void* l4, uint64_t l5) {
     T9 l6; // $box
-    T601 l7; // $va
-    (void)(_G4core8eprintln(({ l7 = ((T601){ { ({ l6 = ((T9){ (void*)"PANIC: attempted allocation operation on a wrapped buffer", 57 });
+    T619 l7; // $va
+    (void)(_G4core8eprintln(({ l7 = ((T619){ { ({ l6 = ((T9){ (void*)"PANIC: attempted allocation operation on a wrapped buffer", 57 });
 ((T10){ ((void*)&(l6)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l7)), ((uint64_t)1ULL) }); })));
     (void)(exit(((uint32_t)1ULL)));
@@ -3106,83 +3143,81 @@ __attribute__((weak)) void _G9mem_posix3delI4PMap9AllocatorE(void* l0, T245 l1) 
     (void)(_G9mem_posix7dealloc(({ void* bc18_s = l0; void* bc18_d; __builtin_memcpy(&bc18_d, &bc18_s, sizeof(bc18_d)); bc18_d; }), ((uint64_t)96ULL), l1));
 }
 
+__attribute__((weak)) void _G9mem_posix3delI5Pbyte9AllocatorE(void* l0, T245 l1) {
+    (void)(_G9mem_posix7dealloc(({ void* bc19_s = l0; void* bc19_d; __builtin_memcpy(&bc19_d, &bc19_s, sizeof(bc19_d)); bc19_d; }), ((uint64_t)1ULL), l1));
+}
+
 __attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE(uint64_t l0, T245 l1) {
     uint64_t l2; // size
     void* l3; // p
     if (((bool)((int64_t)(l0) <= (int64_t)(((uint64_t)0ULL))))) {
-        return _G9mem_posix10slice_fromI9PDirEntry3i64E(({ uint64_t bc19_s = ((uint64_t)0ULL); void* bc19_d; __builtin_memcpy(&bc19_d, &bc19_s, sizeof(bc19_d)); bc19_d; }), ((uint64_t)0ULL));
+        return _G9mem_posix10slice_fromI9PDirEntry3i64E(({ uint64_t bc20_s = ((uint64_t)0ULL); void* bc20_d; __builtin_memcpy(&bc20_d, &bc20_s, sizeof(bc20_d)); bc20_d; }), ((uint64_t)0ULL));
     }
     l2 = ((uint64_t)24ULL);
     l3 = _G9mem_posix5alloc(((uint64_t)((l2) * (l0))), _G9mem_posix14align_for_size(l2), l1);
     if (((bool)((l3) == (((void*)0ULL))))) {
-        return _G9mem_posix10slice_fromI9PDirEntry3i64E(({ uint64_t bc20_s = ((uint64_t)0ULL); void* bc20_d; __builtin_memcpy(&bc20_d, &bc20_s, sizeof(bc20_d)); bc20_d; }), ((uint64_t)0ULL));
+        return _G9mem_posix10slice_fromI9PDirEntry3i64E(({ uint64_t bc21_s = ((uint64_t)0ULL); void* bc21_d; __builtin_memcpy(&bc21_d, &bc21_s, sizeof(bc21_d)); bc21_d; }), ((uint64_t)0ULL));
     }
-    return _G9mem_posix10slice_fromI9PDirEntry3i64E(({ void* bc21_s = l3; void* bc21_d; __builtin_memcpy(&bc21_d, &bc21_s, sizeof(bc21_d)); bc21_d; }), l0);
-}
-
-__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_229(uint64_t l0, T245 l1) {
-    uint64_t l2; // size
-    void* l3; // p
-    if (((bool)((int64_t)(l0) <= (int64_t)(((uint64_t)0ULL))))) {
-        return _G9mem_posix10slice_fromI5PAttr3i64E(({ uint64_t bc22_s = ((uint64_t)0ULL); void* bc22_d; __builtin_memcpy(&bc22_d, &bc22_s, sizeof(bc22_d)); bc22_d; }), ((uint64_t)0ULL));
-    }
-    l2 = ((uint64_t)32ULL);
-    l3 = _G9mem_posix5alloc(((uint64_t)((l2) * (l0))), _G9mem_posix14align_for_size(l2), l1);
-    if (((bool)((l3) == (((void*)0ULL))))) {
-        return _G9mem_posix10slice_fromI5PAttr3i64E(({ uint64_t bc23_s = ((uint64_t)0ULL); void* bc23_d; __builtin_memcpy(&bc23_d, &bc23_s, sizeof(bc23_d)); bc23_d; }), ((uint64_t)0ULL));
-    }
-    return _G9mem_posix10slice_fromI5PAttr3i64E(({ void* bc24_s = l3; void* bc24_d; __builtin_memcpy(&bc24_d, &bc24_s, sizeof(bc24_d)); bc24_d; }), l0);
+    return _G9mem_posix10slice_fromI9PDirEntry3i64E(({ void* bc22_s = l3; void* bc22_d; __builtin_memcpy(&bc22_d, &bc22_s, sizeof(bc22_d)); bc22_d; }), l0);
 }
 
 __attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_230(uint64_t l0, T245 l1) {
     uint64_t l2; // size
     void* l3; // p
     if (((bool)((int64_t)(l0) <= (int64_t)(((uint64_t)0ULL))))) {
-        return _G9mem_posix10slice_fromI5PComp3i64E(({ uint64_t bc25_s = ((uint64_t)0ULL); void* bc25_d; __builtin_memcpy(&bc25_d, &bc25_s, sizeof(bc25_d)); bc25_d; }), ((uint64_t)0ULL));
+        return _G9mem_posix10slice_fromI5PComp3i64E(({ uint64_t bc23_s = ((uint64_t)0ULL); void* bc23_d; __builtin_memcpy(&bc23_d, &bc23_s, sizeof(bc23_d)); bc23_d; }), ((uint64_t)0ULL));
     }
     l2 = ((uint64_t)64ULL);
     l3 = _G9mem_posix5alloc(((uint64_t)((l2) * (l0))), _G9mem_posix14align_for_size(l2), l1);
     if (((bool)((l3) == (((void*)0ULL))))) {
-        return _G9mem_posix10slice_fromI5PComp3i64E(({ uint64_t bc26_s = ((uint64_t)0ULL); void* bc26_d; __builtin_memcpy(&bc26_d, &bc26_s, sizeof(bc26_d)); bc26_d; }), ((uint64_t)0ULL));
+        return _G9mem_posix10slice_fromI5PComp3i64E(({ uint64_t bc24_s = ((uint64_t)0ULL); void* bc24_d; __builtin_memcpy(&bc24_d, &bc24_s, sizeof(bc24_d)); bc24_d; }), ((uint64_t)0ULL));
     }
-    return _G9mem_posix10slice_fromI5PComp3i64E(({ void* bc27_s = l3; void* bc27_d; __builtin_memcpy(&bc27_d, &bc27_s, sizeof(bc27_d)); bc27_d; }), l0);
+    return _G9mem_posix10slice_fromI5PComp3i64E(({ void* bc25_s = l3; void* bc25_d; __builtin_memcpy(&bc25_d, &bc25_s, sizeof(bc25_d)); bc25_d; }), l0);
 }
 
 __attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_231(uint64_t l0, T245 l1) {
     uint64_t l2; // size
     void* l3; // p
     if (((bool)((int64_t)(l0) <= (int64_t)(((uint64_t)0ULL))))) {
-        return _G9mem_posix10slice_fromI7Pstring3i64E(({ uint64_t bc28_s = ((uint64_t)0ULL); void* bc28_d; __builtin_memcpy(&bc28_d, &bc28_s, sizeof(bc28_d)); bc28_d; }), ((uint64_t)0ULL));
+        return _G9mem_posix10slice_fromI5PAttr3i64E(({ uint64_t bc26_s = ((uint64_t)0ULL); void* bc26_d; __builtin_memcpy(&bc26_d, &bc26_s, sizeof(bc26_d)); bc26_d; }), ((uint64_t)0ULL));
     }
-    l2 = ((uint64_t)16ULL);
+    l2 = ((uint64_t)32ULL);
     l3 = _G9mem_posix5alloc(((uint64_t)((l2) * (l0))), _G9mem_posix14align_for_size(l2), l1);
     if (((bool)((l3) == (((void*)0ULL))))) {
-        return _G9mem_posix10slice_fromI7Pstring3i64E(({ uint64_t bc29_s = ((uint64_t)0ULL); void* bc29_d; __builtin_memcpy(&bc29_d, &bc29_s, sizeof(bc29_d)); bc29_d; }), ((uint64_t)0ULL));
+        return _G9mem_posix10slice_fromI5PAttr3i64E(({ uint64_t bc27_s = ((uint64_t)0ULL); void* bc27_d; __builtin_memcpy(&bc27_d, &bc27_s, sizeof(bc27_d)); bc27_d; }), ((uint64_t)0ULL));
     }
-    return _G9mem_posix10slice_fromI7Pstring3i64E(({ void* bc30_s = l3; void* bc30_d; __builtin_memcpy(&bc30_d, &bc30_s, sizeof(bc30_d)); bc30_d; }), l0);
+    return _G9mem_posix10slice_fromI5PAttr3i64E(({ void* bc28_s = l3; void* bc28_d; __builtin_memcpy(&bc28_d, &bc28_s, sizeof(bc28_d)); bc28_d; }), l0);
 }
 
 __attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_232(uint64_t l0, T245 l1) {
     uint64_t l2; // size
     void* l3; // p
     if (((bool)((int64_t)(l0) <= (int64_t)(((uint64_t)0ULL))))) {
-        return _G9mem_posix10slice_fromI4PDef3i64E(({ uint64_t bc31_s = ((uint64_t)0ULL); void* bc31_d; __builtin_memcpy(&bc31_d, &bc31_s, sizeof(bc31_d)); bc31_d; }), ((uint64_t)0ULL));
+        return _G9mem_posix10slice_fromI7Pstring3i64E(({ uint64_t bc29_s = ((uint64_t)0ULL); void* bc29_d; __builtin_memcpy(&bc29_d, &bc29_s, sizeof(bc29_d)); bc29_d; }), ((uint64_t)0ULL));
+    }
+    l2 = ((uint64_t)16ULL);
+    l3 = _G9mem_posix5alloc(((uint64_t)((l2) * (l0))), _G9mem_posix14align_for_size(l2), l1);
+    if (((bool)((l3) == (((void*)0ULL))))) {
+        return _G9mem_posix10slice_fromI7Pstring3i64E(({ uint64_t bc30_s = ((uint64_t)0ULL); void* bc30_d; __builtin_memcpy(&bc30_d, &bc30_s, sizeof(bc30_d)); bc30_d; }), ((uint64_t)0ULL));
+    }
+    return _G9mem_posix10slice_fromI7Pstring3i64E(({ void* bc31_s = l3; void* bc31_d; __builtin_memcpy(&bc31_d, &bc31_s, sizeof(bc31_d)); bc31_d; }), l0);
+}
+
+__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_233(uint64_t l0, T245 l1) {
+    uint64_t l2; // size
+    void* l3; // p
+    if (((bool)((int64_t)(l0) <= (int64_t)(((uint64_t)0ULL))))) {
+        return _G9mem_posix10slice_fromI4PDef3i64E(({ uint64_t bc32_s = ((uint64_t)0ULL); void* bc32_d; __builtin_memcpy(&bc32_d, &bc32_s, sizeof(bc32_d)); bc32_d; }), ((uint64_t)0ULL));
     }
     l2 = ((uint64_t)72ULL);
     l3 = _G9mem_posix5alloc(((uint64_t)((l2) * (l0))), _G9mem_posix14align_for_size(l2), l1);
     if (((bool)((l3) == (((void*)0ULL))))) {
-        return _G9mem_posix10slice_fromI4PDef3i64E(({ uint64_t bc32_s = ((uint64_t)0ULL); void* bc32_d; __builtin_memcpy(&bc32_d, &bc32_s, sizeof(bc32_d)); bc32_d; }), ((uint64_t)0ULL));
+        return _G9mem_posix10slice_fromI4PDef3i64E(({ uint64_t bc33_s = ((uint64_t)0ULL); void* bc33_d; __builtin_memcpy(&bc33_d, &bc33_s, sizeof(bc33_d)); bc33_d; }), ((uint64_t)0ULL));
     }
-    return _G9mem_posix10slice_fromI4PDef3i64E(({ void* bc33_s = l3; void* bc33_d; __builtin_memcpy(&bc33_d, &bc33_s, sizeof(bc33_d)); bc33_d; }), l0);
+    return _G9mem_posix10slice_fromI4PDef3i64E(({ void* bc34_s = l3; void* bc34_d; __builtin_memcpy(&bc34_d, &bc34_s, sizeof(bc34_d)); bc34_d; }), l0);
 }
 
 __attribute__((weak)) void* _G9mem_posix3newI9AllocatorE(T245 l0) {
-    uint64_t l1; // size
-    l1 = ((uint64_t)96ULL);
-    return ({ void* bc34_s = _G9mem_posix5alloc(l1, _G9mem_posix14align_for_size(l1), l0); void* bc34_d; __builtin_memcpy(&bc34_d, &bc34_s, sizeof(bc34_d)); bc34_d; });
-}
-
-__attribute__((weak)) void* _G9mem_posix3newI9AllocatorE_234(T245 l0) {
     uint64_t l1; // size
     l1 = ((uint64_t)96ULL);
     return ({ void* bc35_s = _G9mem_posix5alloc(l1, _G9mem_posix14align_for_size(l1), l0); void* bc35_d; __builtin_memcpy(&bc35_d, &bc35_s, sizeof(bc35_d)); bc35_d; });
@@ -3190,56 +3225,14 @@ __attribute__((weak)) void* _G9mem_posix3newI9AllocatorE_234(T245 l0) {
 
 __attribute__((weak)) void* _G9mem_posix3newI9AllocatorE_235(T245 l0) {
     uint64_t l1; // size
-    l1 = ((uint64_t)40ULL);
+    l1 = ((uint64_t)96ULL);
     return ({ void* bc36_s = _G9mem_posix5alloc(l1, _G9mem_posix14align_for_size(l1), l0); void* bc36_d; __builtin_memcpy(&bc36_d, &bc36_s, sizeof(bc36_d)); bc36_d; });
 }
 
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI5Pbyte3i64E(void* l0, uint64_t l1) {
-    T258 l2; // r
-    l2 = ((T258){ ({ void* bc37_s = l0; void* bc37_d; __builtin_memcpy(&bc37_d, &bc37_s, sizeof(bc37_d)); bc37_d; }), l1 });
-    return ({ T258 bc38_s = l2; T9 bc38_d; __builtin_memcpy(&bc38_d, &bc38_s, sizeof(bc38_d)); bc38_d; });
-}
-
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI7Pstring3i64E(void* l0, uint64_t l1) {
-    T258 l2; // r
-    l2 = ((T258){ ({ void* bc39_s = l0; void* bc39_d; __builtin_memcpy(&bc39_d, &bc39_s, sizeof(bc39_d)); bc39_d; }), l1 });
-    return ({ T258 bc40_s = l2; T9 bc40_d; __builtin_memcpy(&bc40_d, &bc40_s, sizeof(bc40_d)); bc40_d; });
-}
-
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI10PJsonValue3i64E(void* l0, uint64_t l1) {
-    T258 l2; // r
-    l2 = ((T258){ ({ void* bc41_s = l0; void* bc41_d; __builtin_memcpy(&bc41_d, &bc41_s, sizeof(bc41_d)); bc41_d; }), l1 });
-    return ({ T258 bc42_s = l2; T9 bc42_d; __builtin_memcpy(&bc42_d, &bc42_s, sizeof(bc42_d)); bc42_d; });
-}
-
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI26Pfn_r__PRequest___Response3i64E(void* l0, uint64_t l1) {
-    T258 l2; // r
-    l2 = ((T258){ ({ void* bc43_s = l0; void* bc43_d; __builtin_memcpy(&bc43_d, &bc43_s, sizeof(bc43_d)); bc43_d; }), l1 });
-    return ({ T258 bc44_s = l2; T9 bc44_d; __builtin_memcpy(&bc44_d, &bc44_s, sizeof(bc44_d)); bc44_d; });
-}
-
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI9PDirEntry3i64E(void* l0, uint64_t l1) {
-    T258 l2; // r
-    l2 = ((T258){ ({ void* bc45_s = l0; void* bc45_d; __builtin_memcpy(&bc45_d, &bc45_s, sizeof(bc45_d)); bc45_d; }), l1 });
-    return ({ T258 bc46_s = l2; T9 bc46_d; __builtin_memcpy(&bc46_d, &bc46_s, sizeof(bc46_d)); bc46_d; });
-}
-
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI5PAttr3i64E(void* l0, uint64_t l1) {
-    T258 l2; // r
-    l2 = ((T258){ ({ void* bc47_s = l0; void* bc47_d; __builtin_memcpy(&bc47_d, &bc47_s, sizeof(bc47_d)); bc47_d; }), l1 });
-    return ({ T258 bc48_s = l2; T9 bc48_d; __builtin_memcpy(&bc48_d, &bc48_s, sizeof(bc48_d)); bc48_d; });
-}
-
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI5PComp3i64E(void* l0, uint64_t l1) {
-    T258 l2; // r
-    l2 = ((T258){ ({ void* bc49_s = l0; void* bc49_d; __builtin_memcpy(&bc49_d, &bc49_s, sizeof(bc49_d)); bc49_d; }), l1 });
-    return ({ T258 bc50_s = l2; T9 bc50_d; __builtin_memcpy(&bc50_d, &bc50_s, sizeof(bc50_d)); bc50_d; });
-}
-
-__attribute__((weak)) T9 _G9mem_posix10slice_fromI4PDef3i64E(void* l0, uint64_t l1) {
-    T258 l2; // r
-    l2 = ((T258){ ({ void* bc51_s = l0; void* bc51_d; __builtin_memcpy(&bc51_d, &bc51_s, sizeof(bc51_d)); bc51_d; }), l1 });
-    return ({ T258 bc52_s = l2; T9 bc52_d; __builtin_memcpy(&bc52_d, &bc52_s, sizeof(bc52_d)); bc52_d; });
+__attribute__((weak)) void* _G9mem_posix3newI9AllocatorE_236(T245 l0) {
+    uint64_t l1; // size
+    l1 = ((uint64_t)40ULL);
+    return ({ void* bc37_s = _G9mem_posix5alloc(l1, _G9mem_posix14align_for_size(l1), l0); void* bc37_d; __builtin_memcpy(&bc37_d, &bc37_s, sizeof(bc37_d)); bc37_d; });
 }
 
 __attribute__((weak)) void _G9mem_posix9del_sliceI5Abyte9AllocatorE(T9 l0, T245 l1) {
@@ -3286,46 +3279,94 @@ __attribute__((weak)) void _G9mem_posix9del_sliceI26Afn_r__PRequest___Response9A
     (void)(_G9mem_posix7dealloc(_G4core8raw_dataI26Afn_r__PRequest___ResponseE(l0), l3, l1));
 }
 
-__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_248(uint64_t l0, T245 l1) {
+__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_241(uint64_t l0, T245 l1) {
     uint64_t l2; // size
     void* l3; // p
     if (((bool)((int64_t)(l0) <= (int64_t)(((uint64_t)0ULL))))) {
-        return _G9mem_posix10slice_fromI5Pbyte3i64E(({ uint64_t bc53_s = ((uint64_t)0ULL); void* bc53_d; __builtin_memcpy(&bc53_d, &bc53_s, sizeof(bc53_d)); bc53_d; }), ((uint64_t)0ULL));
-    }
-    l2 = ((uint64_t)1ULL);
-    l3 = _G9mem_posix5alloc(((uint64_t)((l2) * (l0))), _G9mem_posix14align_for_size(l2), l1);
-    if (((bool)((l3) == (((void*)0ULL))))) {
-        return _G9mem_posix10slice_fromI5Pbyte3i64E(({ uint64_t bc54_s = ((uint64_t)0ULL); void* bc54_d; __builtin_memcpy(&bc54_d, &bc54_s, sizeof(bc54_d)); bc54_d; }), ((uint64_t)0ULL));
-    }
-    return _G9mem_posix10slice_fromI5Pbyte3i64E(({ void* bc55_s = l3; void* bc55_d; __builtin_memcpy(&bc55_d, &bc55_s, sizeof(bc55_d)); bc55_d; }), l0);
-}
-
-__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_249(uint64_t l0, T245 l1) {
-    uint64_t l2; // size
-    void* l3; // p
-    if (((bool)((int64_t)(l0) <= (int64_t)(((uint64_t)0ULL))))) {
-        return _G9mem_posix10slice_fromI10PJsonValue3i64E(({ uint64_t bc56_s = ((uint64_t)0ULL); void* bc56_d; __builtin_memcpy(&bc56_d, &bc56_s, sizeof(bc56_d)); bc56_d; }), ((uint64_t)0ULL));
+        return _G9mem_posix10slice_fromI10PJsonValue3i64E(({ uint64_t bc38_s = ((uint64_t)0ULL); void* bc38_d; __builtin_memcpy(&bc38_d, &bc38_s, sizeof(bc38_d)); bc38_d; }), ((uint64_t)0ULL));
     }
     l2 = ((uint64_t)40ULL);
     l3 = _G9mem_posix5alloc(((uint64_t)((l2) * (l0))), _G9mem_posix14align_for_size(l2), l1);
     if (((bool)((l3) == (((void*)0ULL))))) {
-        return _G9mem_posix10slice_fromI10PJsonValue3i64E(({ uint64_t bc57_s = ((uint64_t)0ULL); void* bc57_d; __builtin_memcpy(&bc57_d, &bc57_s, sizeof(bc57_d)); bc57_d; }), ((uint64_t)0ULL));
+        return _G9mem_posix10slice_fromI10PJsonValue3i64E(({ uint64_t bc39_s = ((uint64_t)0ULL); void* bc39_d; __builtin_memcpy(&bc39_d, &bc39_s, sizeof(bc39_d)); bc39_d; }), ((uint64_t)0ULL));
     }
-    return _G9mem_posix10slice_fromI10PJsonValue3i64E(({ void* bc58_s = l3; void* bc58_d; __builtin_memcpy(&bc58_d, &bc58_s, sizeof(bc58_d)); bc58_d; }), l0);
+    return _G9mem_posix10slice_fromI10PJsonValue3i64E(({ void* bc40_s = l3; void* bc40_d; __builtin_memcpy(&bc40_d, &bc40_s, sizeof(bc40_d)); bc40_d; }), l0);
 }
 
-__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_250(uint64_t l0, T245 l1) {
+__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_242(uint64_t l0, T245 l1) {
     uint64_t l2; // size
     void* l3; // p
     if (((bool)((int64_t)(l0) <= (int64_t)(((uint64_t)0ULL))))) {
-        return _G9mem_posix10slice_fromI26Pfn_r__PRequest___Response3i64E(({ uint64_t bc59_s = ((uint64_t)0ULL); void* bc59_d; __builtin_memcpy(&bc59_d, &bc59_s, sizeof(bc59_d)); bc59_d; }), ((uint64_t)0ULL));
+        return _G9mem_posix10slice_fromI5Pbyte3i64E(({ uint64_t bc41_s = ((uint64_t)0ULL); void* bc41_d; __builtin_memcpy(&bc41_d, &bc41_s, sizeof(bc41_d)); bc41_d; }), ((uint64_t)0ULL));
+    }
+    l2 = ((uint64_t)1ULL);
+    l3 = _G9mem_posix5alloc(((uint64_t)((l2) * (l0))), _G9mem_posix14align_for_size(l2), l1);
+    if (((bool)((l3) == (((void*)0ULL))))) {
+        return _G9mem_posix10slice_fromI5Pbyte3i64E(({ uint64_t bc42_s = ((uint64_t)0ULL); void* bc42_d; __builtin_memcpy(&bc42_d, &bc42_s, sizeof(bc42_d)); bc42_d; }), ((uint64_t)0ULL));
+    }
+    return _G9mem_posix10slice_fromI5Pbyte3i64E(({ void* bc43_s = l3; void* bc43_d; __builtin_memcpy(&bc43_d, &bc43_s, sizeof(bc43_d)); bc43_d; }), l0);
+}
+
+__attribute__((weak)) T9 _G9mem_posix10make_sliceI3i649AllocatorE_243(uint64_t l0, T245 l1) {
+    uint64_t l2; // size
+    void* l3; // p
+    if (((bool)((int64_t)(l0) <= (int64_t)(((uint64_t)0ULL))))) {
+        return _G9mem_posix10slice_fromI26Pfn_r__PRequest___Response3i64E(({ uint64_t bc44_s = ((uint64_t)0ULL); void* bc44_d; __builtin_memcpy(&bc44_d, &bc44_s, sizeof(bc44_d)); bc44_d; }), ((uint64_t)0ULL));
     }
     l2 = ((uint64_t)8ULL);
     l3 = _G9mem_posix5alloc(((uint64_t)((l2) * (l0))), _G9mem_posix14align_for_size(l2), l1);
     if (((bool)((l3) == (((void*)0ULL))))) {
-        return _G9mem_posix10slice_fromI26Pfn_r__PRequest___Response3i64E(({ uint64_t bc60_s = ((uint64_t)0ULL); void* bc60_d; __builtin_memcpy(&bc60_d, &bc60_s, sizeof(bc60_d)); bc60_d; }), ((uint64_t)0ULL));
+        return _G9mem_posix10slice_fromI26Pfn_r__PRequest___Response3i64E(({ uint64_t bc45_s = ((uint64_t)0ULL); void* bc45_d; __builtin_memcpy(&bc45_d, &bc45_s, sizeof(bc45_d)); bc45_d; }), ((uint64_t)0ULL));
     }
-    return _G9mem_posix10slice_fromI26Pfn_r__PRequest___Response3i64E(({ void* bc61_s = l3; void* bc61_d; __builtin_memcpy(&bc61_d, &bc61_s, sizeof(bc61_d)); bc61_d; }), l0);
+    return _G9mem_posix10slice_fromI26Pfn_r__PRequest___Response3i64E(({ void* bc46_s = l3; void* bc46_d; __builtin_memcpy(&bc46_d, &bc46_s, sizeof(bc46_d)); bc46_d; }), l0);
+}
+
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI5Pbyte3i64E(void* l0, uint64_t l1) {
+    T258 l2; // r
+    l2 = ((T258){ ({ void* bc47_s = l0; void* bc47_d; __builtin_memcpy(&bc47_d, &bc47_s, sizeof(bc47_d)); bc47_d; }), l1 });
+    return ({ T258 bc48_s = l2; T9 bc48_d; __builtin_memcpy(&bc48_d, &bc48_s, sizeof(bc48_d)); bc48_d; });
+}
+
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI9PDirEntry3i64E(void* l0, uint64_t l1) {
+    T258 l2; // r
+    l2 = ((T258){ ({ void* bc49_s = l0; void* bc49_d; __builtin_memcpy(&bc49_d, &bc49_s, sizeof(bc49_d)); bc49_d; }), l1 });
+    return ({ T258 bc50_s = l2; T9 bc50_d; __builtin_memcpy(&bc50_d, &bc50_s, sizeof(bc50_d)); bc50_d; });
+}
+
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI5PComp3i64E(void* l0, uint64_t l1) {
+    T258 l2; // r
+    l2 = ((T258){ ({ void* bc51_s = l0; void* bc51_d; __builtin_memcpy(&bc51_d, &bc51_s, sizeof(bc51_d)); bc51_d; }), l1 });
+    return ({ T258 bc52_s = l2; T9 bc52_d; __builtin_memcpy(&bc52_d, &bc52_s, sizeof(bc52_d)); bc52_d; });
+}
+
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI5PAttr3i64E(void* l0, uint64_t l1) {
+    T258 l2; // r
+    l2 = ((T258){ ({ void* bc53_s = l0; void* bc53_d; __builtin_memcpy(&bc53_d, &bc53_s, sizeof(bc53_d)); bc53_d; }), l1 });
+    return ({ T258 bc54_s = l2; T9 bc54_d; __builtin_memcpy(&bc54_d, &bc54_s, sizeof(bc54_d)); bc54_d; });
+}
+
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI7Pstring3i64E(void* l0, uint64_t l1) {
+    T258 l2; // r
+    l2 = ((T258){ ({ void* bc55_s = l0; void* bc55_d; __builtin_memcpy(&bc55_d, &bc55_s, sizeof(bc55_d)); bc55_d; }), l1 });
+    return ({ T258 bc56_s = l2; T9 bc56_d; __builtin_memcpy(&bc56_d, &bc56_s, sizeof(bc56_d)); bc56_d; });
+}
+
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI4PDef3i64E(void* l0, uint64_t l1) {
+    T258 l2; // r
+    l2 = ((T258){ ({ void* bc57_s = l0; void* bc57_d; __builtin_memcpy(&bc57_d, &bc57_s, sizeof(bc57_d)); bc57_d; }), l1 });
+    return ({ T258 bc58_s = l2; T9 bc58_d; __builtin_memcpy(&bc58_d, &bc58_s, sizeof(bc58_d)); bc58_d; });
+}
+
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI10PJsonValue3i64E(void* l0, uint64_t l1) {
+    T258 l2; // r
+    l2 = ((T258){ ({ void* bc59_s = l0; void* bc59_d; __builtin_memcpy(&bc59_d, &bc59_s, sizeof(bc59_d)); bc59_d; }), l1 });
+    return ({ T258 bc60_s = l2; T9 bc60_d; __builtin_memcpy(&bc60_d, &bc60_s, sizeof(bc60_d)); bc60_d; });
+}
+
+__attribute__((weak)) T9 _G9mem_posix10slice_fromI26Pfn_r__PRequest___Response3i64E(void* l0, uint64_t l1) {
+    T258 l2; // r
+    l2 = ((T258){ ({ void* bc61_s = l0; void* bc61_d; __builtin_memcpy(&bc61_d, &bc61_s, sizeof(bc61_d)); bc61_d; }), l1 });
+    return ({ T258 bc62_s = l2; T9 bc62_d; __builtin_memcpy(&bc62_d, &bc62_s, sizeof(bc62_d)); bc62_d; });
 }
 
 bool _G3mem8copy_any(T10 l0, void* l1, T245 l2) {
@@ -3387,11 +3428,7 @@ bool _G9map_posix6eq_str(T9 l0, T9 l1) {
     if (((bool)((l2) == (((uint64_t)0ULL))))) {
         return ((bool)1);
     }
-    return _G9mem_posix9mem_equal(({ void* bc62_s = ((void*)&((*(uint8_t*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(uint8_t))))))); void* bc62_d; __builtin_memcpy(&bc62_d, &bc62_s, sizeof(bc62_d)); bc62_d; }), ({ void* bc63_s = ((void*)&((*(uint8_t*)(((void*)((uint8_t*)((l1).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(uint8_t))))))); void* bc63_d; __builtin_memcpy(&bc63_d, &bc63_s, sizeof(bc63_d)); bc63_d; }), l2);
-}
-
-__attribute__((weak)) uint64_t _G9map_posix9map_slotsI4PMapE(void* l0) {
-    return (((*(T336*)(l0))).f2).f1;
+    return _G9mem_posix9mem_equal(({ void* bc63_s = ((void*)&((*(uint8_t*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(uint8_t))))))); void* bc63_d; __builtin_memcpy(&bc63_d, &bc63_s, sizeof(bc63_d)); bc63_d; }), ({ void* bc64_s = ((void*)&((*(uint8_t*)(((void*)((uint8_t*)((l1).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(uint8_t))))))); void* bc64_d; __builtin_memcpy(&bc64_d, &bc64_s, sizeof(bc64_d)); bc64_d; }), l2);
 }
 
 __attribute__((weak)) bool _G9map_posix9map_get_mI3Map6string10PJsonValueE(T336 l0, T9 l1, void* l2) {
@@ -3402,33 +3439,11 @@ __attribute__((weak)) bool _G9map_posix9map_get_mI3Map6string10PJsonValueE(T336 
     if (((bool)((int64_t)(l4) < (int64_t)(((uint64_t)0ULL))))) {
         return ((bool)0);
     }
-    (*(T340*)(l2)) = (*(T340*)(((void*)((uint8_t*)(((l0).f1).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(T340)))));
+    (*(T338*)(l2)) = (*(T338*)(((void*)((uint8_t*)(((l0).f1).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(T338)))));
     return ((bool)1);
 }
 
-__attribute__((weak)) void _G9map_posix8map_freeI4PMapE(void* l0) {
-    (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(((*(T336*)(l0))).f0, ((*(T336*)(l0))).f7));
-    (void)(_G9mem_posix9del_sliceI10AJsonValue9AllocatorE(((*(T336*)(l0))).f1, ((*(T336*)(l0))).f7));
-    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T336*)(l0))).f2, ((*(T336*)(l0))).f7));
-    ((*(T336*)(l0))).f3 = ((uint64_t)0ULL);
-    ((*(T336*)(l0))).f4 = ((uint64_t)0ULL);
-    ((*(T336*)(l0))).f0 = _G9mem_posix10slice_fromI7Pstring3i64E(({ uint64_t bc64_s = ((uint64_t)0ULL); void* bc64_d; __builtin_memcpy(&bc64_d, &bc64_s, sizeof(bc64_d)); bc64_d; }), ((uint64_t)0ULL));
-    ((*(T336*)(l0))).f1 = _G9mem_posix10slice_fromI10PJsonValue3i64E(({ uint64_t bc65_s = ((uint64_t)0ULL); void* bc65_d; __builtin_memcpy(&bc65_d, &bc65_s, sizeof(bc65_d)); bc65_d; }), ((uint64_t)0ULL));
-    ((*(T336*)(l0))).f2 = _G9mem_posix10slice_fromI5Pbyte3i64E(({ uint64_t bc66_s = ((uint64_t)0ULL); void* bc66_d; __builtin_memcpy(&bc66_d, &bc66_s, sizeof(bc66_d)); bc66_d; }), ((uint64_t)0ULL));
-}
-
-__attribute__((weak)) void _G9map_posix8map_freeI4PMapE_264(void* l0) {
-    (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(((*(T348*)(l0))).f0, ((*(T348*)(l0))).f7));
-    (void)(_G9mem_posix9del_sliceI26Afn_r__PRequest___Response9AllocatorE(((*(T348*)(l0))).f1, ((*(T348*)(l0))).f7));
-    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T348*)(l0))).f2, ((*(T348*)(l0))).f7));
-    ((*(T348*)(l0))).f3 = ((uint64_t)0ULL);
-    ((*(T348*)(l0))).f4 = ((uint64_t)0ULL);
-    ((*(T348*)(l0))).f0 = _G9mem_posix10slice_fromI7Pstring3i64E(({ uint64_t bc67_s = ((uint64_t)0ULL); void* bc67_d; __builtin_memcpy(&bc67_d, &bc67_s, sizeof(bc67_d)); bc67_d; }), ((uint64_t)0ULL));
-    ((*(T348*)(l0))).f1 = _G9mem_posix10slice_fromI26Pfn_r__PRequest___Response3i64E(({ uint64_t bc68_s = ((uint64_t)0ULL); void* bc68_d; __builtin_memcpy(&bc68_d, &bc68_s, sizeof(bc68_d)); bc68_d; }), ((uint64_t)0ULL));
-    ((*(T348*)(l0))).f2 = _G9mem_posix10slice_fromI5Pbyte3i64E(({ uint64_t bc69_s = ((uint64_t)0ULL); void* bc69_d; __builtin_memcpy(&bc69_d, &bc69_s, sizeof(bc69_d)); bc69_d; }), ((uint64_t)0ULL));
-}
-
-__attribute__((weak)) bool _G9map_posix7map_putI4PMap6string9JsonValueE(void* l0, T9 l1, T340 l2) {
+__attribute__((weak)) bool _G9map_posix7map_putI4PMap6string9JsonValueE(void* l0, T9 l1, T338 l2) {
     uint64_t l3; // cap
     uint64_t l4; // new_cap
     l3 = (((*(T336*)(l0))).f2).f1;
@@ -3488,50 +3503,19 @@ __attribute__((weak)) bool _G9map_posix7map_putI4PMap6string25fn_r__PRequest___R
     return ((bool)1);
 }
 
-__attribute__((weak)) bool _G9map_posix13map_slot_fullI4PMap3i64E(void* l0, uint64_t l1) {
-    return ((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T336*)(l0))).f2).f0) + (int64_t)(int64_t)(l1) * (int64_t)sizeof(uint8_t)))))) == (_G9map_posix9SLOT_FULL)));
-}
-
-__attribute__((weak)) T336 _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE(uint64_t l0, void* l1, void* l2, T245 l3) {
-    T336 l4; // m
-    l4 = ((T336){ _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l3), _G9mem_posix10make_sliceI3i649AllocatorE_249(((uint64_t)0ULL), l3), _G9mem_posix10make_sliceI3i649AllocatorE_248(((uint64_t)0ULL), l3), ((uint64_t)0ULL), ((uint64_t)0ULL), l1, l2, l3 });
-    if (((bool)((int64_t)(l0) > (int64_t)(((uint64_t)0ULL))))) {
-        (void)(_G9map_posix11map_reserveI4PMap3i64E(((void*)&(l4)), l0));
-    }
-    return l4;
-}
-
-__attribute__((weak)) T346 _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_270(uint64_t l0, void* l1, void* l2, T245 l3) {
-    T346 l4; // m
-    l4 = ((T346){ _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l3), _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l3), _G9mem_posix10make_sliceI3i649AllocatorE_248(((uint64_t)0ULL), l3), ((uint64_t)0ULL), ((uint64_t)0ULL), l1, l2, l3 });
-    if (((bool)((int64_t)(l0) > (int64_t)(((uint64_t)0ULL))))) {
-        (void)(_G9map_posix11map_reserveI4PMap3i64E_286(((void*)&(l4)), l0));
-    }
-    return l4;
-}
-
-__attribute__((weak)) T348 _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_271(uint64_t l0, void* l1, void* l2, T245 l3) {
-    T348 l4; // m
-    l4 = ((T348){ _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l3), _G9mem_posix10make_sliceI3i649AllocatorE_250(((uint64_t)0ULL), l3), _G9mem_posix10make_sliceI3i649AllocatorE_248(((uint64_t)0ULL), l3), ((uint64_t)0ULL), ((uint64_t)0ULL), l1, l2, l3 });
-    if (((bool)((int64_t)(l0) > (int64_t)(((uint64_t)0ULL))))) {
-        (void)(_G9map_posix11map_reserveI4PMap3i64E_287(((void*)&(l4)), l0));
-    }
-    return l4;
-}
-
 __attribute__((weak)) bool _G9map_posix7map_getI4PMap6string10PJsonValueE(void* l0, T9 l1, void* l2) {
     uint64_t l3; // i
     l3 = _G9map_posix8map_findI4PMap6stringE(l0, l1);
     if (((bool)((int64_t)(l3) < (int64_t)(((uint64_t)0ULL))))) {
         return ((bool)0);
     }
-    (*(T340*)(l2)) = (*(T340*)(((void*)((uint8_t*)((((*(T336*)(l0))).f1).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T340)))));
+    (*(T338*)(l2)) = (*(T338*)(((void*)((uint8_t*)((((*(T336*)(l0))).f1).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T338)))));
     return ((bool)1);
 }
 
 __attribute__((weak)) bool _G9map_posix7map_getI4PMap6string7PstringE(void* l0, T9 l1, void* l2) {
     uint64_t l3; // i
-    l3 = _G9map_posix8map_findI4PMap6stringE_283(l0, l1);
+    l3 = _G9map_posix8map_findI4PMap6stringE_289(l0, l1);
     if (((bool)((int64_t)(l3) < (int64_t)(((uint64_t)0ULL))))) {
         return ((bool)0);
     }
@@ -3541,7 +3525,7 @@ __attribute__((weak)) bool _G9map_posix7map_getI4PMap6string7PstringE(void* l0, 
 
 __attribute__((weak)) bool _G9map_posix7map_getI4PMap6string26Pfn_r__PRequest___ResponseE(void* l0, T9 l1, void* l2) {
     uint64_t l3; // i
-    l3 = _G9map_posix8map_findI4PMap6stringE_284(l0, l1);
+    l3 = _G9map_posix8map_findI4PMap6stringE_290(l0, l1);
     if (((bool)((int64_t)(l3) < (int64_t)(((uint64_t)0ULL))))) {
         return ((bool)0);
     }
@@ -3549,16 +3533,180 @@ __attribute__((weak)) bool _G9map_posix7map_getI4PMap6string26Pfn_r__PRequest___
     return ((bool)1);
 }
 
+__attribute__((weak)) T336 _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE(uint64_t l0, void* l1, void* l2, T245 l3) {
+    T336 l4; // m
+    l4 = ((T336){ _G9mem_posix10make_sliceI3i649AllocatorE_232(((uint64_t)0ULL), l3), _G9mem_posix10make_sliceI3i649AllocatorE_241(((uint64_t)0ULL), l3), _G9mem_posix10make_sliceI3i649AllocatorE_242(((uint64_t)0ULL), l3), ((uint64_t)0ULL), ((uint64_t)0ULL), l1, l2, l3 });
+    if (((bool)((int64_t)(l0) > (int64_t)(((uint64_t)0ULL))))) {
+        (void)(_G9map_posix11map_reserveI4PMap3i64E(((void*)&(l4)), l0));
+    }
+    return l4;
+}
+
+__attribute__((weak)) T346 _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_270(uint64_t l0, void* l1, void* l2, T245 l3) {
+    T346 l4; // m
+    l4 = ((T346){ _G9mem_posix10make_sliceI3i649AllocatorE_232(((uint64_t)0ULL), l3), _G9mem_posix10make_sliceI3i649AllocatorE_232(((uint64_t)0ULL), l3), _G9mem_posix10make_sliceI3i649AllocatorE_242(((uint64_t)0ULL), l3), ((uint64_t)0ULL), ((uint64_t)0ULL), l1, l2, l3 });
+    if (((bool)((int64_t)(l0) > (int64_t)(((uint64_t)0ULL))))) {
+        (void)(_G9map_posix11map_reserveI4PMap3i64E_286(((void*)&(l4)), l0));
+    }
+    return l4;
+}
+
+__attribute__((weak)) T348 _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_271(uint64_t l0, void* l1, void* l2, T245 l3) {
+    T348 l4; // m
+    l4 = ((T348){ _G9mem_posix10make_sliceI3i649AllocatorE_232(((uint64_t)0ULL), l3), _G9mem_posix10make_sliceI3i649AllocatorE_243(((uint64_t)0ULL), l3), _G9mem_posix10make_sliceI3i649AllocatorE_242(((uint64_t)0ULL), l3), ((uint64_t)0ULL), ((uint64_t)0ULL), l1, l2, l3 });
+    if (((bool)((int64_t)(l0) > (int64_t)(((uint64_t)0ULL))))) {
+        (void)(_G9map_posix11map_reserveI4PMap3i64E_287(((void*)&(l4)), l0));
+    }
+    return l4;
+}
+
+__attribute__((weak)) uint64_t _G9map_posix9map_slotsI4PMapE(void* l0) {
+    return (((*(T336*)(l0))).f2).f1;
+}
+
+__attribute__((weak)) uint64_t _G9map_posix9map_slotsI4PMapE_273(void* l0) {
+    return (((*(T348*)(l0))).f2).f1;
+}
+
+__attribute__((weak)) void _G9map_posix8map_freeI4PMapE(void* l0) {
+    (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(((*(T336*)(l0))).f0, ((*(T336*)(l0))).f7));
+    (void)(_G9mem_posix9del_sliceI10AJsonValue9AllocatorE(((*(T336*)(l0))).f1, ((*(T336*)(l0))).f7));
+    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T336*)(l0))).f2, ((*(T336*)(l0))).f7));
+    ((*(T336*)(l0))).f3 = ((uint64_t)0ULL);
+    ((*(T336*)(l0))).f4 = ((uint64_t)0ULL);
+    ((*(T336*)(l0))).f0 = _G9mem_posix10slice_fromI7Pstring3i64E(({ uint64_t bc65_s = ((uint64_t)0ULL); void* bc65_d; __builtin_memcpy(&bc65_d, &bc65_s, sizeof(bc65_d)); bc65_d; }), ((uint64_t)0ULL));
+    ((*(T336*)(l0))).f1 = _G9mem_posix10slice_fromI10PJsonValue3i64E(({ uint64_t bc66_s = ((uint64_t)0ULL); void* bc66_d; __builtin_memcpy(&bc66_d, &bc66_s, sizeof(bc66_d)); bc66_d; }), ((uint64_t)0ULL));
+    ((*(T336*)(l0))).f2 = _G9mem_posix10slice_fromI5Pbyte3i64E(({ uint64_t bc67_s = ((uint64_t)0ULL); void* bc67_d; __builtin_memcpy(&bc67_d, &bc67_s, sizeof(bc67_d)); bc67_d; }), ((uint64_t)0ULL));
+}
+
+__attribute__((weak)) void _G9map_posix8map_freeI4PMapE_275(void* l0) {
+    (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(((*(T348*)(l0))).f0, ((*(T348*)(l0))).f7));
+    (void)(_G9mem_posix9del_sliceI26Afn_r__PRequest___Response9AllocatorE(((*(T348*)(l0))).f1, ((*(T348*)(l0))).f7));
+    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T348*)(l0))).f2, ((*(T348*)(l0))).f7));
+    ((*(T348*)(l0))).f3 = ((uint64_t)0ULL);
+    ((*(T348*)(l0))).f4 = ((uint64_t)0ULL);
+    ((*(T348*)(l0))).f0 = _G9mem_posix10slice_fromI7Pstring3i64E(({ uint64_t bc68_s = ((uint64_t)0ULL); void* bc68_d; __builtin_memcpy(&bc68_d, &bc68_s, sizeof(bc68_d)); bc68_d; }), ((uint64_t)0ULL));
+    ((*(T348*)(l0))).f1 = _G9mem_posix10slice_fromI26Pfn_r__PRequest___Response3i64E(({ uint64_t bc69_s = ((uint64_t)0ULL); void* bc69_d; __builtin_memcpy(&bc69_d, &bc69_s, sizeof(bc69_d)); bc69_d; }), ((uint64_t)0ULL));
+    ((*(T348*)(l0))).f2 = _G9mem_posix10slice_fromI5Pbyte3i64E(({ uint64_t bc70_s = ((uint64_t)0ULL); void* bc70_d; __builtin_memcpy(&bc70_d, &bc70_s, sizeof(bc70_d)); bc70_d; }), ((uint64_t)0ULL));
+}
+
 __attribute__((weak)) void* _G9map_posix11map_get_ptrI4PMap6stringE(void* l0, T9 l1) {
     uint64_t l2; // i
     l2 = _G9map_posix8map_findI4PMap6stringE(l0, l1);
     if (((bool)((int64_t)(l2) < (int64_t)(((uint64_t)0ULL))))) {
-        return ({ uint64_t bc70_s = ((uint64_t)0ULL); void* bc70_d; __builtin_memcpy(&bc70_d, &bc70_s, sizeof(bc70_d)); bc70_d; });
+        return ({ uint64_t bc71_s = ((uint64_t)0ULL); void* bc71_d; __builtin_memcpy(&bc71_d, &bc71_s, sizeof(bc71_d)); bc71_d; });
     }
-    return ((void*)&((*(T340*)(((void*)((uint8_t*)((((*(T336*)(l0))).f1).f0) + (int64_t)(int64_t)(l2) * (int64_t)sizeof(T340)))))));
+    return ((void*)&((*(T338*)(((void*)((uint8_t*)((((*(T336*)(l0))).f1).f0) + (int64_t)(int64_t)(l2) * (int64_t)sizeof(T338)))))));
 }
 
-__attribute__((weak)) void _G9map_posix17map_insert_nogrowI4PMap6string9JsonValueE(void* l0, T9 l1, T340 l2) {
+__attribute__((weak)) bool _G9map_posix13map_slot_fullI4PMap3i64E(void* l0, uint64_t l1) {
+    return ((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T336*)(l0))).f2).f0) + (int64_t)(int64_t)(l1) * (int64_t)sizeof(uint8_t)))))) == (_G9map_posix9SLOT_FULL)));
+}
+
+__attribute__((weak)) bool _G9map_posix13map_slot_fullI4PMap3i64E_278(void* l0, uint64_t l1) {
+    return ((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T348*)(l0))).f2).f0) + (int64_t)(int64_t)(l1) * (int64_t)sizeof(uint8_t)))))) == (_G9map_posix9SLOT_FULL)));
+}
+
+__attribute__((weak)) bool _G9map_posix10map_resizeI4PMap3i64E(void* l0, uint64_t l1) {
+    T9 l2; // nk
+    T9 l3; // nv
+    T9 l4; // ns
+    T336 l5; // fresh
+    uint64_t l6; // i
+    l2 = _G9mem_posix10make_sliceI3i649AllocatorE_232(l1, ((*(T336*)(l0))).f7);
+    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_241(l1, ((*(T336*)(l0))).f7);
+    l4 = _G9mem_posix10make_sliceI3i649AllocatorE_242(l1, ((*(T336*)(l0))).f7);
+    if (((bool)((((bool)((((bool)(((l2).f1) == (((uint64_t)0ULL))))) || (((bool)(((l3).f1) == (((uint64_t)0ULL)))))))) || (((bool)(((l4).f1) == (((uint64_t)0ULL)))))))) {
+        (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(l2, ((*(T336*)(l0))).f7));
+        (void)(_G9mem_posix9del_sliceI10AJsonValue9AllocatorE(l3, ((*(T336*)(l0))).f7));
+        (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(l4, ((*(T336*)(l0))).f7));
+        return ((bool)0);
+    }
+    l5 = ((T336){ l2, l3, l4, ((uint64_t)0ULL), ((uint64_t)0ULL), ((*(T336*)(l0))).f5, ((*(T336*)(l0))).f6, ((*(T336*)(l0))).f7 });
+    l6 = ((uint64_t)0ULL);
+    for (;;) {
+        if (!(((bool)((int64_t)(l6) < (int64_t)((((*(T336*)(l0))).f2).f1))))) break;
+        if (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T336*)(l0))).f2).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t)))))) == (_G9map_posix9SLOT_FULL)))) {
+            (void)(_G9map_posix17map_insert_nogrowI4PMap6string9JsonValueE(((void*)&(l5)), (*(T9*)(((void*)((uint8_t*)((((*(T336*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))), (*(T338*)(((void*)((uint8_t*)((((*(T336*)(l0))).f1).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T338)))))));
+        }
+        l6 = ((uint64_t)((l6) + (((uint64_t)1ULL))));
+        L0_cont: ;
+    }
+    L0_brk: ;
+    (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(((*(T336*)(l0))).f0, ((*(T336*)(l0))).f7));
+    (void)(_G9mem_posix9del_sliceI10AJsonValue9AllocatorE(((*(T336*)(l0))).f1, ((*(T336*)(l0))).f7));
+    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T336*)(l0))).f2, ((*(T336*)(l0))).f7));
+    (*(T336*)(l0)) = l5;
+    return ((bool)1);
+}
+
+__attribute__((weak)) bool _G9map_posix10map_resizeI4PMap3i64E_280(void* l0, uint64_t l1) {
+    T9 l2; // nk
+    T9 l3; // nv
+    T9 l4; // ns
+    T346 l5; // fresh
+    uint64_t l6; // i
+    l2 = _G9mem_posix10make_sliceI3i649AllocatorE_232(l1, ((*(T346*)(l0))).f7);
+    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_232(l1, ((*(T346*)(l0))).f7);
+    l4 = _G9mem_posix10make_sliceI3i649AllocatorE_242(l1, ((*(T346*)(l0))).f7);
+    if (((bool)((((bool)((((bool)(((l2).f1) == (((uint64_t)0ULL))))) || (((bool)(((l3).f1) == (((uint64_t)0ULL)))))))) || (((bool)(((l4).f1) == (((uint64_t)0ULL)))))))) {
+        (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(l2, ((*(T346*)(l0))).f7));
+        (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(l3, ((*(T346*)(l0))).f7));
+        (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(l4, ((*(T346*)(l0))).f7));
+        return ((bool)0);
+    }
+    l5 = ((T346){ l2, l3, l4, ((uint64_t)0ULL), ((uint64_t)0ULL), ((*(T346*)(l0))).f5, ((*(T346*)(l0))).f6, ((*(T346*)(l0))).f7 });
+    l6 = ((uint64_t)0ULL);
+    for (;;) {
+        if (!(((bool)((int64_t)(l6) < (int64_t)((((*(T346*)(l0))).f2).f1))))) break;
+        if (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T346*)(l0))).f2).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t)))))) == (_G9map_posix9SLOT_FULL)))) {
+            (void)(_G9map_posix17map_insert_nogrowI4PMap6string6stringE(((void*)&(l5)), (*(T9*)(((void*)((uint8_t*)((((*(T346*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))), (*(T9*)(((void*)((uint8_t*)((((*(T346*)(l0))).f1).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9)))))));
+        }
+        l6 = ((uint64_t)((l6) + (((uint64_t)1ULL))));
+        L0_cont: ;
+    }
+    L0_brk: ;
+    (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(((*(T346*)(l0))).f0, ((*(T346*)(l0))).f7));
+    (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(((*(T346*)(l0))).f1, ((*(T346*)(l0))).f7));
+    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T346*)(l0))).f2, ((*(T346*)(l0))).f7));
+    (*(T346*)(l0)) = l5;
+    return ((bool)1);
+}
+
+__attribute__((weak)) bool _G9map_posix10map_resizeI4PMap3i64E_281(void* l0, uint64_t l1) {
+    T9 l2; // nk
+    T9 l3; // nv
+    T9 l4; // ns
+    T348 l5; // fresh
+    uint64_t l6; // i
+    l2 = _G9mem_posix10make_sliceI3i649AllocatorE_232(l1, ((*(T348*)(l0))).f7);
+    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_243(l1, ((*(T348*)(l0))).f7);
+    l4 = _G9mem_posix10make_sliceI3i649AllocatorE_242(l1, ((*(T348*)(l0))).f7);
+    if (((bool)((((bool)((((bool)(((l2).f1) == (((uint64_t)0ULL))))) || (((bool)(((l3).f1) == (((uint64_t)0ULL)))))))) || (((bool)(((l4).f1) == (((uint64_t)0ULL)))))))) {
+        (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(l2, ((*(T348*)(l0))).f7));
+        (void)(_G9mem_posix9del_sliceI26Afn_r__PRequest___Response9AllocatorE(l3, ((*(T348*)(l0))).f7));
+        (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(l4, ((*(T348*)(l0))).f7));
+        return ((bool)0);
+    }
+    l5 = ((T348){ l2, l3, l4, ((uint64_t)0ULL), ((uint64_t)0ULL), ((*(T348*)(l0))).f5, ((*(T348*)(l0))).f6, ((*(T348*)(l0))).f7 });
+    l6 = ((uint64_t)0ULL);
+    for (;;) {
+        if (!(((bool)((int64_t)(l6) < (int64_t)((((*(T348*)(l0))).f2).f1))))) break;
+        if (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T348*)(l0))).f2).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t)))))) == (_G9map_posix9SLOT_FULL)))) {
+            (void)(_G9map_posix17map_insert_nogrowI4PMap6string25fn_r__PRequest___ResponseE(((void*)&(l5)), (*(T9*)(((void*)((uint8_t*)((((*(T348*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))), (*(void**)(((void*)((uint8_t*)((((*(T348*)(l0))).f1).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(void*)))))));
+        }
+        l6 = ((uint64_t)((l6) + (((uint64_t)1ULL))));
+        L0_cont: ;
+    }
+    L0_brk: ;
+    (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(((*(T348*)(l0))).f0, ((*(T348*)(l0))).f7));
+    (void)(_G9mem_posix9del_sliceI26Afn_r__PRequest___Response9AllocatorE(((*(T348*)(l0))).f1, ((*(T348*)(l0))).f7));
+    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T348*)(l0))).f2, ((*(T348*)(l0))).f7));
+    (*(T348*)(l0)) = l5;
+    return ((bool)1);
+}
+
+__attribute__((weak)) void _G9map_posix17map_insert_nogrowI4PMap6string9JsonValueE(void* l0, T9 l1, T338 l2) {
     void* l3; // h
     void* l4; // eq
     uint64_t l5; // mask
@@ -3580,7 +3728,7 @@ __attribute__((weak)) void _G9map_posix17map_insert_nogrowI4PMap6string9JsonValu
                 ((*(T336*)(l0))).f4 = ((uint64_t)((((*(T336*)(l0))).f4) + (((uint64_t)1ULL))));
             }
             (*(T9*)(((void*)((uint8_t*)((((*(T336*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))) = l1;
-            (*(T340*)(((void*)((uint8_t*)((((*(T336*)(l0))).f1).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T340))))) = l2;
+            (*(T338*)(((void*)((uint8_t*)((((*(T336*)(l0))).f1).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T338))))) = l2;
             (*(uint8_t*)(((void*)((uint8_t*)((((*(T336*)(l0))).f2).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t))))) = _G9map_posix9SLOT_FULL;
             ((*(T336*)(l0))).f3 = ((uint64_t)((((*(T336*)(l0))).f3) + (((uint64_t)1ULL))));
             return;
@@ -3591,7 +3739,7 @@ __attribute__((weak)) void _G9map_posix17map_insert_nogrowI4PMap6string9JsonValu
             }
         } else {
             if (((bool(*)(T9, T9))(l4))((*(T9*)(((void*)((uint8_t*)((((*(T336*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))), l1)) {
-                (*(T340*)(((void*)((uint8_t*)((((*(T336*)(l0))).f1).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T340))))) = l2;
+                (*(T338*)(((void*)((uint8_t*)((((*(T336*)(l0))).f1).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T338))))) = l2;
                 return;
             }
         }
@@ -3687,207 +3835,6 @@ __attribute__((weak)) void _G9map_posix17map_insert_nogrowI4PMap6string25fn_r__P
     L0_brk: ;
 }
 
-__attribute__((weak)) bool _G9map_posix10map_resizeI4PMap3i64E(void* l0, uint64_t l1) {
-    T9 l2; // nk
-    T9 l3; // nv
-    T9 l4; // ns
-    T336 l5; // fresh
-    uint64_t l6; // i
-    l2 = _G9mem_posix10make_sliceI3i649AllocatorE_231(l1, ((*(T336*)(l0))).f7);
-    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_249(l1, ((*(T336*)(l0))).f7);
-    l4 = _G9mem_posix10make_sliceI3i649AllocatorE_248(l1, ((*(T336*)(l0))).f7);
-    if (((bool)((((bool)((((bool)(((l2).f1) == (((uint64_t)0ULL))))) || (((bool)(((l3).f1) == (((uint64_t)0ULL)))))))) || (((bool)(((l4).f1) == (((uint64_t)0ULL)))))))) {
-        (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(l2, ((*(T336*)(l0))).f7));
-        (void)(_G9mem_posix9del_sliceI10AJsonValue9AllocatorE(l3, ((*(T336*)(l0))).f7));
-        (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(l4, ((*(T336*)(l0))).f7));
-        return ((bool)0);
-    }
-    l5 = ((T336){ l2, l3, l4, ((uint64_t)0ULL), ((uint64_t)0ULL), ((*(T336*)(l0))).f5, ((*(T336*)(l0))).f6, ((*(T336*)(l0))).f7 });
-    l6 = ((uint64_t)0ULL);
-    for (;;) {
-        if (!(((bool)((int64_t)(l6) < (int64_t)((((*(T336*)(l0))).f2).f1))))) break;
-        if (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T336*)(l0))).f2).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t)))))) == (_G9map_posix9SLOT_FULL)))) {
-            (void)(_G9map_posix17map_insert_nogrowI4PMap6string9JsonValueE(((void*)&(l5)), (*(T9*)(((void*)((uint8_t*)((((*(T336*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))), (*(T340*)(((void*)((uint8_t*)((((*(T336*)(l0))).f1).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T340)))))));
-        }
-        l6 = ((uint64_t)((l6) + (((uint64_t)1ULL))));
-        L0_cont: ;
-    }
-    L0_brk: ;
-    (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(((*(T336*)(l0))).f0, ((*(T336*)(l0))).f7));
-    (void)(_G9mem_posix9del_sliceI10AJsonValue9AllocatorE(((*(T336*)(l0))).f1, ((*(T336*)(l0))).f7));
-    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T336*)(l0))).f2, ((*(T336*)(l0))).f7));
-    (*(T336*)(l0)) = l5;
-    return ((bool)1);
-}
-
-__attribute__((weak)) bool _G9map_posix10map_resizeI4PMap3i64E_280(void* l0, uint64_t l1) {
-    T9 l2; // nk
-    T9 l3; // nv
-    T9 l4; // ns
-    T346 l5; // fresh
-    uint64_t l6; // i
-    l2 = _G9mem_posix10make_sliceI3i649AllocatorE_231(l1, ((*(T346*)(l0))).f7);
-    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_231(l1, ((*(T346*)(l0))).f7);
-    l4 = _G9mem_posix10make_sliceI3i649AllocatorE_248(l1, ((*(T346*)(l0))).f7);
-    if (((bool)((((bool)((((bool)(((l2).f1) == (((uint64_t)0ULL))))) || (((bool)(((l3).f1) == (((uint64_t)0ULL)))))))) || (((bool)(((l4).f1) == (((uint64_t)0ULL)))))))) {
-        (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(l2, ((*(T346*)(l0))).f7));
-        (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(l3, ((*(T346*)(l0))).f7));
-        (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(l4, ((*(T346*)(l0))).f7));
-        return ((bool)0);
-    }
-    l5 = ((T346){ l2, l3, l4, ((uint64_t)0ULL), ((uint64_t)0ULL), ((*(T346*)(l0))).f5, ((*(T346*)(l0))).f6, ((*(T346*)(l0))).f7 });
-    l6 = ((uint64_t)0ULL);
-    for (;;) {
-        if (!(((bool)((int64_t)(l6) < (int64_t)((((*(T346*)(l0))).f2).f1))))) break;
-        if (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T346*)(l0))).f2).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t)))))) == (_G9map_posix9SLOT_FULL)))) {
-            (void)(_G9map_posix17map_insert_nogrowI4PMap6string6stringE(((void*)&(l5)), (*(T9*)(((void*)((uint8_t*)((((*(T346*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))), (*(T9*)(((void*)((uint8_t*)((((*(T346*)(l0))).f1).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9)))))));
-        }
-        l6 = ((uint64_t)((l6) + (((uint64_t)1ULL))));
-        L0_cont: ;
-    }
-    L0_brk: ;
-    (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(((*(T346*)(l0))).f0, ((*(T346*)(l0))).f7));
-    (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(((*(T346*)(l0))).f1, ((*(T346*)(l0))).f7));
-    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T346*)(l0))).f2, ((*(T346*)(l0))).f7));
-    (*(T346*)(l0)) = l5;
-    return ((bool)1);
-}
-
-__attribute__((weak)) bool _G9map_posix10map_resizeI4PMap3i64E_281(void* l0, uint64_t l1) {
-    T9 l2; // nk
-    T9 l3; // nv
-    T9 l4; // ns
-    T348 l5; // fresh
-    uint64_t l6; // i
-    l2 = _G9mem_posix10make_sliceI3i649AllocatorE_231(l1, ((*(T348*)(l0))).f7);
-    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_250(l1, ((*(T348*)(l0))).f7);
-    l4 = _G9mem_posix10make_sliceI3i649AllocatorE_248(l1, ((*(T348*)(l0))).f7);
-    if (((bool)((((bool)((((bool)(((l2).f1) == (((uint64_t)0ULL))))) || (((bool)(((l3).f1) == (((uint64_t)0ULL)))))))) || (((bool)(((l4).f1) == (((uint64_t)0ULL)))))))) {
-        (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(l2, ((*(T348*)(l0))).f7));
-        (void)(_G9mem_posix9del_sliceI26Afn_r__PRequest___Response9AllocatorE(l3, ((*(T348*)(l0))).f7));
-        (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(l4, ((*(T348*)(l0))).f7));
-        return ((bool)0);
-    }
-    l5 = ((T348){ l2, l3, l4, ((uint64_t)0ULL), ((uint64_t)0ULL), ((*(T348*)(l0))).f5, ((*(T348*)(l0))).f6, ((*(T348*)(l0))).f7 });
-    l6 = ((uint64_t)0ULL);
-    for (;;) {
-        if (!(((bool)((int64_t)(l6) < (int64_t)((((*(T348*)(l0))).f2).f1))))) break;
-        if (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T348*)(l0))).f2).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t)))))) == (_G9map_posix9SLOT_FULL)))) {
-            (void)(_G9map_posix17map_insert_nogrowI4PMap6string25fn_r__PRequest___ResponseE(((void*)&(l5)), (*(T9*)(((void*)((uint8_t*)((((*(T348*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))), (*(void**)(((void*)((uint8_t*)((((*(T348*)(l0))).f1).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(void*)))))));
-        }
-        l6 = ((uint64_t)((l6) + (((uint64_t)1ULL))));
-        L0_cont: ;
-    }
-    L0_brk: ;
-    (void)(_G9mem_posix9del_sliceI7Astring9AllocatorE(((*(T348*)(l0))).f0, ((*(T348*)(l0))).f7));
-    (void)(_G9mem_posix9del_sliceI26Afn_r__PRequest___Response9AllocatorE(((*(T348*)(l0))).f1, ((*(T348*)(l0))).f7));
-    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T348*)(l0))).f2, ((*(T348*)(l0))).f7));
-    (*(T348*)(l0)) = l5;
-    return ((bool)1);
-}
-
-__attribute__((weak)) uint64_t _G9map_posix8map_findI4PMap6stringE(void* l0, T9 l1) {
-    uint64_t l2; // cap
-    void* l3; // h
-    void* l4; // eq
-    uint64_t l5; // mask
-    uint64_t l6; // i
-    uint64_t l7; // probes
-    uint8_t l8; // st
-    l2 = (((*(T336*)(l0))).f2).f1;
-    if (((bool)((l2) == (((uint64_t)0ULL))))) {
-        return ((uint64_t)(0u - (((uint64_t)1ULL))));
-    }
-    l3 = ((*(T336*)(l0))).f5;
-    l4 = ((*(T336*)(l0))).f6;
-    l5 = ((uint64_t)((l2) - (((uint64_t)1ULL))));
-    l6 = ((uint64_t)((((uint64_t(*)(T9))(l3))(l1)) & (l5)));
-    l7 = ((uint64_t)0ULL);
-    for (;;) {
-        if (!(((bool)((int64_t)(l7) < (int64_t)(l2))))) break;
-        l8 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T336*)(l0))).f2).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t)))));
-        if (((bool)((l8) == (_G9map_posix10SLOT_EMPTY)))) {
-            return ((uint64_t)(0u - (((uint64_t)1ULL))));
-        }
-        if (((bool)((((bool)((l8) == (_G9map_posix9SLOT_FULL)))) && (((bool(*)(T9, T9))(l4))((*(T9*)(((void*)((uint8_t*)((((*(T336*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))), l1))))) {
-            return l6;
-        }
-        l6 = ((uint64_t)((((uint64_t)((l6) + (((uint64_t)1ULL))))) & (l5)));
-        l7 = ((uint64_t)((l7) + (((uint64_t)1ULL))));
-        L0_cont: ;
-    }
-    L0_brk: ;
-    return ((uint64_t)(0u - (((uint64_t)1ULL))));
-}
-
-__attribute__((weak)) uint64_t _G9map_posix8map_findI4PMap6stringE_283(void* l0, T9 l1) {
-    uint64_t l2; // cap
-    void* l3; // h
-    void* l4; // eq
-    uint64_t l5; // mask
-    uint64_t l6; // i
-    uint64_t l7; // probes
-    uint8_t l8; // st
-    l2 = (((*(T346*)(l0))).f2).f1;
-    if (((bool)((l2) == (((uint64_t)0ULL))))) {
-        return ((uint64_t)(0u - (((uint64_t)1ULL))));
-    }
-    l3 = ((*(T346*)(l0))).f5;
-    l4 = ((*(T346*)(l0))).f6;
-    l5 = ((uint64_t)((l2) - (((uint64_t)1ULL))));
-    l6 = ((uint64_t)((((uint64_t(*)(T9))(l3))(l1)) & (l5)));
-    l7 = ((uint64_t)0ULL);
-    for (;;) {
-        if (!(((bool)((int64_t)(l7) < (int64_t)(l2))))) break;
-        l8 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T346*)(l0))).f2).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t)))));
-        if (((bool)((l8) == (_G9map_posix10SLOT_EMPTY)))) {
-            return ((uint64_t)(0u - (((uint64_t)1ULL))));
-        }
-        if (((bool)((((bool)((l8) == (_G9map_posix9SLOT_FULL)))) && (((bool(*)(T9, T9))(l4))((*(T9*)(((void*)((uint8_t*)((((*(T346*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))), l1))))) {
-            return l6;
-        }
-        l6 = ((uint64_t)((((uint64_t)((l6) + (((uint64_t)1ULL))))) & (l5)));
-        l7 = ((uint64_t)((l7) + (((uint64_t)1ULL))));
-        L0_cont: ;
-    }
-    L0_brk: ;
-    return ((uint64_t)(0u - (((uint64_t)1ULL))));
-}
-
-__attribute__((weak)) uint64_t _G9map_posix8map_findI4PMap6stringE_284(void* l0, T9 l1) {
-    uint64_t l2; // cap
-    void* l3; // h
-    void* l4; // eq
-    uint64_t l5; // mask
-    uint64_t l6; // i
-    uint64_t l7; // probes
-    uint8_t l8; // st
-    l2 = (((*(T348*)(l0))).f2).f1;
-    if (((bool)((l2) == (((uint64_t)0ULL))))) {
-        return ((uint64_t)(0u - (((uint64_t)1ULL))));
-    }
-    l3 = ((*(T348*)(l0))).f5;
-    l4 = ((*(T348*)(l0))).f6;
-    l5 = ((uint64_t)((l2) - (((uint64_t)1ULL))));
-    l6 = ((uint64_t)((((uint64_t(*)(T9))(l3))(l1)) & (l5)));
-    l7 = ((uint64_t)0ULL);
-    for (;;) {
-        if (!(((bool)((int64_t)(l7) < (int64_t)(l2))))) break;
-        l8 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T348*)(l0))).f2).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t)))));
-        if (((bool)((l8) == (_G9map_posix10SLOT_EMPTY)))) {
-            return ((uint64_t)(0u - (((uint64_t)1ULL))));
-        }
-        if (((bool)((((bool)((l8) == (_G9map_posix9SLOT_FULL)))) && (((bool(*)(T9, T9))(l4))((*(T9*)(((void*)((uint8_t*)((((*(T348*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))), l1))))) {
-            return l6;
-        }
-        l6 = ((uint64_t)((((uint64_t)((l6) + (((uint64_t)1ULL))))) & (l5)));
-        l7 = ((uint64_t)((l7) + (((uint64_t)1ULL))));
-        L0_cont: ;
-    }
-    L0_brk: ;
-    return ((uint64_t)(0u - (((uint64_t)1ULL))));
-}
-
 __attribute__((weak)) bool _G9map_posix11map_reserveI4PMap3i64E(void* l0, uint64_t l1) {
     uint64_t l2; // need
     uint64_t l3; // c
@@ -3939,6 +3886,108 @@ __attribute__((weak)) bool _G9map_posix11map_reserveI4PMap3i64E_287(void* l0, ui
     return _G9map_posix10map_resizeI4PMap3i64E_281(l0, l3);
 }
 
+__attribute__((weak)) uint64_t _G9map_posix8map_findI4PMap6stringE(void* l0, T9 l1) {
+    uint64_t l2; // cap
+    void* l3; // h
+    void* l4; // eq
+    uint64_t l5; // mask
+    uint64_t l6; // i
+    uint64_t l7; // probes
+    uint8_t l8; // st
+    l2 = (((*(T336*)(l0))).f2).f1;
+    if (((bool)((l2) == (((uint64_t)0ULL))))) {
+        return ((uint64_t)(0u - (((uint64_t)1ULL))));
+    }
+    l3 = ((*(T336*)(l0))).f5;
+    l4 = ((*(T336*)(l0))).f6;
+    l5 = ((uint64_t)((l2) - (((uint64_t)1ULL))));
+    l6 = ((uint64_t)((((uint64_t(*)(T9))(l3))(l1)) & (l5)));
+    l7 = ((uint64_t)0ULL);
+    for (;;) {
+        if (!(((bool)((int64_t)(l7) < (int64_t)(l2))))) break;
+        l8 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T336*)(l0))).f2).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t)))));
+        if (((bool)((l8) == (_G9map_posix10SLOT_EMPTY)))) {
+            return ((uint64_t)(0u - (((uint64_t)1ULL))));
+        }
+        if (((bool)((((bool)((l8) == (_G9map_posix9SLOT_FULL)))) && (((bool(*)(T9, T9))(l4))((*(T9*)(((void*)((uint8_t*)((((*(T336*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))), l1))))) {
+            return l6;
+        }
+        l6 = ((uint64_t)((((uint64_t)((l6) + (((uint64_t)1ULL))))) & (l5)));
+        l7 = ((uint64_t)((l7) + (((uint64_t)1ULL))));
+        L0_cont: ;
+    }
+    L0_brk: ;
+    return ((uint64_t)(0u - (((uint64_t)1ULL))));
+}
+
+__attribute__((weak)) uint64_t _G9map_posix8map_findI4PMap6stringE_289(void* l0, T9 l1) {
+    uint64_t l2; // cap
+    void* l3; // h
+    void* l4; // eq
+    uint64_t l5; // mask
+    uint64_t l6; // i
+    uint64_t l7; // probes
+    uint8_t l8; // st
+    l2 = (((*(T346*)(l0))).f2).f1;
+    if (((bool)((l2) == (((uint64_t)0ULL))))) {
+        return ((uint64_t)(0u - (((uint64_t)1ULL))));
+    }
+    l3 = ((*(T346*)(l0))).f5;
+    l4 = ((*(T346*)(l0))).f6;
+    l5 = ((uint64_t)((l2) - (((uint64_t)1ULL))));
+    l6 = ((uint64_t)((((uint64_t(*)(T9))(l3))(l1)) & (l5)));
+    l7 = ((uint64_t)0ULL);
+    for (;;) {
+        if (!(((bool)((int64_t)(l7) < (int64_t)(l2))))) break;
+        l8 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T346*)(l0))).f2).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t)))));
+        if (((bool)((l8) == (_G9map_posix10SLOT_EMPTY)))) {
+            return ((uint64_t)(0u - (((uint64_t)1ULL))));
+        }
+        if (((bool)((((bool)((l8) == (_G9map_posix9SLOT_FULL)))) && (((bool(*)(T9, T9))(l4))((*(T9*)(((void*)((uint8_t*)((((*(T346*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))), l1))))) {
+            return l6;
+        }
+        l6 = ((uint64_t)((((uint64_t)((l6) + (((uint64_t)1ULL))))) & (l5)));
+        l7 = ((uint64_t)((l7) + (((uint64_t)1ULL))));
+        L0_cont: ;
+    }
+    L0_brk: ;
+    return ((uint64_t)(0u - (((uint64_t)1ULL))));
+}
+
+__attribute__((weak)) uint64_t _G9map_posix8map_findI4PMap6stringE_290(void* l0, T9 l1) {
+    uint64_t l2; // cap
+    void* l3; // h
+    void* l4; // eq
+    uint64_t l5; // mask
+    uint64_t l6; // i
+    uint64_t l7; // probes
+    uint8_t l8; // st
+    l2 = (((*(T348*)(l0))).f2).f1;
+    if (((bool)((l2) == (((uint64_t)0ULL))))) {
+        return ((uint64_t)(0u - (((uint64_t)1ULL))));
+    }
+    l3 = ((*(T348*)(l0))).f5;
+    l4 = ((*(T348*)(l0))).f6;
+    l5 = ((uint64_t)((l2) - (((uint64_t)1ULL))));
+    l6 = ((uint64_t)((((uint64_t(*)(T9))(l3))(l1)) & (l5)));
+    l7 = ((uint64_t)0ULL);
+    for (;;) {
+        if (!(((bool)((int64_t)(l7) < (int64_t)(l2))))) break;
+        l8 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T348*)(l0))).f2).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t)))));
+        if (((bool)((l8) == (_G9map_posix10SLOT_EMPTY)))) {
+            return ((uint64_t)(0u - (((uint64_t)1ULL))));
+        }
+        if (((bool)((((bool)((l8) == (_G9map_posix9SLOT_FULL)))) && (((bool(*)(T9, T9))(l4))((*(T9*)(((void*)((uint8_t*)((((*(T348*)(l0))).f0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))), l1))))) {
+            return l6;
+        }
+        l6 = ((uint64_t)((((uint64_t)((l6) + (((uint64_t)1ULL))))) & (l5)));
+        l7 = ((uint64_t)((l7) + (((uint64_t)1ULL))));
+        L0_cont: ;
+    }
+    L0_brk: ;
+    return ((uint64_t)(0u - (((uint64_t)1ULL))));
+}
+
 T9 _G8io_posix9open_file(T9 l0, T245 l1) {
     void* l2; // cpath
     void* l3; // f
@@ -3950,7 +3999,7 @@ T9 _G8io_posix9open_file(T9 l0, T245 l1) {
         return _G9mem_posix11alloc_bytes(((uint64_t)0ULL), l1);
     }
     l3 = fopen(l2, ((void*)&((*(uint8_t*)(((void*)((uint8_t*)((((T9){ (void*)"rb", 2 })).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(uint8_t))))))));
-    (void)(_G9mem_posix7dealloc(({ void* bc71_s = l2; void* bc71_d; __builtin_memcpy(&bc71_d, &bc71_s, sizeof(bc71_d)); bc71_d; }), ((uint64_t)(((l0).f1) + (((uint64_t)1ULL)))), l1));
+    (void)(_G9mem_posix7dealloc(({ void* bc72_s = l2; void* bc72_d; __builtin_memcpy(&bc72_d, &bc72_s, sizeof(bc72_d)); bc72_d; }), ((uint64_t)(((l0).f1) + (((uint64_t)1ULL)))), l1));
     if (((bool)((l3) == (((void*)0ULL))))) {
         return _G9mem_posix11alloc_bytes(((uint64_t)0ULL), l1);
     }
@@ -4031,26 +4080,26 @@ bool _G8io_posix13dir_name_less(T9 l0, T9 l1) {
 
 void _G8io_posix16sort_dir_entries(T9 l0) {
     uint64_t l1; // i
-    T367 l2; // cur
+    T370 l2; // cur
     uint64_t l3; // j
-    T367 l4; // prev
+    T370 l4; // prev
     l1 = ((uint64_t)1ULL);
     for (;;) {
         if (!(((bool)((int64_t)(l1) < (int64_t)((l0).f1))))) break;
-        l2 = (*(T367*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(l1) * (int64_t)sizeof(T367)))));
+        l2 = (*(T370*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(l1) * (int64_t)sizeof(T370)))));
         l3 = ((uint64_t)((l1) - (((uint64_t)1ULL))));
         for (;;) {
             if (!(((bool)((int64_t)(l3) >= (int64_t)(((uint64_t)0ULL)))))) break;
-            l4 = (*(T367*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T367)))));
+            l4 = (*(T370*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T370)))));
             if (((bool)(!(_G8io_posix13dir_name_less((l2).f0, (l4).f0))))) {
                 goto L1_brk;
             }
-            (*(T367*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(((uint64_t)((l3) + (((uint64_t)1ULL))))) * (int64_t)sizeof(T367))))) = l4;
+            (*(T370*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(((uint64_t)((l3) + (((uint64_t)1ULL))))) * (int64_t)sizeof(T370))))) = l4;
             l3 = ((uint64_t)((l3) - (((uint64_t)1ULL))));
             L1_cont: ;
         }
         L1_brk: ;
-        (*(T367*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(((uint64_t)((l3) + (((uint64_t)1ULL))))) * (int64_t)sizeof(T367))))) = l2;
+        (*(T370*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(((uint64_t)((l3) + (((uint64_t)1ULL))))) * (int64_t)sizeof(T370))))) = l2;
         l1 = ((uint64_t)((l1) + (((uint64_t)1ULL))));
         L0_cont: ;
     }
@@ -4076,7 +4125,7 @@ T9 _G8io_posix8list_dir(T9 l0, T245 l1) {
         return _G9mem_posix10make_sliceI3i649AllocatorE(((uint64_t)0ULL), l1);
     }
     l3 = opendir(l2);
-    (void)(_G9mem_posix7dealloc(({ void* bc72_s = l2; void* bc72_d; __builtin_memcpy(&bc72_d, &bc72_s, sizeof(bc72_d)); bc72_d; }), ((uint64_t)(((l0).f1) + (((uint64_t)1ULL)))), l1));
+    (void)(_G9mem_posix7dealloc(({ void* bc73_s = l2; void* bc73_d; __builtin_memcpy(&bc73_d, &bc73_s, sizeof(bc73_d)); bc73_d; }), ((uint64_t)(((l0).f1) + (((uint64_t)1ULL)))), l1));
     if (((bool)((l3) == (((void*)0ULL))))) {
         return _G9mem_posix10make_sliceI3i649AllocatorE(((uint64_t)0ULL), l1);
     }
@@ -4104,7 +4153,7 @@ T9 _G8io_posix8list_dir(T9 l0, T245 l1) {
             if (((bool)((((bool)((int64_t)(l9) > (int64_t)(((uint64_t)0ULL))))) && (((bool)(((l10).f1) == (l9))))))) {
                 (void)(_G9mem_posix8mem_copy(_G4core8raw_dataI5AbyteE(l10), l8, l9));
             }
-            (*(T367*)(((void*)((uint8_t*)((l6).f0) + (int64_t)(int64_t)(l7) * (int64_t)sizeof(T367))))) = ((T367){ ({ T9 bc73_s = l10; T9 bc73_d; __builtin_memcpy(&bc73_d, &bc73_s, sizeof(bc73_d)); bc73_d; }), _G8io_posix11dirent_kind(l5) });
+            (*(T370*)(((void*)((uint8_t*)((l6).f0) + (int64_t)(int64_t)(l7) * (int64_t)sizeof(T370))))) = ((T370){ ({ T9 bc74_s = l10; T9 bc74_d; __builtin_memcpy(&bc74_d, &bc74_s, sizeof(bc74_d)); bc74_d; }), _G8io_posix11dirent_kind(l5) });
             l7 = ((uint64_t)((l7) + (((uint64_t)1ULL))));
         }
         l5 = readdir(l3);
@@ -4115,19 +4164,31 @@ T9 _G8io_posix8list_dir(T9 l0, T245 l1) {
     l11 = l6;
     l12 = ((uint64_t)0ULL);
     l13 = l7;
-    l14 = ((T9){ ((void*)((uint8_t*)((l11).f0) + (int64_t)(int64_t)(l12) * (int64_t)sizeof(T367))), ((uint64_t)((l13) - (l12))) });
+    l14 = ((T9){ ((void*)((uint8_t*)((l11).f0) + (int64_t)(int64_t)(l12) * (int64_t)sizeof(T370))), ((uint64_t)((l13) - (l12))) });
     (void)(_G8io_posix16sort_dir_entries(l14));
     return l14;
 }
 
-__attribute__((weak)) T374 _G14dynarray_posix8dyn_makeI3i649AllocatorE(uint64_t l0, T245 l1) {
-    return ((T374){ _G9mem_posix10make_sliceI3i649AllocatorE_248(l0, l1), ((uint64_t)0ULL), l1 });
+__attribute__((weak)) T9 _G14dynarray_posix9dyn_sliceI9PDynArrayE(void* l0) {
+    T9 l1; // $sl
+    uint64_t l2; // $lo
+    uint64_t l3; // $hi
+    l1 = ((*(T380*)(l0))).f0;
+    l2 = ((uint64_t)0ULL);
+    l3 = ((*(T380*)(l0))).f1;
+    return ((T9){ ((void*)((uint8_t*)((l1).f0) + (int64_t)(int64_t)(l2) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l3) - (l2))) });
+}
+
+__attribute__((weak)) void _G14dynarray_posix8dyn_freeI9PDynArrayE(void* l0) {
+    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T380*)(l0))).f0, ((*(T380*)(l0))).f2));
+    ((*(T380*)(l0))).f0 = _G9mem_posix10slice_fromI5Pbyte3i64E(({ uint64_t bc75_s = ((uint64_t)0ULL); void* bc75_d; __builtin_memcpy(&bc75_d, &bc75_s, sizeof(bc75_d)); bc75_d; }), ((uint64_t)0ULL));
+    ((*(T380*)(l0))).f1 = ((uint64_t)0ULL);
 }
 
 __attribute__((weak)) bool _G14dynarray_posix8dyn_pushI9PDynArray4byteE(void* l0, uint8_t l1) {
     uint64_t l2; // new_cap
-    if (((bool)((((*(T374*)(l0))).f1) == ((((*(T374*)(l0))).f0).f1)))) {
-        l2 = ((uint64_t)(((((*(T374*)(l0))).f0).f1) * (((uint64_t)2ULL))));
+    if (((bool)((((*(T380*)(l0))).f1) == ((((*(T380*)(l0))).f0).f1)))) {
+        l2 = ((uint64_t)(((((*(T380*)(l0))).f0).f1) * (((uint64_t)2ULL))));
         if (((bool)((l2) == (((uint64_t)0ULL))))) {
             l2 = ((uint64_t)4ULL);
         }
@@ -4135,43 +4196,31 @@ __attribute__((weak)) bool _G14dynarray_posix8dyn_pushI9PDynArray4byteE(void* l0
             return ((bool)0);
         }
     }
-    (*(uint8_t*)(((void*)((uint8_t*)((((*(T374*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T374*)(l0))).f1) * (int64_t)sizeof(uint8_t))))) = l1;
-    ((*(T374*)(l0))).f1 = ((uint64_t)((((*(T374*)(l0))).f1) + (((uint64_t)1ULL))));
+    (*(uint8_t*)(((void*)((uint8_t*)((((*(T380*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T380*)(l0))).f1) * (int64_t)sizeof(uint8_t))))) = l1;
+    ((*(T380*)(l0))).f1 = ((uint64_t)((((*(T380*)(l0))).f1) + (((uint64_t)1ULL))));
     return ((bool)1);
 }
 
-__attribute__((weak)) void _G14dynarray_posix8dyn_freeI9PDynArrayE(void* l0) {
-    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T374*)(l0))).f0, ((*(T374*)(l0))).f2));
-    ((*(T374*)(l0))).f0 = _G9mem_posix10slice_fromI5Pbyte3i64E(({ uint64_t bc74_s = ((uint64_t)0ULL); void* bc74_d; __builtin_memcpy(&bc74_d, &bc74_s, sizeof(bc74_d)); bc74_d; }), ((uint64_t)0ULL));
-    ((*(T374*)(l0))).f1 = ((uint64_t)0ULL);
-}
-
-__attribute__((weak)) T9 _G14dynarray_posix9dyn_sliceI9PDynArrayE(void* l0) {
-    T9 l1; // $sl
-    uint64_t l2; // $lo
-    uint64_t l3; // $hi
-    l1 = ((*(T374*)(l0))).f0;
-    l2 = ((uint64_t)0ULL);
-    l3 = ((*(T374*)(l0))).f1;
-    return ((T9){ ((void*)((uint8_t*)((l1).f0) + (int64_t)(int64_t)(l2) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l3) - (l2))) });
+__attribute__((weak)) T380 _G14dynarray_posix8dyn_makeI3i649AllocatorE(uint64_t l0, T245 l1) {
+    return ((T380){ _G9mem_posix10make_sliceI3i649AllocatorE_242(l0, l1), ((uint64_t)0ULL), l1 });
 }
 
 __attribute__((weak)) bool _G14dynarray_posix8dyn_growI9PDynArray3i644byteE(void* l0, uint64_t l1, uint8_t l2) {
     T9 l3; // bigger
     uint64_t l4; // bytes
-    if (((bool)((int64_t)(l1) <= (int64_t)((((*(T374*)(l0))).f0).f1)))) {
+    if (((bool)((int64_t)(l1) <= (int64_t)((((*(T380*)(l0))).f0).f1)))) {
         return ((bool)1);
     }
-    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_248(l1, ((*(T374*)(l0))).f2);
+    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_242(l1, ((*(T380*)(l0))).f2);
     if (((bool)(((l3).f1) == (((uint64_t)0ULL))))) {
         return ((bool)0);
     }
-    if (((bool)((int64_t)(((*(T374*)(l0))).f1) > (int64_t)(((uint64_t)0ULL))))) {
-        l4 = ((uint64_t)((((*(T374*)(l0))).f1) * (((uint64_t)1ULL))));
-        (void)(_G9mem_posix8mem_copy(({ void* bc75_s = ((void*)&((*(uint8_t*)(((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(uint8_t))))))); void* bc75_d; __builtin_memcpy(&bc75_d, &bc75_s, sizeof(bc75_d)); bc75_d; }), ({ void* bc76_s = ((void*)&((*(uint8_t*)(((void*)((uint8_t*)((((*(T374*)(l0))).f0).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(uint8_t))))))); void* bc76_d; __builtin_memcpy(&bc76_d, &bc76_s, sizeof(bc76_d)); bc76_d; }), l4));
+    if (((bool)((int64_t)(((*(T380*)(l0))).f1) > (int64_t)(((uint64_t)0ULL))))) {
+        l4 = ((uint64_t)((((*(T380*)(l0))).f1) * (((uint64_t)1ULL))));
+        (void)(_G9mem_posix8mem_copy(({ void* bc76_s = ((void*)&((*(uint8_t*)(((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(uint8_t))))))); void* bc76_d; __builtin_memcpy(&bc76_d, &bc76_s, sizeof(bc76_d)); bc76_d; }), ({ void* bc77_s = ((void*)&((*(uint8_t*)(((void*)((uint8_t*)((((*(T380*)(l0))).f0).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(uint8_t))))))); void* bc77_d; __builtin_memcpy(&bc77_d, &bc77_s, sizeof(bc77_d)); bc77_d; }), l4));
     }
-    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T374*)(l0))).f0, ((*(T374*)(l0))).f2));
-    ((*(T374*)(l0))).f0 = l3;
+    (void)(_G9mem_posix9del_sliceI5Abyte9AllocatorE(((*(T380*)(l0))).f0, ((*(T380*)(l0))).f2));
+    ((*(T380*)(l0))).f0 = l3;
     return ((bool)1);
 }
 
@@ -4183,10 +4232,10 @@ void _G10json_posix9json_fail(void* l0, T9 l1, uint64_t l2) {
 void _G10json_posix12json_skip_ws(void* l0) {
     uint8_t l1; // c
     for (;;) {
-        if (!(((bool)((int64_t)(((*(T380*)(l0))).f1) < (int64_t)((((*(T380*)(l0))).f0).f1))))) break;
-        l1 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T380*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T380*)(l0))).f1) * (int64_t)sizeof(uint8_t)))));
+        if (!(((bool)((int64_t)(((*(T383*)(l0))).f1) < (int64_t)((((*(T383*)(l0))).f0).f1))))) break;
+        l1 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T383*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T383*)(l0))).f1) * (int64_t)sizeof(uint8_t)))));
         if (((bool)((((bool)((((bool)((((bool)((l1) == (((uint8_t)32ULL))))) || (((bool)((l1) == (((uint8_t)9ULL)))))))) || (((bool)((l1) == (((uint8_t)10ULL)))))))) || (((bool)((l1) == (((uint8_t)13ULL)))))))) {
-            ((*(T380*)(l0))).f1 = ((uint64_t)((((*(T380*)(l0))).f1) + (((uint64_t)1ULL))));
+            ((*(T383*)(l0))).f1 = ((uint64_t)((((*(T383*)(l0))).f1) + (((uint64_t)1ULL))));
         } else {
             return;
         }
@@ -4237,7 +4286,7 @@ void _G10json_posix9json_emit(T9 l0, bool l1, uint64_t l2, uint8_t l3) {
     }
 }
 
-void _G10json_posix9json_free(T340 l0, T245 l1) {
+void _G10json_posix9json_free(T338 l0, T245 l1) {
     void* l2; // m
     uint64_t l3; // i
     if (((bool)(((l0).f0) == (_G10json_posix11JSON_STRING)))) {
@@ -4251,7 +4300,7 @@ void _G10json_posix9json_free(T340 l0, T245 l1) {
             if (!(((bool)((int64_t)(l3) < (int64_t)(_G9map_posix9map_slotsI4PMapE(l2)))))) break;
             if (_G9map_posix13map_slot_fullI4PMap3i64E(l2, l3)) {
                 (void)(_G9mem_posix11free_string((*(T9*)(((void*)((uint8_t*)((((*(T336*)(l2))).f0).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T9))))), l1));
-                (void)(_G10json_posix9json_free((*(T340*)(((void*)((uint8_t*)((((*(T336*)(l2))).f1).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T340))))), l1));
+                (void)(_G10json_posix9json_free((*(T338*)(((void*)((uint8_t*)((((*(T336*)(l2))).f1).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T338))))), l1));
             }
             l3 = ((uint64_t)((l3) + (((uint64_t)1ULL))));
             L0_cont: ;
@@ -4270,7 +4319,7 @@ uint64_t _G10json_posix11json_decode(void* l0, uint64_t l1, T9 l2, bool l3, void
     uint8_t l9; // e
     uint8_t l10; // out
     uint64_t l11; // cp
-    l5 = ((*(T380*)(l0))).f0;
+    l5 = ((*(T383*)(l0))).f0;
     l6 = l1;
     l7 = ((uint64_t)0ULL);
     for (;;) {
@@ -4362,20 +4411,20 @@ bool _G10json_posix17json_parse_string(void* l0, void* l1) {
     uint64_t l3; // end
     uint64_t l4; // n
     T9 l5; // buf
-    l2 = ((uint64_t)((((*(T380*)(l0))).f1) + (((uint64_t)1ULL))));
+    l2 = ((uint64_t)((((*(T383*)(l0))).f1) + (((uint64_t)1ULL))));
     l3 = ((uint64_t)0ULL);
     l4 = _G10json_posix11json_decode(l0, l2, _G9mem_posix10bytes_from(((void*)0ULL), ((uint64_t)0ULL)), ((bool)0), ((void*)&(l3)));
     if (((bool)((int64_t)(l4) < (int64_t)(((uint64_t)0ULL))))) {
         return ((bool)0);
     }
-    l5 = _G9mem_posix11alloc_bytes(l4, ((*(T380*)(l0))).f2);
+    l5 = _G9mem_posix11alloc_bytes(l4, ((*(T383*)(l0))).f2);
     if (((bool)((((bool)((int64_t)(l4) > (int64_t)(((uint64_t)0ULL))))) && (((bool)(((l5).f1) == (((uint64_t)0ULL)))))))) {
-        (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"out of memory", 13 }), ((*(T380*)(l0))).f1));
+        (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"out of memory", 13 }), ((*(T383*)(l0))).f1));
         return ((bool)0);
     }
     (void)(_G10json_posix11json_decode(l0, l2, l5, ((bool)1), ((void*)&(l3))));
-    (*(T9*)(l1)) = ({ T9 bc77_s = l5; T9 bc77_d; __builtin_memcpy(&bc77_d, &bc77_s, sizeof(bc77_d)); bc77_d; });
-    ((*(T380*)(l0))).f1 = ((uint64_t)((l3) + (((uint64_t)1ULL))));
+    (*(T9*)(l1)) = ({ T9 bc78_s = l5; T9 bc78_d; __builtin_memcpy(&bc78_d, &bc78_s, sizeof(bc78_d)); bc78_d; });
+    ((*(T383*)(l0))).f1 = ((uint64_t)((l3) + (((uint64_t)1ULL))));
     return ((bool)1);
 }
 
@@ -4391,8 +4440,8 @@ bool _G10json_posix17json_parse_number(void* l0, void* l1) {
     uint64_t l10; // $hi
     T9 l11; // text
     void* l12; // c
-    l2 = ((*(T380*)(l0))).f0;
-    l3 = ((*(T380*)(l0))).f1;
+    l2 = ((*(T383*)(l0))).f0;
+    l3 = ((*(T383*)(l0))).f1;
     l4 = l3;
     if (((bool)((((bool)((int64_t)(l4) < (int64_t)((l2).f1)))) && (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((l2).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(uint8_t)))))) == (((uint8_t)45ULL)))))))) {
         l4 = ((uint64_t)((l4) + (((uint64_t)1ULL))));
@@ -4442,46 +4491,46 @@ bool _G10json_posix17json_parse_number(void* l0, void* l1) {
     l8 = l2;
     l9 = l3;
     l10 = l4;
-    l11 = ({ T9 bc78_s = ((T9){ ((void*)((uint8_t*)((l8).f0) + (int64_t)(int64_t)(l9) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l10) - (l9))) }); T9 bc78_d; __builtin_memcpy(&bc78_d, &bc78_s, sizeof(bc78_d)); bc78_d; });
-    l12 = _G9mem_posix13clone_cstring(l11, ((*(T380*)(l0))).f2);
+    l11 = ({ T9 bc79_s = ((T9){ ((void*)((uint8_t*)((l8).f0) + (int64_t)(int64_t)(l9) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l10) - (l9))) }); T9 bc79_d; __builtin_memcpy(&bc79_d, &bc79_s, sizeof(bc79_d)); bc79_d; });
+    l12 = _G9mem_posix13clone_cstring(l11, ((*(T383*)(l0))).f2);
     if (((bool)((l12) == (((void*)0ULL))))) {
         (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"out of memory", 13 }), l3));
         return ((bool)0);
     }
     (*(double*)(l1)) = strtod(l12, ((void*)0ULL));
-    (void)(_G9mem_posix7dealloc(({ void* bc79_s = l12; void* bc79_d; __builtin_memcpy(&bc79_d, &bc79_s, sizeof(bc79_d)); bc79_d; }), ((uint64_t)(((l11).f1) + (((uint64_t)1ULL)))), ((*(T380*)(l0))).f2));
-    ((*(T380*)(l0))).f1 = l4;
+    (void)(_G9mem_posix7dealloc(({ void* bc80_s = l12; void* bc80_d; __builtin_memcpy(&bc80_d, &bc80_s, sizeof(bc80_d)); bc80_d; }), ((uint64_t)(((l11).f1) + (((uint64_t)1ULL)))), ((*(T383*)(l0))).f2));
+    ((*(T383*)(l0))).f1 = l4;
     return ((bool)1);
 }
 
 bool _G10json_posix13json_obj_fail(void* l0, void* l1) {
-    (void)(_G10json_posix9json_free(((T340){ _G10json_posix11JSON_OBJECT, ((T9){ (void*)"", 0 }), ((double)0), l1 }), ((*(T380*)(l0))).f2));
+    (void)(_G10json_posix9json_free(((T338){ _G10json_posix11JSON_OBJECT, ((T9){ (void*)"", 0 }), ((double)0), l1 }), ((*(T383*)(l0))).f2));
     return ((bool)0);
 }
 
 bool _G10json_posix17json_parse_object(void* l0, void* l1, uint64_t l2) {
     void* l3; // m
     T9 l4; // key
-    T340 l5; // val
+    T338 l5; // val
     void* l6; // existing
-    ((*(T380*)(l0))).f1 = ((uint64_t)((((*(T380*)(l0))).f1) + (((uint64_t)1ULL))));
-    l3 = _G9mem_posix3newI9AllocatorE(((*(T380*)(l0))).f2);
+    ((*(T383*)(l0))).f1 = ((uint64_t)((((*(T383*)(l0))).f1) + (((uint64_t)1ULL))));
+    l3 = _G9mem_posix3newI9AllocatorE(((*(T383*)(l0))).f2);
     if (((bool)((l3) == (((void*)0ULL))))) {
-        (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"out of memory", 13 }), ((*(T380*)(l0))).f1));
+        (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"out of memory", 13 }), ((*(T383*)(l0))).f1));
         return ((bool)0);
     }
-    (*(T336*)(l3)) = _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE(((uint64_t)0ULL), ((void*)_G9map_posix8hash_str), ((void*)_G9map_posix6eq_str), ((*(T380*)(l0))).f2);
+    (*(T336*)(l3)) = _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE(((uint64_t)0ULL), ((void*)_G9map_posix8hash_str), ((void*)_G9map_posix6eq_str), ((*(T383*)(l0))).f2);
     (void)(_G10json_posix12json_skip_ws(l0));
-    if (((bool)((((bool)((int64_t)(((*(T380*)(l0))).f1) < (int64_t)((((*(T380*)(l0))).f0).f1)))) && (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T380*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T380*)(l0))).f1) * (int64_t)sizeof(uint8_t)))))) == (((uint8_t)125ULL)))))))) {
-        ((*(T380*)(l0))).f1 = ((uint64_t)((((*(T380*)(l0))).f1) + (((uint64_t)1ULL))));
-        (*(T340*)(l1)) = ((T340){ _G10json_posix11JSON_OBJECT, ((T9){ (void*)"", 0 }), ((double)0), l3 });
+    if (((bool)((((bool)((int64_t)(((*(T383*)(l0))).f1) < (int64_t)((((*(T383*)(l0))).f0).f1)))) && (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T383*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T383*)(l0))).f1) * (int64_t)sizeof(uint8_t)))))) == (((uint8_t)125ULL)))))))) {
+        ((*(T383*)(l0))).f1 = ((uint64_t)((((*(T383*)(l0))).f1) + (((uint64_t)1ULL))));
+        (*(T338*)(l1)) = ((T338){ _G10json_posix11JSON_OBJECT, ((T9){ (void*)"", 0 }), ((double)0), l3 });
         return ((bool)1);
     }
     for (;;) {
         if (!(((bool)1))) break;
         (void)(_G10json_posix12json_skip_ws(l0));
-        if (((bool)((((bool)((int64_t)(((*(T380*)(l0))).f1) >= (int64_t)((((*(T380*)(l0))).f0).f1)))) || (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T380*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T380*)(l0))).f1) * (int64_t)sizeof(uint8_t)))))) != (((uint8_t)34ULL)))))))) {
-            (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"expected a string key", 21 }), ((*(T380*)(l0))).f1));
+        if (((bool)((((bool)((int64_t)(((*(T383*)(l0))).f1) >= (int64_t)((((*(T383*)(l0))).f0).f1)))) || (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T383*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T383*)(l0))).f1) * (int64_t)sizeof(uint8_t)))))) != (((uint8_t)34ULL)))))))) {
+            (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"expected a string key", 21 }), ((*(T383*)(l0))).f1));
             return _G10json_posix13json_obj_fail(l0, l3);
         }
         l4 = ((T9){ (void*)"", 0 });
@@ -4489,40 +4538,40 @@ bool _G10json_posix17json_parse_object(void* l0, void* l1, uint64_t l2) {
             return _G10json_posix13json_obj_fail(l0, l3);
         }
         (void)(_G10json_posix12json_skip_ws(l0));
-        if (((bool)((((bool)((int64_t)(((*(T380*)(l0))).f1) >= (int64_t)((((*(T380*)(l0))).f0).f1)))) || (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T380*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T380*)(l0))).f1) * (int64_t)sizeof(uint8_t)))))) != (((uint8_t)58ULL)))))))) {
-            (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"expected a colon", 16 }), ((*(T380*)(l0))).f1));
-            (void)(_G9mem_posix11free_string(l4, ((*(T380*)(l0))).f2));
+        if (((bool)((((bool)((int64_t)(((*(T383*)(l0))).f1) >= (int64_t)((((*(T383*)(l0))).f0).f1)))) || (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T383*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T383*)(l0))).f1) * (int64_t)sizeof(uint8_t)))))) != (((uint8_t)58ULL)))))))) {
+            (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"expected a colon", 16 }), ((*(T383*)(l0))).f1));
+            (void)(_G9mem_posix11free_string(l4, ((*(T383*)(l0))).f2));
             return _G10json_posix13json_obj_fail(l0, l3);
         }
-        ((*(T380*)(l0))).f1 = ((uint64_t)((((*(T380*)(l0))).f1) + (((uint64_t)1ULL))));
-        l5 = ((T340){ ((uint32_t)0ULL), ((T9){ (void*)"", 0 }), ((double)0), ((void*)0ULL) });
+        ((*(T383*)(l0))).f1 = ((uint64_t)((((*(T383*)(l0))).f1) + (((uint64_t)1ULL))));
+        l5 = ((T338){ ((uint32_t)0ULL), ((T9){ (void*)"", 0 }), ((double)0), ((void*)0ULL) });
         if (((bool)(!(_G10json_posix16json_parse_value(l0, ((void*)&(l5)), ((uint64_t)((l2) + (((uint64_t)1ULL))))))))) {
-            (void)(_G9mem_posix11free_string(l4, ((*(T380*)(l0))).f2));
+            (void)(_G9mem_posix11free_string(l4, ((*(T383*)(l0))).f2));
             return _G10json_posix13json_obj_fail(l0, l3);
         }
         l6 = _G9map_posix11map_get_ptrI4PMap6stringE(l3, l4);
         if (((bool)((l6) != (((void*)0ULL))))) {
-            (void)(_G10json_posix9json_free((*(T340*)(l6)), ((*(T380*)(l0))).f2));
-            (*(T340*)(l6)) = l5;
-            (void)(_G9mem_posix11free_string(l4, ((*(T380*)(l0))).f2));
+            (void)(_G10json_posix9json_free((*(T338*)(l6)), ((*(T383*)(l0))).f2));
+            (*(T338*)(l6)) = l5;
+            (void)(_G9mem_posix11free_string(l4, ((*(T383*)(l0))).f2));
         } else {
             if (((bool)(!(_G9map_posix7map_putI4PMap6string9JsonValueE(l3, l4, l5))))) {
-                (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"out of memory", 13 }), ((*(T380*)(l0))).f1));
-                (void)(_G9mem_posix11free_string(l4, ((*(T380*)(l0))).f2));
-                (void)(_G10json_posix9json_free(l5, ((*(T380*)(l0))).f2));
+                (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"out of memory", 13 }), ((*(T383*)(l0))).f1));
+                (void)(_G9mem_posix11free_string(l4, ((*(T383*)(l0))).f2));
+                (void)(_G10json_posix9json_free(l5, ((*(T383*)(l0))).f2));
                 return _G10json_posix13json_obj_fail(l0, l3);
             }
         }
         (void)(_G10json_posix12json_skip_ws(l0));
-        if (((bool)((((bool)((int64_t)(((*(T380*)(l0))).f1) < (int64_t)((((*(T380*)(l0))).f0).f1)))) && (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T380*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T380*)(l0))).f1) * (int64_t)sizeof(uint8_t)))))) == (((uint8_t)44ULL)))))))) {
-            ((*(T380*)(l0))).f1 = ((uint64_t)((((*(T380*)(l0))).f1) + (((uint64_t)1ULL))));
+        if (((bool)((((bool)((int64_t)(((*(T383*)(l0))).f1) < (int64_t)((((*(T383*)(l0))).f0).f1)))) && (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T383*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T383*)(l0))).f1) * (int64_t)sizeof(uint8_t)))))) == (((uint8_t)44ULL)))))))) {
+            ((*(T383*)(l0))).f1 = ((uint64_t)((((*(T383*)(l0))).f1) + (((uint64_t)1ULL))));
         } else {
-            if (((bool)((((bool)((int64_t)(((*(T380*)(l0))).f1) < (int64_t)((((*(T380*)(l0))).f0).f1)))) && (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T380*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T380*)(l0))).f1) * (int64_t)sizeof(uint8_t)))))) == (((uint8_t)125ULL)))))))) {
-                ((*(T380*)(l0))).f1 = ((uint64_t)((((*(T380*)(l0))).f1) + (((uint64_t)1ULL))));
-                (*(T340*)(l1)) = ((T340){ _G10json_posix11JSON_OBJECT, ((T9){ (void*)"", 0 }), ((double)0), l3 });
+            if (((bool)((((bool)((int64_t)(((*(T383*)(l0))).f1) < (int64_t)((((*(T383*)(l0))).f0).f1)))) && (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T383*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T383*)(l0))).f1) * (int64_t)sizeof(uint8_t)))))) == (((uint8_t)125ULL)))))))) {
+                ((*(T383*)(l0))).f1 = ((uint64_t)((((*(T383*)(l0))).f1) + (((uint64_t)1ULL))));
+                (*(T338*)(l1)) = ((T338){ _G10json_posix11JSON_OBJECT, ((T9){ (void*)"", 0 }), ((double)0), l3 });
                 return ((bool)1);
             } else {
-                (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"expected a comma or a closing brace", 35 }), ((*(T380*)(l0))).f1));
+                (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"expected a comma or a closing brace", 35 }), ((*(T383*)(l0))).f1));
                 return _G10json_posix13json_obj_fail(l0, l3);
             }
         }
@@ -4537,21 +4586,21 @@ bool _G10json_posix16json_parse_value(void* l0, void* l1, uint64_t l2) {
     T9 l4; // s
     double l5; // x
     if (((bool)((int64_t)(l2) > (int64_t)(((uint64_t)64ULL))))) {
-        (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"nested too deeply", 17 }), ((*(T380*)(l0))).f1));
+        (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"nested too deeply", 17 }), ((*(T383*)(l0))).f1));
         return ((bool)0);
     }
     (void)(_G10json_posix12json_skip_ws(l0));
-    if (((bool)((int64_t)(((*(T380*)(l0))).f1) >= (int64_t)((((*(T380*)(l0))).f0).f1)))) {
-        (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"unexpected end of input", 23 }), ((*(T380*)(l0))).f1));
+    if (((bool)((int64_t)(((*(T383*)(l0))).f1) >= (int64_t)((((*(T383*)(l0))).f0).f1)))) {
+        (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"unexpected end of input", 23 }), ((*(T383*)(l0))).f1));
         return ((bool)0);
     }
-    l3 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T380*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T380*)(l0))).f1) * (int64_t)sizeof(uint8_t)))));
+    l3 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T383*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T383*)(l0))).f1) * (int64_t)sizeof(uint8_t)))));
     if (((bool)((l3) == (((uint8_t)34ULL))))) {
         l4 = ((T9){ (void*)"", 0 });
         if (((bool)(!(_G10json_posix17json_parse_string(l0, ((void*)&(l4))))))) {
             return ((bool)0);
         }
-        (*(T340*)(l1)) = ((T340){ _G10json_posix11JSON_STRING, l4, ((double)0), ((void*)0ULL) });
+        (*(T338*)(l1)) = ((T338){ _G10json_posix11JSON_STRING, l4, ((double)0), ((void*)0ULL) });
         return ((bool)1);
     }
     if (((bool)((l3) == (((uint8_t)123ULL))))) {
@@ -4562,45 +4611,45 @@ bool _G10json_posix16json_parse_value(void* l0, void* l1, uint64_t l2) {
         if (((bool)(!(_G10json_posix17json_parse_number(l0, ((void*)&(l5))))))) {
             return ((bool)0);
         }
-        (*(T340*)(l1)) = ((T340){ _G10json_posix11JSON_NUMBER, ((T9){ (void*)"", 0 }), l5, ((void*)0ULL) });
+        (*(T338*)(l1)) = ((T338){ _G10json_posix11JSON_NUMBER, ((T9){ (void*)"", 0 }), l5, ((void*)0ULL) });
         return ((bool)1);
     }
-    (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"unexpected character", 20 }), ((*(T380*)(l0))).f1));
+    (void)(_G10json_posix9json_fail(l0, ((T9){ (void*)"unexpected character", 20 }), ((*(T383*)(l0))).f1));
     return ((bool)0);
 }
 
 bool _G10json_posix10json_parse(T9 l0, void* l1, T245 l2) {
-    T380 l3; // p
+    T383 l3; // p
     _G10json_posix10json_error = ((T9){ (void*)"", 0 });
     _G10json_posix14json_error_pos = ((uint64_t)0ULL);
-    l3 = ((T380){ l0, ((uint64_t)0ULL), l2 });
+    l3 = ((T383){ l0, ((uint64_t)0ULL), l2 });
     if (((bool)(!(_G10json_posix16json_parse_value(((void*)&(l3)), l1, ((uint64_t)0ULL)))))) {
         return ((bool)0);
     }
     (void)(_G10json_posix12json_skip_ws(((void*)&(l3))));
     if (((bool)(((l3).f1) != ((l0).f1)))) {
-        (void)(_G10json_posix9json_free((*(T340*)(l1)), l2));
+        (void)(_G10json_posix9json_free((*(T338*)(l1)), l2));
         (void)(_G10json_posix9json_fail(((void*)&(l3)), ((T9){ (void*)"unexpected data after the value", 31 }), (l3).f1));
         return ((bool)0);
     }
     return ((bool)1);
 }
 
-T340 _G10json_posix11json_object(T245 l0) {
+T338 _G10json_posix11json_object(T245 l0) {
     void* l1; // m
     l1 = _G9mem_posix3newI9AllocatorE(l0);
     (*(T336*)(l1)) = _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE(((uint64_t)0ULL), ((void*)_G9map_posix8hash_str), ((void*)_G9map_posix6eq_str), l0);
-    return ((T340){ _G10json_posix11JSON_OBJECT, ((T9){ (void*)"", 0 }), ((double)0), l1 });
+    return ((T338){ _G10json_posix11JSON_OBJECT, ((T9){ (void*)"", 0 }), ((double)0), l1 });
 }
 
-bool _G10json_posix8json_set(T340 l0, T9 l1, T340 l2) {
+bool _G10json_posix8json_set(T338 l0, T9 l1, T338 l2) {
     if (((bool)((((bool)(((l0).f0) != (_G10json_posix11JSON_OBJECT)))) || (((bool)(((l0).f3) == (((void*)0ULL)))))))) {
         return ((bool)0);
     }
     return _G9map_posix7map_putI4PMap6string9JsonValueE((l0).f3, l1, l2);
 }
 
-bool _G10json_posix8json_get(T340 l0, T9 l1, void* l2) {
+bool _G10json_posix8json_get(T338 l0, T9 l1, void* l2) {
     if (((bool)((((bool)(((l0).f0) != (_G10json_posix11JSON_OBJECT)))) || (((bool)(((l0).f3) == (((void*)0ULL)))))))) {
         return ((bool)0);
     }
@@ -4608,8 +4657,8 @@ bool _G10json_posix8json_get(T340 l0, T9 l1, void* l2) {
 }
 
 void _G10json_posix8json_put(void* l0, uint8_t l1) {
-    if (((bool)(!(_G14dynarray_posix8dyn_pushI9PDynArray4byteE(((void*)&(((*(T396*)(l0))).f0)), l1))))) {
-        ((*(T396*)(l0))).f1 = ((bool)0);
+    if (((bool)(!(_G14dynarray_posix8dyn_pushI9PDynArray4byteE(((void*)&(((*(T399*)(l0))).f0)), l1))))) {
+        ((*(T399*)(l0))).f1 = ((bool)0);
     }
 }
 
@@ -4689,7 +4738,7 @@ void _G10json_posix17json_write_string(void* l0, T9 l1) {
 }
 
 void _G10json_posix17json_write_number(void* l0, double l1) {
-    T602 l2; // tmp
+    T620 l2; // tmp
     uint32_t l3; // n
     uint64_t l4; // count
     uint64_t l5; // i
@@ -4697,7 +4746,7 @@ void _G10json_posix17json_write_number(void* l0, double l1) {
         (void)(_G10json_posix8json_put(l0, ((uint8_t)48ULL)));
         return;
     }
-    l2 = ((T602){ 0 });
+    l2 = ((T620){ 0 });
     l3 = snprintf(((void*)&((l2).v[((uint64_t)0ULL)])), ((uint64_t)40ULL), ((void*)&((*(uint8_t*)(((void*)((uint8_t*)((((T9){ (void*)"%.15g", 5 })).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(uint8_t))))))), l1);
     if (((bool)((strtod(((void*)&((l2).v[((uint64_t)0ULL)])), ((void*)0ULL))) != (l1)))) {
         l3 = snprintf(((void*)&((l2).v[((uint64_t)0ULL)])), ((uint64_t)40ULL), ((void*)&((*(uint8_t*)(((void*)((uint8_t*)((((T9){ (void*)"%.17g", 5 })).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(uint8_t))))))), l1);
@@ -4713,7 +4762,7 @@ void _G10json_posix17json_write_number(void* l0, double l1) {
     L0_brk: ;
 }
 
-void _G10json_posix16json_write_value(void* l0, T340 l1) {
+void _G10json_posix16json_write_value(void* l0, T338 l1) {
     void* l2; // m
     bool l3; // first
     uint64_t l4; // i
@@ -4740,7 +4789,7 @@ void _G10json_posix16json_write_value(void* l0, T340 l1) {
                     l3 = ((bool)0);
                     (void)(_G10json_posix17json_write_string(l0, (*(T9*)(((void*)((uint8_t*)((((*(T336*)(l2))).f0).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(T9)))))));
                     (void)(_G10json_posix8json_put(l0, ((uint8_t)58ULL)));
-                    (void)(_G10json_posix16json_write_value(l0, (*(T340*)(((void*)((uint8_t*)((((*(T336*)(l2))).f1).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(T340)))))));
+                    (void)(_G10json_posix16json_write_value(l0, (*(T338*)(((void*)((uint8_t*)((((*(T336*)(l2))).f1).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(T338)))))));
                 }
                 l4 = ((uint64_t)((l4) + (((uint64_t)1ULL))));
                 L0_cont: ;
@@ -4753,16 +4802,16 @@ void _G10json_posix16json_write_value(void* l0, T340 l1) {
     (void)(_G10json_posix12json_put_str(l0, ((T9){ (void*)"{}", 2 })));
 }
 
-T9 _G10json_posix9json_dump(T340 l0, T245 l1) {
-    T396 l2; // w
+T9 _G10json_posix9json_dump(T338 l0, T245 l1) {
+    T399 l2; // w
     T9 l3; // out
-    l2 = ((T396){ _G14dynarray_posix8dyn_makeI3i649AllocatorE(((uint64_t)0ULL), l1), ((bool)1) });
+    l2 = ((T399){ _G14dynarray_posix8dyn_makeI3i649AllocatorE(((uint64_t)0ULL), l1), ((bool)1) });
     (void)(_G10json_posix16json_write_value(((void*)&(l2)), l0));
     if (((bool)(!((l2).f1)))) {
         (void)(_G14dynarray_posix8dyn_freeI9PDynArrayE(((void*)&((l2).f0))));
         return ((T9){ (void*)"", 0 });
     }
-    l3 = _G9mem_posix12clone_string(({ T9 bc80_s = _G14dynarray_posix9dyn_sliceI9PDynArrayE(((void*)&((l2).f0))); T9 bc80_d; __builtin_memcpy(&bc80_d, &bc80_s, sizeof(bc80_d)); bc80_d; }), l1);
+    l3 = _G9mem_posix12clone_string(({ T9 bc81_s = _G14dynarray_posix9dyn_sliceI9PDynArrayE(((void*)&((l2).f0))); T9 bc81_d; __builtin_memcpy(&bc81_d, &bc81_s, sizeof(bc81_d)); bc81_d; }), l1);
     (void)(_G14dynarray_posix8dyn_freeI9PDynArrayE(((void*)&((l2).f0))));
     return l3;
 }
@@ -4771,27 +4820,27 @@ void* _G13threads_posix17thread_trampoline(void* l0) {
     void* l1; // st
     void* l2; // func
     void* l3; // user_arg
-    l1 = ({ void* bc81_s = l0; void* bc81_d; __builtin_memcpy(&bc81_d, &bc81_s, sizeof(bc81_d)); bc81_d; });
-    l2 = ((*(T426*)(l1))).f0;
-    l3 = ((*(T426*)(l1))).f1;
+    l1 = ({ void* bc82_s = l0; void* bc82_d; __builtin_memcpy(&bc82_d, &bc82_s, sizeof(bc82_d)); bc82_d; });
+    l2 = ((*(T429*)(l1))).f0;
+    l3 = ((*(T429*)(l1))).f1;
     (void)(_G9mem_posix7dealloc(l0, ((uint64_t)16ULL), _G9mem_posix14heap_allocator()));
     (void)(((void(*)(void*))(l2))(l3));
     return ((void*)0ULL);
 }
 
-uint32_t _G13threads_posix11thread_join(T425 l0) {
-    return pthread_join((l0).f0, ({ uint64_t bc82_s = ((uint64_t)0ULL); void* bc82_d; __builtin_memcpy(&bc82_d, &bc82_s, sizeof(bc82_d)); bc82_d; }));
+uint32_t _G13threads_posix11thread_join(T428 l0) {
+    return pthread_join((l0).f0, ({ uint64_t bc83_s = ((uint64_t)0ULL); void* bc83_d; __builtin_memcpy(&bc83_d, &bc83_s, sizeof(bc83_d)); bc83_d; }));
 }
 
-uint32_t _G13threads_posix13thread_detach(T425 l0) {
+uint32_t _G13threads_posix13thread_detach(T428 l0) {
     return pthread_detach((l0).f0);
 }
 
-T425 _G13threads_posix11thread_self(void) {
-    return ((T425){ pthread_self(), ((bool)1) });
+T428 _G13threads_posix11thread_self(void) {
+    return ((T428){ pthread_self(), ((bool)1) });
 }
 
-bool _G13threads_posix12thread_equal(T425 l0, T425 l1) {
+bool _G13threads_posix12thread_equal(T428 l0, T428 l1) {
     return ((bool)((pthread_equal((l0).f0, (l1).f0)) != (((uint32_t)0ULL))));
 }
 
@@ -4839,20 +4888,20 @@ uint32_t _G13threads_posix12cond_destroy(void* l0) {
     return pthread_cond_destroy(l0);
 }
 
-__attribute__((weak)) T425 _G13threads_posix12thread_spawnI24fn_arg__PConnData___void9PConnDataE(void* l0, void* l1) {
-    T425 l2; // th
+__attribute__((weak)) T428 _G13threads_posix12thread_spawnI24fn_arg__PConnData___void9PConnDataE(void* l0, void* l1) {
+    T428 l2; // th
     T245 l3; // h
     void* l4; // raw
     void* l5; // st
     uint32_t l6; // rc
-    l2 = ((T425){ ((uint64_t)0ULL), ((bool)0) });
+    l2 = ((T428){ ((uint64_t)0ULL), ((bool)0) });
     l3 = _G9mem_posix14heap_allocator();
     l4 = _G9mem_posix5alloc(((uint64_t)16ULL), ((uint64_t)16ULL), l3);
     if (((bool)((l4) == (((void*)0ULL))))) {
         return l2;
     }
-    l5 = ({ void* bc83_s = l4; void* bc83_d; __builtin_memcpy(&bc83_d, &bc83_s, sizeof(bc83_d)); bc83_d; });
-    (*(T426*)(l5)) = ((T426){ ({ void* bc84_s = l0; void* bc84_d; __builtin_memcpy(&bc84_d, &bc84_s, sizeof(bc84_d)); bc84_d; }), l1 });
+    l5 = ({ void* bc84_s = l4; void* bc84_d; __builtin_memcpy(&bc84_d, &bc84_s, sizeof(bc84_d)); bc84_d; });
+    (*(T429*)(l5)) = ((T429){ ({ void* bc85_s = l0; void* bc85_d; __builtin_memcpy(&bc85_d, &bc85_s, sizeof(bc85_d)); bc85_d; }), l1 });
     l6 = pthread_create(((void*)&((l2).f0)), ((void*)0ULL), ((void*)_G13threads_posix17thread_trampoline), l4);
     if (((bool)((l6) != (((uint32_t)0ULL))))) {
         (void)(_G9mem_posix7dealloc(l4, ((uint64_t)16ULL), l3));
@@ -4862,24 +4911,24 @@ __attribute__((weak)) T425 _G13threads_posix12thread_spawnI24fn_arg__PConnData__
     return l2;
 }
 
-T444 _G20string_builder_posix7sb_make(T245 l0) {
-    return ((T444){ _G9mem_posix10bytes_from(((void*)0ULL), ((uint64_t)0ULL)), ((uint64_t)0ULL), l0 });
+T447 _G20string_builder_posix7sb_make(T245 l0) {
+    return ((T447){ _G9mem_posix10bytes_from(((void*)0ULL), ((uint64_t)0ULL)), ((uint64_t)0ULL), l0 });
 }
 
 void _G20string_builder_posix7sb_init(void* l0, T245 l1) {
-    (*(T444*)(l0)) = _G20string_builder_posix7sb_make(l1);
+    (*(T447*)(l0)) = _G20string_builder_posix7sb_make(l1);
 }
 
 void _G20string_builder_posix8sb_clear(void* l0) {
-    ((*(T444*)(l0))).f1 = ((uint64_t)0ULL);
+    ((*(T447*)(l0))).f1 = ((uint64_t)0ULL);
 }
 
 uint64_t _G20string_builder_posix6sb_len(void* l0) {
-    return ((*(T444*)(l0))).f1;
+    return ((*(T447*)(l0))).f1;
 }
 
 uint64_t _G20string_builder_posix11sb_capacity(void* l0) {
-    return (((*(T444*)(l0))).f0).f1;
+    return (((*(T447*)(l0))).f0).f1;
 }
 
 bool _G20string_builder_posix10sb_reserve(void* l0, uint64_t l1) {
@@ -4888,10 +4937,10 @@ bool _G20string_builder_posix10sb_reserve(void* l0, uint64_t l1) {
     if (((bool)((int64_t)(l1) < (int64_t)(((uint64_t)0ULL))))) {
         return ((bool)0);
     }
-    if (((bool)((int64_t)(l1) <= (int64_t)((((*(T444*)(l0))).f0).f1)))) {
+    if (((bool)((int64_t)(l1) <= (int64_t)((((*(T447*)(l0))).f0).f1)))) {
         return ((bool)1);
     }
-    l2 = (((*(T444*)(l0))).f0).f1;
+    l2 = (((*(T447*)(l0))).f0).f1;
     if (((bool)((int64_t)(l2) < (int64_t)(((uint64_t)16ULL))))) {
         l2 = ((uint64_t)16ULL);
     }
@@ -4905,20 +4954,20 @@ bool _G20string_builder_posix10sb_reserve(void* l0, uint64_t l1) {
         L0_cont: ;
     }
     L0_brk: ;
-    l3 = _G9mem_posix6resize(_G4core8raw_dataI5AbyteE(((*(T444*)(l0))).f0), (((*(T444*)(l0))).f0).f1, l2, ((uint64_t)16ULL), ((*(T444*)(l0))).f2);
+    l3 = _G9mem_posix6resize(_G4core8raw_dataI5AbyteE(((*(T447*)(l0))).f0), (((*(T447*)(l0))).f0).f1, l2, ((uint64_t)16ULL), ((*(T447*)(l0))).f2);
     if (((bool)((l3) == (((void*)0ULL))))) {
         return ((bool)0);
     }
-    ((*(T444*)(l0))).f0 = _G9mem_posix10bytes_from(l3, l2);
+    ((*(T447*)(l0))).f0 = _G9mem_posix10bytes_from(l3, l2);
     return ((bool)1);
 }
 
 bool _G20string_builder_posix14sb_append_byte(void* l0, uint8_t l1) {
-    if (((bool)((((bool)((((*(T444*)(l0))).f1) == (((uint64_t)9223372036854775807ULL))))) || (((bool)(!(_G20string_builder_posix10sb_reserve(l0, ((uint64_t)((((*(T444*)(l0))).f1) + (((uint64_t)1ULL)))))))))))) {
+    if (((bool)((((bool)((((*(T447*)(l0))).f1) == (((uint64_t)9223372036854775807ULL))))) || (((bool)(!(_G20string_builder_posix10sb_reserve(l0, ((uint64_t)((((*(T447*)(l0))).f1) + (((uint64_t)1ULL)))))))))))) {
         return ((bool)0);
     }
-    (*(uint8_t*)(((void*)((uint8_t*)((((*(T444*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T444*)(l0))).f1) * (int64_t)sizeof(uint8_t))))) = l1;
-    ((*(T444*)(l0))).f1 = ((uint64_t)((((*(T444*)(l0))).f1) + (((uint64_t)1ULL))));
+    (*(uint8_t*)(((void*)((uint8_t*)((((*(T447*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T447*)(l0))).f1) * (int64_t)sizeof(uint8_t))))) = l1;
+    ((*(T447*)(l0))).f1 = ((uint64_t)((((*(T447*)(l0))).f1) + (((uint64_t)1ULL))));
     return ((bool)1);
 }
 
@@ -4933,49 +4982,49 @@ bool _G20string_builder_posix15sb_append_bytes(void* l0, T9 l1) {
     if (((bool)((l2) == (((uint64_t)0ULL))))) {
         return ((bool)1);
     }
-    if (((bool)((int64_t)(((*(T444*)(l0))).f1) > (int64_t)(((uint64_t)((((uint64_t)9223372036854775807ULL)) - (l2))))))) {
+    if (((bool)((int64_t)(((*(T447*)(l0))).f1) > (int64_t)(((uint64_t)((((uint64_t)9223372036854775807ULL)) - (l2))))))) {
         return ((bool)0);
     }
     l3 = _G4core8raw_dataI5AbyteE(l1);
-    l4 = _G9mem_posix4addr(_G4core8raw_dataI5AbyteE(((*(T444*)(l0))).f0));
-    l5 = ((bool)((((bool)((((bool)((int64_t)((((*(T444*)(l0))).f0).f1) > (int64_t)(((uint64_t)0ULL))))) && (((bool)((uint64_t)(_G9mem_posix4addr(l3)) >= (uint64_t)(l4))))))) && (((bool)((uint64_t)(_G9mem_posix4addr(l3)) < (uint64_t)(((uint64_t)((l4) + ((((*(T444*)(l0))).f0).f1)))))))));
+    l4 = _G9mem_posix4addr(_G4core8raw_dataI5AbyteE(((*(T447*)(l0))).f0));
+    l5 = ((bool)((((bool)((((bool)((int64_t)((((*(T447*)(l0))).f0).f1) > (int64_t)(((uint64_t)0ULL))))) && (((bool)((uint64_t)(_G9mem_posix4addr(l3)) >= (uint64_t)(l4))))))) && (((bool)((uint64_t)(_G9mem_posix4addr(l3)) < (uint64_t)(((uint64_t)((l4) + ((((*(T447*)(l0))).f0).f1)))))))));
     l6 = ((uint64_t)((_G9mem_posix4addr(l3)) - (l4)));
-    if (((bool)(!(_G20string_builder_posix10sb_reserve(l0, ((uint64_t)((((*(T444*)(l0))).f1) + (l2)))))))) {
+    if (((bool)(!(_G20string_builder_posix10sb_reserve(l0, ((uint64_t)((((*(T447*)(l0))).f1) + (l2)))))))) {
         return ((bool)0);
     }
-    l7 = _G4core8raw_dataI5AbyteE(((*(T444*)(l0))).f0);
+    l7 = _G4core8raw_dataI5AbyteE(((*(T447*)(l0))).f0);
     if (l5) {
         l3 = _G4core7ptr_add(l7, l6);
     }
-    (void)(_G9mem_posix8mem_copy(_G4core7ptr_add(l7, ((*(T444*)(l0))).f1), l3, l2));
-    ((*(T444*)(l0))).f1 = ((uint64_t)((((*(T444*)(l0))).f1) + (l2)));
+    (void)(_G9mem_posix8mem_copy(_G4core7ptr_add(l7, ((*(T447*)(l0))).f1), l3, l2));
+    ((*(T447*)(l0))).f1 = ((uint64_t)((((*(T447*)(l0))).f1) + (l2)));
     return ((bool)1);
 }
 
 bool _G20string_builder_posix9sb_append(void* l0, T9 l1) {
-    return _G20string_builder_posix15sb_append_bytes(l0, ({ T9 bc85_s = l1; T9 bc85_d; __builtin_memcpy(&bc85_d, &bc85_s, sizeof(bc85_d)); bc85_d; }));
+    return _G20string_builder_posix15sb_append_bytes(l0, ({ T9 bc86_s = l1; T9 bc86_d; __builtin_memcpy(&bc86_d, &bc86_s, sizeof(bc86_d)); bc86_d; }));
 }
 
 T9 _G20string_builder_posix8sb_bytes(void* l0) {
     T9 l1; // $sl
     uint64_t l2; // $lo
     uint64_t l3; // $hi
-    if (((bool)((((*(T444*)(l0))).f1) == (((uint64_t)0ULL))))) {
+    if (((bool)((((*(T447*)(l0))).f1) == (((uint64_t)0ULL))))) {
         return _G9mem_posix10bytes_from(((void*)0ULL), ((uint64_t)0ULL));
     }
-    l1 = ((*(T444*)(l0))).f0;
+    l1 = ((*(T447*)(l0))).f0;
     l2 = ((uint64_t)0ULL);
-    l3 = ((*(T444*)(l0))).f1;
+    l3 = ((*(T447*)(l0))).f1;
     return ((T9){ ((void*)((uint8_t*)((l1).f0) + (int64_t)(int64_t)(l2) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l3) - (l2))) });
 }
 
 T9 _G20string_builder_posix9sb_string(void* l0) {
-    return ({ T9 bc86_s = _G20string_builder_posix8sb_bytes(l0); T9 bc86_d; __builtin_memcpy(&bc86_d, &bc86_s, sizeof(bc86_d)); bc86_d; });
+    return ({ T9 bc87_s = _G20string_builder_posix8sb_bytes(l0); T9 bc87_d; __builtin_memcpy(&bc87_d, &bc87_s, sizeof(bc87_d)); bc87_d; });
 }
 
 void _G20string_builder_posix7sb_free(void* l0) {
-    (void)(_G9mem_posix10free_bytes(((*(T444*)(l0))).f0, ((*(T444*)(l0))).f2));
-    (*(T444*)(l0)) = _G20string_builder_posix7sb_make(((*(T444*)(l0))).f2);
+    (void)(_G9mem_posix10free_bytes(((*(T447*)(l0))).f0, ((*(T447*)(l0))).f2));
+    (*(T447*)(l0)) = _G20string_builder_posix7sb_make(((*(T447*)(l0))).f2);
 }
 
 void _G20string_builder_posix17sb_append_builder(void* l0, void* l1) {
@@ -5004,7 +5053,7 @@ void _G20string_builder_posix11sb_printfmt(void* l0, T9 l1, T9 l2) {
 }
 
 T9 _G20string_builder_posix17builder_to_string(void* l0, T245 l1) {
-    return _G9mem_posix12clone_string(({ T9 bc87_s = _G4core13builder_bytes(l0); T9 bc87_d; __builtin_memcpy(&bc87_d, &bc87_s, sizeof(bc87_d)); bc87_d; }), l1);
+    return _G9mem_posix12clone_string(({ T9 bc88_s = _G4core13builder_bytes(l0); T9 bc88_d; __builtin_memcpy(&bc88_d, &bc88_s, sizeof(bc88_d)); bc88_d; }), l1);
 }
 
 T9 _G20string_builder_posix6tprint(T245 l0, T9 l1) {
@@ -5033,7 +5082,7 @@ T9 _G4http4crlf(T245 l0) {
     l1 = _G9mem_posix11alloc_bytes(((uint64_t)2ULL), l0);
     (*(uint8_t*)(((void*)((uint8_t*)((l1).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(uint8_t))))) = ((uint8_t)13ULL);
     (*(uint8_t*)(((void*)((uint8_t*)((l1).f0) + (int64_t)(int64_t)(((uint64_t)1ULL)) * (int64_t)sizeof(uint8_t))))) = ((uint8_t)10ULL);
-    return ({ T9 bc88_s = l1; T9 bc88_d; __builtin_memcpy(&bc88_d, &bc88_s, sizeof(bc88_d)); bc88_d; });
+    return ({ T9 bc89_s = l1; T9 bc89_d; __builtin_memcpy(&bc89_d, &bc89_s, sizeof(bc89_d)); bc89_d; });
 }
 
 T9 _G4http10http_lower(T9 l0, T245 l1) {
@@ -5062,7 +5111,7 @@ T9 _G4http10http_lower(T9 l0, T245 l1) {
         L0_cont: ;
     }
     L0_brk: ;
-    return ({ T9 bc89_s = l3; T9 bc89_d; __builtin_memcpy(&bc89_d, &bc89_s, sizeof(bc89_d)); bc89_d; });
+    return ({ T9 bc90_s = l3; T9 bc90_d; __builtin_memcpy(&bc90_d, &bc90_s, sizeof(bc90_d)); bc90_d; });
 }
 
 bool _G4http14http_ends_with(T9 l0, T9 l1) {
@@ -5075,7 +5124,7 @@ bool _G4http14http_ends_with(T9 l0, T9 l1) {
     l2 = l0;
     l3 = ((uint64_t)(((l0).f1) - ((l1).f1)));
     l4 = (l2).f1;
-    return _G4core6str_eq(({ T9 bc90_s = ((T9){ ((void*)((uint8_t*)((l2).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l4) - (l3))) }); T9 bc90_d; __builtin_memcpy(&bc90_d, &bc90_s, sizeof(bc90_d)); bc90_d; }), l1);
+    return _G4core6str_eq(({ T9 bc91_s = ((T9){ ((void*)((uint8_t*)((l2).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l4) - (l3))) }); T9 bc91_d; __builtin_memcpy(&bc91_d, &bc91_s, sizeof(bc91_d)); bc91_d; }), l1);
 }
 
 uint64_t _G4http15http_parse_uint(T9 l0) {
@@ -5124,11 +5173,11 @@ T9 _G4http15http_take_until(void* l0, uint8_t l1) {
             l3 = (*(T9*)(l0));
             l4 = ((uint64_t)0ULL);
             l5 = l2;
-            l6 = ({ T9 bc91_s = ((T9){ ((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l5) - (l4))) }); T9 bc91_d; __builtin_memcpy(&bc91_d, &bc91_s, sizeof(bc91_d)); bc91_d; });
+            l6 = ({ T9 bc92_s = ((T9){ ((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l5) - (l4))) }); T9 bc92_d; __builtin_memcpy(&bc92_d, &bc92_s, sizeof(bc92_d)); bc92_d; });
             l7 = (*(T9*)(l0));
             l8 = ((uint64_t)((l2) + (((uint64_t)1ULL))));
             l9 = (l7).f1;
-            (*(T9*)(l0)) = ({ T9 bc92_s = ((T9){ ((void*)((uint8_t*)((l7).f0) + (int64_t)(int64_t)(l8) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l9) - (l8))) }); T9 bc92_d; __builtin_memcpy(&bc92_d, &bc92_s, sizeof(bc92_d)); bc92_d; });
+            (*(T9*)(l0)) = ({ T9 bc93_s = ((T9){ ((void*)((uint8_t*)((l7).f0) + (int64_t)(int64_t)(l8) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l9) - (l8))) }); T9 bc93_d; __builtin_memcpy(&bc93_d, &bc93_s, sizeof(bc93_d)); bc93_d; });
             return l6;
         }
         l2 = ((uint64_t)((l2) + (((uint64_t)1ULL))));
@@ -5138,11 +5187,11 @@ T9 _G4http15http_take_until(void* l0, uint8_t l1) {
     l10 = (*(T9*)(l0));
     l11 = ((uint64_t)0ULL);
     l12 = l2;
-    l13 = ({ T9 bc93_s = ((T9){ ((void*)((uint8_t*)((l10).f0) + (int64_t)(int64_t)(l11) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l12) - (l11))) }); T9 bc93_d; __builtin_memcpy(&bc93_d, &bc93_s, sizeof(bc93_d)); bc93_d; });
+    l13 = ({ T9 bc94_s = ((T9){ ((void*)((uint8_t*)((l10).f0) + (int64_t)(int64_t)(l11) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l12) - (l11))) }); T9 bc94_d; __builtin_memcpy(&bc94_d, &bc94_s, sizeof(bc94_d)); bc94_d; });
     l14 = (*(T9*)(l0));
     l15 = l2;
     l16 = (l14).f1;
-    (*(T9*)(l0)) = ({ T9 bc94_s = ((T9){ ((void*)((uint8_t*)((l14).f0) + (int64_t)(int64_t)(l15) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l16) - (l15))) }); T9 bc94_d; __builtin_memcpy(&bc94_d, &bc94_s, sizeof(bc94_d)); bc94_d; });
+    (*(T9*)(l0)) = ({ T9 bc95_s = ((T9){ ((void*)((uint8_t*)((l14).f0) + (int64_t)(int64_t)(l15) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l16) - (l15))) }); T9 bc95_d; __builtin_memcpy(&bc95_d, &bc95_s, sizeof(bc95_d)); bc95_d; });
     return l13;
 }
 
@@ -5162,11 +5211,11 @@ T9 _G4http22http_request_next_line(void* l0) {
             l2 = (*(T9*)(l0));
             l3 = ((uint64_t)0ULL);
             l4 = l1;
-            l5 = ({ T9 bc95_s = ((T9){ ((void*)((uint8_t*)((l2).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l4) - (l3))) }); T9 bc95_d; __builtin_memcpy(&bc95_d, &bc95_s, sizeof(bc95_d)); bc95_d; });
+            l5 = ({ T9 bc96_s = ((T9){ ((void*)((uint8_t*)((l2).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l4) - (l3))) }); T9 bc96_d; __builtin_memcpy(&bc96_d, &bc96_s, sizeof(bc96_d)); bc96_d; });
             l6 = (*(T9*)(l0));
             l7 = ((uint64_t)((l1) + (((uint64_t)2ULL))));
             l8 = (l6).f1;
-            (*(T9*)(l0)) = ({ T9 bc96_s = ((T9){ ((void*)((uint8_t*)((l6).f0) + (int64_t)(int64_t)(l7) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l8) - (l7))) }); T9 bc96_d; __builtin_memcpy(&bc96_d, &bc96_s, sizeof(bc96_d)); bc96_d; });
+            (*(T9*)(l0)) = ({ T9 bc97_s = ((T9){ ((void*)((uint8_t*)((l6).f0) + (int64_t)(int64_t)(l7) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l8) - (l7))) }); T9 bc97_d; __builtin_memcpy(&bc97_d, &bc97_s, sizeof(bc97_d)); bc97_d; });
             return l5;
         }
         l1 = ((uint64_t)((l1) + (((uint64_t)1ULL))));
@@ -5176,7 +5225,7 @@ T9 _G4http22http_request_next_line(void* l0) {
     return ((T9){ (void*)"", 0 });
 }
 
-T467 _G4http17http_parse_header(T9 l0) {
+T470 _G4http17http_parse_header(T9 l0) {
     uint64_t l1; // i
     T9 l2; // $sl
     uint64_t l3; // $lo
@@ -5193,7 +5242,7 @@ T467 _G4http17http_parse_header(T9 l0) {
             l2 = l0;
             l3 = ((uint64_t)0ULL);
             l4 = l1;
-            l5 = ({ T9 bc97_s = ((T9){ ((void*)((uint8_t*)((l2).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l4) - (l3))) }); T9 bc97_d; __builtin_memcpy(&bc97_d, &bc97_s, sizeof(bc97_d)); bc97_d; });
+            l5 = ({ T9 bc98_s = ((T9){ ((void*)((uint8_t*)((l2).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l4) - (l3))) }); T9 bc98_d; __builtin_memcpy(&bc98_d, &bc98_s, sizeof(bc98_d)); bc98_d; });
             l6 = ((uint64_t)((l1) + (((uint64_t)1ULL))));
             if (((bool)((((bool)((int64_t)(l6) < (int64_t)((l0).f1)))) && (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(uint8_t)))))) == (((uint8_t)32ULL)))))))) {
                 l6 = ((uint64_t)((l6) + (((uint64_t)1ULL))));
@@ -5201,17 +5250,17 @@ T467 _G4http17http_parse_header(T9 l0) {
             l7 = l0;
             l8 = l6;
             l9 = (l7).f1;
-            return ((T467){ l5, ({ T9 bc98_s = ((T9){ ((void*)((uint8_t*)((l7).f0) + (int64_t)(int64_t)(l8) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l9) - (l8))) }); T9 bc98_d; __builtin_memcpy(&bc98_d, &bc98_s, sizeof(bc98_d)); bc98_d; }) });
+            return ((T470){ l5, ({ T9 bc99_s = ((T9){ ((void*)((uint8_t*)((l7).f0) + (int64_t)(int64_t)(l8) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l9) - (l8))) }); T9 bc99_d; __builtin_memcpy(&bc99_d, &bc99_s, sizeof(bc99_d)); bc99_d; }) });
         }
         l1 = ((uint64_t)((l1) + (((uint64_t)1ULL))));
         L0_cont: ;
     }
     L0_brk: ;
-    return ((T467){ ((T9){ (void*)"", 0 }), ((T9){ (void*)"", 0 }) });
+    return ((T470){ ((T9){ (void*)"", 0 }), ((T9){ (void*)"", 0 }) });
 }
 
 bool _G4http10req_header(void* l0, T9 l1, void* l2) {
-    return _G9map_posix7map_getI4PMap6string7PstringE(((*(T465*)(l0))).f3, _G4http10http_lower(l1, ((*(T465*)(l0))).f5), l2);
+    return _G9map_posix7map_getI4PMap6string7PstringE(((*(T468*)(l0))).f3, _G4http10http_lower(l1, ((*(T468*)(l0))).f5), l2);
 }
 
 bool _G4http9req_query(void* l0, T9 l1, void* l2) {
@@ -5219,7 +5268,7 @@ bool _G4http9req_query(void* l0, T9 l1, void* l2) {
     T9 l4; // pair
     T9 l5; // value
     T9 l6; // key
-    l3 = ((*(T465*)(l0))).f2;
+    l3 = ((*(T468*)(l0))).f2;
     for (;;) {
         if (!(((bool)((int64_t)((l3).f1) > (int64_t)(((uint64_t)0ULL)))))) break;
         l4 = _G4http15http_take_until(((void*)&(l3)), ((uint8_t)38ULL));
@@ -5236,19 +5285,19 @@ bool _G4http9req_query(void* l0, T9 l1, void* l2) {
 }
 
 bool _G4http8req_json(void* l0, void* l1) {
-    return _G10json_posix10json_parse(({ T9 bc99_s = ((*(T465*)(l0))).f4; T9 bc99_d; __builtin_memcpy(&bc99_d, &bc99_s, sizeof(bc99_d)); bc99_d; }), l1, ((*(T465*)(l0))).f5);
+    return _G10json_posix10json_parse(({ T9 bc100_s = ((*(T468*)(l0))).f4; T9 bc100_d; __builtin_memcpy(&bc100_d, &bc100_s, sizeof(bc100_d)); bc100_d; }), l1, ((*(T468*)(l0))).f5);
 }
 
-T466 _G4http8res_text(T9 l0, uint64_t l1) {
-    return ((T466){ l1, ((T9){ (void*)"text/plain; charset=utf-8", 25 }), ({ T9 bc100_s = l0; T9 bc100_d; __builtin_memcpy(&bc100_d, &bc100_s, sizeof(bc100_d)); bc100_d; }), ((T9){ (void*)"", 0 }) });
+T469 _G4http8res_text(T9 l0, uint64_t l1) {
+    return ((T469){ l1, ((T9){ (void*)"text/plain; charset=utf-8", 25 }), ({ T9 bc101_s = l0; T9 bc101_d; __builtin_memcpy(&bc101_d, &bc101_s, sizeof(bc101_d)); bc101_d; }), ((T9){ (void*)"", 0 }) });
 }
 
-T466 _G4http8res_html(T9 l0, uint64_t l1) {
-    return ((T466){ l1, ((T9){ (void*)"text/html; charset=utf-8", 24 }), ({ T9 bc101_s = l0; T9 bc101_d; __builtin_memcpy(&bc101_d, &bc101_s, sizeof(bc101_d)); bc101_d; }), ((T9){ (void*)"", 0 }) });
+T469 _G4http8res_html(T9 l0, uint64_t l1) {
+    return ((T469){ l1, ((T9){ (void*)"text/html; charset=utf-8", 24 }), ({ T9 bc102_s = l0; T9 bc102_d; __builtin_memcpy(&bc102_d, &bc102_s, sizeof(bc102_d)); bc102_d; }), ((T9){ (void*)"", 0 }) });
 }
 
-T466 _G4http8res_json(T9 l0, uint64_t l1) {
-    return ((T466){ l1, ((T9){ (void*)"application/json", 16 }), ({ T9 bc102_s = l0; T9 bc102_d; __builtin_memcpy(&bc102_d, &bc102_s, sizeof(bc102_d)); bc102_d; }), ((T9){ (void*)"", 0 }) });
+T469 _G4http8res_json(T9 l0, uint64_t l1) {
+    return ((T469){ l1, ((T9){ (void*)"application/json", 16 }), ({ T9 bc103_s = l0; T9 bc103_d; __builtin_memcpy(&bc103_d, &bc103_s, sizeof(bc103_d)); bc103_d; }), ((T9){ (void*)"", 0 }) });
 }
 
 void _G4http10res_header(void* l0, void* l1, T9 l2, T9 l3) {
@@ -5258,10 +5307,10 @@ void _G4http10res_header(void* l0, void* l1, T9 l2, T9 l3) {
     T9 l7; // $box
     T9 l8; // $box
     T9 l9; // $box
-    T603 l10; // $va
-    l4 = ((*(T465*)(l0))).f5;
-    ((*(T466*)(l1))).f3 = _G9mem_posix6aprint(l4, ({ l10 = ((T603){ { ({ l5 = ((T9){ (void*)"{}{}: {}{}", 10 });
-((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }), ({ l6 = ((*(T466*)(l1))).f3;
+    T621 l10; // $va
+    l4 = ((*(T468*)(l0))).f5;
+    ((*(T469*)(l1))).f3 = _G9mem_posix6aprint(l4, ({ l10 = ((T621){ { ({ l5 = ((T9){ (void*)"{}{}: {}{}", 10 });
+((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }), ({ l6 = ((*(T469*)(l1))).f3;
 ((T10){ ((void*)&(l6)), ((uint64_t)0ULL) }); }), ({ l7 = l2;
 ((T10){ ((void*)&(l7)), ((uint64_t)0ULL) }); }), ({ l8 = l3;
 ((T10){ ((void*)&(l8)), ((uint64_t)0ULL) }); }), ({ l9 = _G4http4crlf(l4);
@@ -5269,8 +5318,8 @@ void _G4http10res_header(void* l0, void* l1, T9 l2, T9 l3) {
 ((T9){ ((void*)&(l10)), ((uint64_t)5ULL) }); }));
 }
 
-T466 _G4http12res_redirect(void* l0, T9 l1, uint64_t l2) {
-    T466 l3; // res
+T469 _G4http12res_redirect(void* l0, T9 l1, uint64_t l2) {
+    T469 l3; // res
     l3 = _G4http8res_text(((T9){ (void*)"", 0 }), l2);
     (void)(_G4http10res_header(l0, ((void*)&(l3)), ((T9){ (void*)"Location", 8 }), l1));
     return l3;
@@ -5307,10 +5356,10 @@ T9 _G4http9http_mime(T9 l0) {
     return ((T9){ (void*)"application/octet-stream", 24 });
 }
 
-T466 _G4http8res_file(void* l0, T9 l1, T9 l2) {
+T469 _G4http8res_file(void* l0, T9 l1, T9 l2) {
     T9 l3; // file
     T9 l4; // ct
-    l3 = _G8io_posix9open_file(l1, ((*(T465*)(l0))).f5);
+    l3 = _G8io_posix9open_file(l1, ((*(T468*)(l0))).f5);
     if (((bool)(((l3).f1) == (((uint64_t)0ULL))))) {
         return _G4http8res_text(((T9){ (void*)"Not Found", 9 }), ((uint64_t)404ULL));
     }
@@ -5318,7 +5367,7 @@ T466 _G4http8res_file(void* l0, T9 l1, T9 l2) {
     if (((bool)(((l4).f1) == (((uint64_t)0ULL))))) {
         l4 = _G4http9http_mime(l1);
     }
-    return ((T466){ ((uint64_t)200ULL), l4, l3, ((T9){ (void*)"", 0 }) });
+    return ((T469){ ((uint64_t)200ULL), l4, l3, ((T9){ (void*)"", 0 }) });
 }
 
 bool _G4http16http_path_unsafe(T9 l0) {
@@ -5339,7 +5388,7 @@ bool _G4http16http_path_unsafe(T9 l0) {
     return ((bool)0);
 }
 
-T466 _G4http10res_static(void* l0, T9 l1, T9 l2) {
+T469 _G4http10res_static(void* l0, T9 l1, T9 l2) {
     T9 l3; // path
     T9 l4; // $sl
     uint64_t l5; // $lo
@@ -5348,19 +5397,19 @@ T466 _G4http10res_static(void* l0, T9 l1, T9 l2) {
     T9 l8; // $box
     T9 l9; // $box
     T9 l10; // $box
-    T604 l11; // $va
-    l3 = ((*(T465*)(l0))).f1;
+    T622 l11; // $va
+    l3 = ((*(T468*)(l0))).f1;
     if (((bool)((int64_t)((l3).f1) <= (int64_t)((l2).f1)))) {
         return _G4http8res_text(((T9){ (void*)"Not Found", 9 }), ((uint64_t)404ULL));
     }
     l4 = l3;
     l5 = (l2).f1;
     l6 = (l4).f1;
-    l7 = ({ T9 bc103_s = ((T9){ ((void*)((uint8_t*)((l4).f0) + (int64_t)(int64_t)(l5) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l6) - (l5))) }); T9 bc103_d; __builtin_memcpy(&bc103_d, &bc103_s, sizeof(bc103_d)); bc103_d; });
+    l7 = ({ T9 bc104_s = ((T9){ ((void*)((uint8_t*)((l4).f0) + (int64_t)(int64_t)(l5) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l6) - (l5))) }); T9 bc104_d; __builtin_memcpy(&bc104_d, &bc104_s, sizeof(bc104_d)); bc104_d; });
     if (_G4http16http_path_unsafe(l7)) {
         return _G4http8res_text(((T9){ (void*)"Forbidden", 9 }), ((uint64_t)403ULL));
     }
-    return _G4http8res_file(l0, _G9mem_posix6aprint(((*(T465*)(l0))).f5, ({ l11 = ((T604){ { ({ l8 = ((T9){ (void*)"{}/{}", 5 });
+    return _G4http8res_file(l0, _G9mem_posix6aprint(((*(T468*)(l0))).f5, ({ l11 = ((T622){ { ({ l8 = ((T9){ (void*)"{}/{}", 5 });
 ((T10){ ((void*)&(l8)), ((uint64_t)0ULL) }); }), ({ l9 = l1;
 ((T10){ ((void*)&(l9)), ((uint64_t)0ULL) }); }), ({ l10 = l7;
 ((T10){ ((void*)&(l10)), ((uint64_t)0ULL) }); }) } });
@@ -5419,12 +5468,12 @@ T9 _G4http11http_reason(uint64_t l0) {
     return ((T9){ (void*)"Unknown", 7 });
 }
 
-T9 _G4http14http_serialize(T245 l0, T466 l1) {
+T9 _G4http14http_serialize(T245 l0, T469 l1) {
     T9 l2; // nl
     T9 l3; // $box
     uint64_t l4; // $box
     T9 l5; // $box
-    T605 l6; // $va
+    T623 l6; // $va
     T9 l7; // status_line
     T9 l8; // $box
     T9 l9; // $box
@@ -5436,18 +5485,18 @@ T9 _G4http14http_serialize(T245 l0, T466 l1) {
     T9 l15; // $box
     T9 l16; // $box
     T9 l17; // $box
-    T606 l18; // $va
+    T624 l18; // $va
     T9 l19; // head
     uint64_t l20; // hn
     uint64_t l21; // bn
     T9 l22; // out
     l2 = _G4http4crlf(l0);
-    l7 = _G9mem_posix6aprint(l0, ({ l6 = ((T605){ { ({ l3 = ((T9){ (void*)"HTTP/1.1 {} {}", 14 });
+    l7 = _G9mem_posix6aprint(l0, ({ l6 = ((T623){ { ({ l3 = ((T9){ (void*)"HTTP/1.1 {} {}", 14 });
 ((T10){ ((void*)&(l3)), ((uint64_t)0ULL) }); }), ({ l4 = (l1).f0;
 ((T10){ ((void*)&(l4)), ((uint64_t)2ULL) }); }), ({ l5 = _G4http11http_reason((l1).f0);
 ((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l6)), ((uint64_t)3ULL) }); }));
-    l19 = _G9mem_posix6aprint(l0, ({ l18 = ((T606){ { ({ l8 = ((T9){ (void*)"{}{}Content-Type: {}{}Content-Length: {}{}Connection: close{}{}{}", 65 });
+    l19 = _G9mem_posix6aprint(l0, ({ l18 = ((T624){ { ({ l8 = ((T9){ (void*)"{}{}Content-Type: {}{}Content-Length: {}{}Connection: close{}{}{}", 65 });
 ((T10){ ((void*)&(l8)), ((uint64_t)0ULL) }); }), ({ l9 = l7;
 ((T10){ ((void*)&(l9)), ((uint64_t)0ULL) }); }), ({ l10 = l2;
 ((T10){ ((void*)&(l10)), ((uint64_t)0ULL) }); }), ({ l11 = (l1).f1;
@@ -5484,11 +5533,11 @@ bool _G4http15http_parse_head(T9 l0, void* l1, T245 l2) {
     T9 l11; // query
     void* l12; // headers
     T9 l13; // line
-    T467 l14; // parsed
-    T607 l15; // $arr
+    T470 l14; // parsed
+    T625 l15; // $arr
     uint64_t l16; // $lo
     uint64_t l17; // $hi
-    l3 = ({ T9 bc104_s = l0; T9 bc104_d; __builtin_memcpy(&bc104_d, &bc104_s, sizeof(bc104_d)); bc104_d; });
+    l3 = ({ T9 bc105_s = l0; T9 bc105_d; __builtin_memcpy(&bc105_d, &bc105_s, sizeof(bc105_d)); bc105_d; });
     l4 = _G4http22http_request_next_line(((void*)&(l3)));
     if (((bool)(((l4).f1) == (((uint64_t)0ULL))))) {
         return ((bool)0);
@@ -5503,7 +5552,7 @@ bool _G4http15http_parse_head(T9 l0, void* l1, T245 l2) {
     l9 = l7;
     l10 = _G4http15http_take_until(((void*)&(l9)), ((uint8_t)63ULL));
     l11 = l9;
-    l12 = _G9mem_posix3newI9AllocatorE_234(l2);
+    l12 = _G9mem_posix3newI9AllocatorE_235(l2);
     (*(T346*)(l12)) = _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_270(((uint64_t)128ULL), ((void*)_G9map_posix8hash_str), ((void*)_G9map_posix6eq_str), l2);
     for (;;) {
         if (!(((bool)1))) break;
@@ -5519,10 +5568,10 @@ bool _G4http15http_parse_head(T9 l0, void* l1, T245 l2) {
         L0_cont: ;
     }
     L0_brk: ;
-    l15 = ((T607){ 0 });
+    l15 = ((T625){ 0 });
     l16 = ((uint64_t)0ULL);
     l17 = ((uint64_t)0ULL);
-    (*(T465*)(l1)) = ((T465){ l6, l10, l11, l12, ((T9){ ((void*)((uint8_t*)(((void*)&(l15))) + (int64_t)(int64_t)(l16) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l17) - (l16))) }), l2, ((void*)0ULL), ((void*)0ULL) });
+    (*(T468*)(l1)) = ((T468){ l6, l10, l11, l12, ((T9){ ((void*)((uint8_t*)(((void*)&(l15))) + (int64_t)(int64_t)(l16) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l17) - (l16))) }), l2, ((void*)0ULL), ((void*)0ULL) });
     return ((bool)1);
 }
 
@@ -5543,10 +5592,10 @@ uint64_t _G4http20http_find_header_end(T9 l0, uint64_t l1, uint64_t l2) {
 
 uint64_t _G4http9conn_recv(void* l0, T9 l1) {
     T160 l2; // r
-    if (((*(T492*)(l0))).f3) {
-        return _G9tls_posix8tls_recv(((*(T492*)(l0))).f2, l1);
+    if (((*(T495*)(l0))).f3) {
+        return _G9tls_posix8tls_recv(((*(T495*)(l0))).f2, l1);
     }
-    l2 = _G9net_posix8tcp_recv(((*(T492*)(l0))).f1, l1);
+    l2 = _G9net_posix8tcp_recv(((*(T495*)(l0))).f1, l1);
     if (((bool)(!(_G10net_common6net_ok((l2).f1))))) {
         return ((uint64_t)(0u - (((uint64_t)1ULL))));
     }
@@ -5557,14 +5606,14 @@ void _G4http9conn_send(void* l0, T9 l1) {
     T155 l2; // err
     T9 l3; // $box
     uint32_t l4; // $box
-    T608 l5; // $va
-    if (((*(T492*)(l0))).f3) {
-        (void)(_G9tls_posix8tls_send(((*(T492*)(l0))).f2, l1));
+    T626 l5; // $va
+    if (((*(T495*)(l0))).f3) {
+        (void)(_G9tls_posix8tls_send(((*(T495*)(l0))).f2, l1));
         return;
     }
-    l2 = _G9net_posix12tcp_send_all(((*(T492*)(l0))).f1, l1);
+    l2 = _G9net_posix12tcp_send_all(((*(T495*)(l0))).f1, l1);
     if (((bool)(!(_G10net_common6net_ok(l2))))) {
-        (void)(_G4core7println(({ l5 = ((T608){ { ({ l3 = ((T9){ (void*)"Failed to send response, error kind:", 36 });
+        (void)(_G4core7println(({ l5 = ((T626){ { ({ l3 = ((T9){ (void*)"Failed to send response, error kind:", 36 });
 ((T10){ ((void*)&(l3)), ((uint64_t)0ULL) }); }), ({ l4 = (l2).f0;
 ((T10){ ((void*)&(l4)), ((uint64_t)1ULL) }); }) } });
 ((T9){ ((void*)&(l5)), ((uint64_t)2ULL) }); })));
@@ -5572,11 +5621,11 @@ void _G4http9conn_send(void* l0, T9 l1) {
 }
 
 void _G4http10conn_close(void* l0) {
-    if (((*(T492*)(l0))).f3) {
-        (void)(_G9tls_posix9tls_close(((*(T492*)(l0))).f2));
+    if (((*(T495*)(l0))).f3) {
+        (void)(_G9tls_posix9tls_close(((*(T495*)(l0))).f2));
     }
-    (void)(_G9net_posix12tcp_shutdown(((*(T492*)(l0))).f1, _G9net_posix9SHUT_RDWR));
-    (void)(_G9net_posix9tcp_close(((*(T492*)(l0))).f1));
+    (void)(_G9net_posix12tcp_shutdown(((*(T495*)(l0))).f1, _G9net_posix9SHUT_RDWR));
+    (void)(_G9net_posix9tcp_close(((*(T495*)(l0))).f1));
 }
 
 uint64_t _G4http17http_read_request(void* l0, T245 l1, void* l2) {
@@ -5636,11 +5685,11 @@ uint64_t _G4http17http_read_request(void* l0, T245 l1, void* l2) {
         return ((uint64_t)400ULL);
     }
     l15 = ((T9){ (void*)"", 0 });
-    if (_G9map_posix7map_getI4PMap6string7PstringE(((*(T465*)(l2))).f3, ((T9){ (void*)"transfer-encoding", 17 }), ((void*)&(l15)))) {
+    if (_G9map_posix7map_getI4PMap6string7PstringE(((*(T468*)(l2))).f3, ((T9){ (void*)"transfer-encoding", 17 }), ((void*)&(l15)))) {
         return ((uint64_t)501ULL);
     }
     l16 = ((T9){ (void*)"", 0 });
-    if (((bool)(!(_G9map_posix7map_getI4PMap6string7PstringE(((*(T465*)(l2))).f3, ((T9){ (void*)"content-length", 14 }), ((void*)&(l16))))))) {
+    if (((bool)(!(_G9map_posix7map_getI4PMap6string7PstringE(((*(T468*)(l2))).f3, ((T9){ (void*)"content-length", 14 }), ((void*)&(l16))))))) {
         return ((uint64_t)0ULL);
     }
     l17 = _G4http15http_parse_uint(l16);
@@ -5677,35 +5726,53 @@ uint64_t _G4http17http_read_request(void* l0, T245 l1, void* l2) {
         L1_cont: ;
     }
     L1_brk: ;
-    ((*(T465*)(l2))).f4 = l18;
+    ((*(T468*)(l2))).f4 = l18;
     return ((uint64_t)0ULL);
 }
 
-T466 _G4http22http_default_not_found(void* l0) {
+T469 _G4http22http_default_not_found(void* l0) {
     return _G4http8res_text(((T9){ (void*)"Not Found", 9 }), ((uint64_t)404ULL));
 }
 
-T468 _G4http16http_server_make(uint16_t l0, void* l1) {
-    return ((T468){ l0, _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_271(((uint64_t)64ULL), ((void*)_G9map_posix8hash_str), ((void*)_G9map_posix6eq_str), _G9mem_posix14heap_allocator()), _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_271(((uint64_t)16ULL), ((void*)_G9map_posix8hash_str), ((void*)_G9map_posix6eq_str), _G9mem_posix14heap_allocator()), ((void*)_G4http22http_default_not_found), l1 });
+T471 _G4http16http_server_make(uint16_t l0, void* l1) {
+    return ((T471){ l0, _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_271(((uint64_t)64ULL), ((void*)_G9map_posix8hash_str), ((void*)_G9map_posix6eq_str), _G9mem_posix14heap_allocator()), _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_271(((uint64_t)16ULL), ((void*)_G9map_posix8hash_str), ((void*)_G9map_posix6eq_str), _G9mem_posix14heap_allocator()), ((void*)_G4http22http_default_not_found), l1 });
+}
+
+void _G4http14http_free_keys(void* l0) {
+    uint64_t l1; // i
+    T9 l2; // k
+    l1 = ((uint64_t)0ULL);
+    for (;;) {
+        if (!(((bool)((int64_t)(l1) < (int64_t)(_G9map_posix9map_slotsI4PMapE_273(l0)))))) break;
+        if (_G9map_posix13map_slot_fullI4PMap3i64E_278(l0, l1)) {
+            l2 = (*(T9*)(((void*)((uint8_t*)((((*(T348*)(l0))).f0).f0) + (int64_t)(int64_t)(l1) * (int64_t)sizeof(T9)))));
+            (void)(_G9mem_posix3delI5Pbyte9AllocatorE(_G4core8raw_dataI5AbyteE(l2), _G9mem_posix14heap_allocator()));
+        }
+        l1 = ((uint64_t)((l1) + (((uint64_t)1ULL))));
+        L0_cont: ;
+    }
+    L0_brk: ;
 }
 
 void _G4http16http_server_free(void* l0) {
-    (void)(_G9map_posix8map_freeI4PMapE_264(((void*)&(((*(T468*)(l0))).f1))));
-    (void)(_G9map_posix8map_freeI4PMapE_264(((void*)&(((*(T468*)(l0))).f2))));
+    (void)(_G4http14http_free_keys(((void*)&(((*(T471*)(l0))).f1))));
+    (void)(_G4http14http_free_keys(((void*)&(((*(T471*)(l0))).f2))));
+    (void)(_G9map_posix8map_freeI4PMapE_275(((void*)&(((*(T471*)(l0))).f1))));
+    (void)(_G9map_posix8map_freeI4PMapE_275(((void*)&(((*(T471*)(l0))).f2))));
 }
 
 void _G4http10http_route(void* l0, T9 l1, T9 l2, void* l3) {
     T9 l4; // $box
     T9 l5; // $box
     T9 l6; // $box
-    T609 l7; // $va
+    T627 l7; // $va
     T9 l8; // key
-    l8 = _G9mem_posix6aprint(_G9mem_posix14heap_allocator(), ({ l7 = ((T609){ { ({ l4 = ((T9){ (void*)"{} {}", 5 });
+    l8 = _G9mem_posix6aprint(_G9mem_posix14heap_allocator(), ({ l7 = ((T627){ { ({ l4 = ((T9){ (void*)"{} {}", 5 });
 ((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }), ({ l5 = l1;
 ((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }), ({ l6 = l2;
 ((T10){ ((void*)&(l6)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l7)), ((uint64_t)3ULL) }); }));
-    (void)(_G9map_posix7map_putI4PMap6string25fn_r__PRequest___ResponseE(((void*)&(((*(T468*)(l0))).f1)), l8, l3));
+    (void)(_G9map_posix7map_putI4PMap6string25fn_r__PRequest___ResponseE(((void*)&(((*(T471*)(l0))).f1)), l8, l3));
 }
 
 void _G4http8http_get(void* l0, T9 l1, void* l2) {
@@ -5720,21 +5787,21 @@ void _G4http17http_route_prefix(void* l0, T9 l1, T9 l2, void* l3) {
     T9 l4; // $box
     T9 l5; // $box
     T9 l6; // $box
-    T610 l7; // $va
+    T628 l7; // $va
     T9 l8; // key
-    l8 = _G9mem_posix6aprint(_G9mem_posix14heap_allocator(), ({ l7 = ((T610){ { ({ l4 = ((T9){ (void*)"{} {}", 5 });
+    l8 = _G9mem_posix6aprint(_G9mem_posix14heap_allocator(), ({ l7 = ((T628){ { ({ l4 = ((T9){ (void*)"{} {}", 5 });
 ((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }), ({ l5 = l1;
 ((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }), ({ l6 = l2;
 ((T10){ ((void*)&(l6)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l7)), ((uint64_t)3ULL) }); }));
-    (void)(_G9map_posix7map_putI4PMap6string25fn_r__PRequest___ResponseE(((void*)&(((*(T468*)(l0))).f2)), l8, l3));
+    (void)(_G9map_posix7map_putI4PMap6string25fn_r__PRequest___ResponseE(((void*)&(((*(T471*)(l0))).f2)), l8, l3));
 }
 
 bool _G4http17http_find_handler(void* l0, void* l1, void* l2) {
     T9 l3; // $box
     T9 l4; // $box
     T9 l5; // $box
-    T611 l6; // $va
+    T629 l6; // $va
     T9 l7; // key
     uint64_t l8; // i
     T9 l9; // $sl
@@ -5744,30 +5811,30 @@ bool _G4http17http_find_handler(void* l0, void* l1, void* l2) {
     T9 l13; // $box
     T9 l14; // $box
     T9 l15; // $box
-    T612 l16; // $va
+    T630 l16; // $va
     T9 l17; // pkey
-    l7 = _G9mem_posix6aprint(((*(T465*)(l1))).f5, ({ l6 = ((T611){ { ({ l3 = ((T9){ (void*)"{} {}", 5 });
-((T10){ ((void*)&(l3)), ((uint64_t)0ULL) }); }), ({ l4 = ((*(T465*)(l1))).f0;
-((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }), ({ l5 = ((*(T465*)(l1))).f1;
+    l7 = _G9mem_posix6aprint(((*(T468*)(l1))).f5, ({ l6 = ((T629){ { ({ l3 = ((T9){ (void*)"{} {}", 5 });
+((T10){ ((void*)&(l3)), ((uint64_t)0ULL) }); }), ({ l4 = ((*(T468*)(l1))).f0;
+((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }), ({ l5 = ((*(T468*)(l1))).f1;
 ((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l6)), ((uint64_t)3ULL) }); }));
-    if (_G9map_posix7map_getI4PMap6string26Pfn_r__PRequest___ResponseE(((void*)&(((*(T468*)(l0))).f1)), l7, l2)) {
+    if (_G9map_posix7map_getI4PMap6string26Pfn_r__PRequest___ResponseE(((void*)&(((*(T471*)(l0))).f1)), l7, l2)) {
         return ((bool)1);
     }
-    l8 = (((*(T465*)(l1))).f1).f1;
+    l8 = (((*(T468*)(l1))).f1).f1;
     for (;;) {
         if (!(((bool)((int64_t)(l8) > (int64_t)(((uint64_t)0ULL)))))) break;
-        if (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T465*)(l1))).f1).f0) + (int64_t)(int64_t)(((uint64_t)((l8) - (((uint64_t)1ULL))))) * (int64_t)sizeof(uint8_t)))))) == (((uint8_t)47ULL))))) {
-            l9 = ((*(T465*)(l1))).f1;
+        if (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T468*)(l1))).f1).f0) + (int64_t)(int64_t)(((uint64_t)((l8) - (((uint64_t)1ULL))))) * (int64_t)sizeof(uint8_t)))))) == (((uint8_t)47ULL))))) {
+            l9 = ((*(T468*)(l1))).f1;
             l10 = ((uint64_t)0ULL);
             l11 = l8;
-            l12 = ({ T9 bc105_s = ((T9){ ((void*)((uint8_t*)((l9).f0) + (int64_t)(int64_t)(l10) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l11) - (l10))) }); T9 bc105_d; __builtin_memcpy(&bc105_d, &bc105_s, sizeof(bc105_d)); bc105_d; });
-            l17 = _G9mem_posix6aprint(((*(T465*)(l1))).f5, ({ l16 = ((T612){ { ({ l13 = ((T9){ (void*)"{} {}", 5 });
-((T10){ ((void*)&(l13)), ((uint64_t)0ULL) }); }), ({ l14 = ((*(T465*)(l1))).f0;
+            l12 = ({ T9 bc106_s = ((T9){ ((void*)((uint8_t*)((l9).f0) + (int64_t)(int64_t)(l10) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l11) - (l10))) }); T9 bc106_d; __builtin_memcpy(&bc106_d, &bc106_s, sizeof(bc106_d)); bc106_d; });
+            l17 = _G9mem_posix6aprint(((*(T468*)(l1))).f5, ({ l16 = ((T630){ { ({ l13 = ((T9){ (void*)"{} {}", 5 });
+((T10){ ((void*)&(l13)), ((uint64_t)0ULL) }); }), ({ l14 = ((*(T468*)(l1))).f0;
 ((T10){ ((void*)&(l14)), ((uint64_t)0ULL) }); }), ({ l15 = l12;
 ((T10){ ((void*)&(l15)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l16)), ((uint64_t)3ULL) }); }));
-            if (_G9map_posix7map_getI4PMap6string26Pfn_r__PRequest___ResponseE(((void*)&(((*(T468*)(l0))).f2)), l17, l2)) {
+            if (_G9map_posix7map_getI4PMap6string26Pfn_r__PRequest___ResponseE(((void*)&(((*(T471*)(l0))).f2)), l17, l2)) {
                 return ((bool)1);
             }
         }
@@ -5782,24 +5849,24 @@ void _G4http17handle_connection(void* l0) {
     void* l1; // s
     T272 l2; // arena
     T245 l3; // allocator
-    T607 l4; // $arr
+    T625 l4; // $arr
     uint64_t l5; // $lo
     uint64_t l6; // $hi
-    T465 l7; // req
+    T468 l7; // req
     uint64_t l8; // status
     void* l9; // h
-    T466 l10; // res
+    T469 l10; // res
     T9 l11; // $box
     T9 l12; // $box
     uint64_t l13; // $box
-    T613 l14; // $va
-    l1 = ((*(T492*)(l0))).f0;
+    T631 l14; // $va
+    l1 = ((*(T495*)(l0))).f0;
     l2 = _G9mem_posix10arena_make(((uint64_t)((((uint64_t)((((uint64_t)1024ULL)) * (((uint64_t)1024ULL))))) * (((uint64_t)16ULL)))), _G9mem_posix14heap_allocator());
     l3 = _G9mem_posix15arena_allocator(((void*)&(l2)));
-    l4 = ((T607){ 0 });
+    l4 = ((T625){ 0 });
     l5 = ((uint64_t)0ULL);
     l6 = ((uint64_t)0ULL);
-    l7 = ((T465){ ((T9){ (void*)"", 0 }), ((T9){ (void*)"", 0 }), ((T9){ (void*)"", 0 }), ((void*)0ULL), ((T9){ ((void*)((uint8_t*)(((void*)&(l4))) + (int64_t)(int64_t)(l5) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l6) - (l5))) }), l3, ((void*)0ULL), ((void*)0ULL) });
+    l7 = ((T468){ ((T9){ (void*)"", 0 }), ((T9){ (void*)"", 0 }), ((T9){ (void*)"", 0 }), ((void*)0ULL), ((T9){ ((void*)((uint8_t*)(((void*)&(l4))) + (int64_t)(int64_t)(l5) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l6) - (l5))) }), l3, ((void*)0ULL), ((void*)0ULL) });
     l8 = _G4http17http_read_request(l0, l3, ((void*)&(l7)));
     if (((bool)((l8) != (((uint64_t)0ULL))))) {
         if (((bool)((int64_t)(l8) > (int64_t)(((uint64_t)0ULL))))) {
@@ -5810,11 +5877,11 @@ void _G4http17handle_connection(void* l0) {
         (void)(free(l0));
         return;
     }
-    (l7).f6 = ((*(T468*)(l1))).f4;
-    l9 = ((*(T468*)(l1))).f3;
+    (l7).f6 = ((*(T471*)(l1))).f4;
+    l9 = ((*(T471*)(l1))).f3;
     (void)(_G4http17http_find_handler(l1, ((void*)&(l7)), ((void*)&(l9))));
-    l10 = ((T466(*)(void*))(l9))(((void*)&(l7)));
-    (void)(_G4core7println(({ l14 = ((T613){ { ({ l11 = (l7).f0;
+    l10 = ((T469(*)(void*))(l9))(((void*)&(l7)));
+    (void)(_G4core7println(({ l14 = ((T631){ { ({ l11 = (l7).f0;
 ((T10){ ((void*)&(l11)), ((uint64_t)0ULL) }); }), ({ l12 = (l7).f1;
 ((T10){ ((void*)&(l12)), ((uint64_t)0ULL) }); }), ({ l13 = (l10).f0;
 ((T10){ ((void*)&(l13)), ((uint64_t)2ULL) }); }) } });
@@ -5827,12 +5894,12 @@ void _G4http17handle_connection(void* l0) {
 
 void _G4http21http_spawn_connection(void* l0, T156 l1, T235 l2, bool l3) {
     void* l4; // c
-    T425 l5; // th
-    l4 = _G9mem_posix3newI9AllocatorE_235(_G9mem_posix14heap_allocator());
-    ((*(T492*)(l4))).f0 = l0;
-    ((*(T492*)(l4))).f1 = l1;
-    ((*(T492*)(l4))).f2 = l2;
-    ((*(T492*)(l4))).f3 = l3;
+    T428 l5; // th
+    l4 = _G9mem_posix3newI9AllocatorE_236(_G9mem_posix14heap_allocator());
+    ((*(T495*)(l4))).f0 = l0;
+    ((*(T495*)(l4))).f1 = l1;
+    ((*(T495*)(l4))).f2 = l2;
+    ((*(T495*)(l4))).f3 = l3;
     l5 = _G13threads_posix12thread_spawnI24fn_arg__PConnData___void9PConnDataE(((void*)_G4http17handle_connection), l4);
     (void)(_G13threads_posix13thread_detach(l5));
 }
@@ -5841,47 +5908,52 @@ uint32_t _G4http10serve_http(void* l0) {
     T159 l1; // listener_r
     T9 l2; // $box
     uint16_t l3; // $box
-    T614 l4; // $va
+    T632 l4; // $va
     T156 l5; // listener
     T9 l6; // $box
     uint16_t l7; // $box
-    T615 l8; // $va
+    T633 l8; // $va
     T159 l9; // client_r
     T9 l10; // $box
-    T616 l11; // $va
+    T634 l11; // $va
     T156 l12; // client
     T235 l13; // unused
     T9 l14; // $box
-    T617 l15; // $va
-    l1 = _G9net_posix10tcp_listen(((*(T468*)(l0))).f0, ((uint32_t)10ULL));
+    T635 l15; // $va
+    l1 = _G9net_posix10tcp_listen(((*(T471*)(l0))).f0, ((uint32_t)10ULL));
     if (((bool)((((l1).f1).f0) != (_G10net_common6NET_OK)))) {
-        (void)(_G4core7println(({ l4 = ((T614){ { ({ l2 = ((T9){ (void*)"Failed to listen on port", 24 });
-((T10){ ((void*)&(l2)), ((uint64_t)0ULL) }); }), ({ l3 = ((*(T468*)(l0))).f0;
+        (void)(_G4core7println(({ l4 = ((T632){ { ({ l2 = ((T9){ (void*)"Failed to listen on port", 24 });
+((T10){ ((void*)&(l2)), ((uint64_t)0ULL) }); }), ({ l3 = ((*(T471*)(l0))).f0;
 ((T10){ ((void*)&(l3)), ((uint64_t)4ULL) }); }) } });
 ((T9){ ((void*)&(l4)), ((uint64_t)2ULL) }); })));
         return ((uint32_t)(0u - (((uint32_t)1ULL))));
     }
     l5 = (l1).f0;
-    (void)(_G4core7println(({ l8 = ((T615){ { ({ l6 = ((T9){ (void*)"Listening (http) on port", 24 });
-((T10){ ((void*)&(l6)), ((uint64_t)0ULL) }); }), ({ l7 = ((*(T468*)(l0))).f0;
+    (void)(_G4core7println(({ l8 = ((T633){ { ({ l6 = ((T9){ (void*)"Listening (http) on port", 24 });
+((T10){ ((void*)&(l6)), ((uint64_t)0ULL) }); }), ({ l7 = ((*(T471*)(l0))).f0;
 ((T10){ ((void*)&(l7)), ((uint64_t)4ULL) }); }) } });
 ((T9){ ((void*)&(l8)), ((uint64_t)2ULL) }); })));
     for (;;) {
         if (!(_G4http7running)) break;
         l9 = _G9net_posix10tcp_accept(l5);
         if (((bool)((((l9).f1).f0) != (_G10net_common6NET_OK)))) {
-            (void)(_G4core7println(({ l11 = ((T616){ { ({ l10 = ((T9){ (void*)"Failed to accept from client.", 29 });
+            (void)(_G4core7println(({ l11 = ((T634){ { ({ l10 = ((T9){ (void*)"Failed to accept from client.", 29 });
 ((T10){ ((void*)&(l10)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l11)), ((uint64_t)1ULL) }); })));
             goto L0_cont;
         }
         l12 = (l9).f0;
+        if (((bool)(!(_G4http7running)))) {
+            (void)(_G9net_posix12tcp_shutdown(l12, _G9net_posix9SHUT_RDWR));
+            (void)(_G9net_posix9tcp_close(l12));
+            goto L0_brk;
+        }
         l13 = ((T235){ ((void*)0ULL), ((T156){ ((uint64_t)0ULL) }) });
         (void)(_G4http21http_spawn_connection(l0, l12, l13, ((bool)0)));
         L0_cont: ;
     }
     L0_brk: ;
-    (void)(_G4core7println(({ l15 = ((T617){ { ({ l14 = ((T9){ (void*)"Shutting down.", 14 });
+    (void)(_G4core7println(({ l15 = ((T635){ { ({ l14 = ((T9){ (void*)"Shutting down.", 14 });
 ((T10){ ((void*)&(l14)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l15)), ((uint64_t)1ULL) }); })));
     (void)(_G9net_posix9tcp_close(l5));
@@ -5892,29 +5964,29 @@ uint32_t _G4http11serve_https(void* l0, T9 l1, T9 l2) {
     T159 l3; // listener_r
     T9 l4; // $box
     uint16_t l5; // $box
-    T618 l6; // $va
+    T636 l6; // $va
     T156 l7; // listener
     void* l8; // tls_ctx
     T9 l9; // $box
     T9 l10; // $box
     T9 l11; // $box
-    T619 l12; // $va
+    T637 l12; // $va
     T9 l13; // $box
     uint16_t l14; // $box
-    T620 l15; // $va
+    T638 l15; // $va
     T159 l16; // client_r
     T9 l17; // $box
-    T621 l18; // $va
+    T639 l18; // $va
     T156 l19; // client
     T235 l20; // conn
     T9 l21; // $box
-    T622 l22; // $va
+    T640 l22; // $va
     T9 l23; // $box
-    T623 l24; // $va
-    l3 = _G9net_posix10tcp_listen(((*(T468*)(l0))).f0, ((uint32_t)10ULL));
+    T641 l24; // $va
+    l3 = _G9net_posix10tcp_listen(((*(T471*)(l0))).f0, ((uint32_t)10ULL));
     if (((bool)((((l3).f1).f0) != (_G10net_common6NET_OK)))) {
-        (void)(_G4core7println(({ l6 = ((T618){ { ({ l4 = ((T9){ (void*)"Failed to listen on port", 24 });
-((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }), ({ l5 = ((*(T468*)(l0))).f0;
+        (void)(_G4core7println(({ l6 = ((T636){ { ({ l4 = ((T9){ (void*)"Failed to listen on port", 24 });
+((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }), ({ l5 = ((*(T471*)(l0))).f0;
 ((T10){ ((void*)&(l5)), ((uint64_t)4ULL) }); }) } });
 ((T9){ ((void*)&(l6)), ((uint64_t)2ULL) }); })));
         return ((uint32_t)(0u - (((uint32_t)1ULL))));
@@ -5922,7 +5994,7 @@ uint32_t _G4http11serve_https(void* l0, T9 l1, T9 l2) {
     l7 = (l3).f0;
     l8 = _G9tls_posix16tls_make_context(l1, l2);
     if (((bool)((l8) == (((void*)0ULL))))) {
-        (void)(_G4core7println(({ l12 = ((T619){ { ({ l9 = ((T9){ (void*)"Failed to set up TLS (check cert / key paths):", 46 });
+        (void)(_G4core7println(({ l12 = ((T637){ { ({ l9 = ((T9){ (void*)"Failed to set up TLS (check cert / key paths):", 46 });
 ((T10){ ((void*)&(l9)), ((uint64_t)0ULL) }); }), ({ l10 = l1;
 ((T10){ ((void*)&(l10)), ((uint64_t)0ULL) }); }), ({ l11 = l2;
 ((T10){ ((void*)&(l11)), ((uint64_t)0ULL) }); }) } });
@@ -5930,23 +6002,28 @@ uint32_t _G4http11serve_https(void* l0, T9 l1, T9 l2) {
         (void)(_G9net_posix9tcp_close(l7));
         return ((uint32_t)(0u - (((uint32_t)1ULL))));
     }
-    (void)(_G4core7println(({ l15 = ((T620){ { ({ l13 = ((T9){ (void*)"Listening (https) on port", 25 });
-((T10){ ((void*)&(l13)), ((uint64_t)0ULL) }); }), ({ l14 = ((*(T468*)(l0))).f0;
+    (void)(_G4core7println(({ l15 = ((T638){ { ({ l13 = ((T9){ (void*)"Listening (https) on port", 25 });
+((T10){ ((void*)&(l13)), ((uint64_t)0ULL) }); }), ({ l14 = ((*(T471*)(l0))).f0;
 ((T10){ ((void*)&(l14)), ((uint64_t)4ULL) }); }) } });
 ((T9){ ((void*)&(l15)), ((uint64_t)2ULL) }); })));
     for (;;) {
         if (!(_G4http7running)) break;
         l16 = _G9net_posix10tcp_accept(l7);
         if (((bool)((((l16).f1).f0) != (_G10net_common6NET_OK)))) {
-            (void)(_G4core7println(({ l18 = ((T621){ { ({ l17 = ((T9){ (void*)"Failed to accept from client.", 29 });
+            (void)(_G4core7println(({ l18 = ((T639){ { ({ l17 = ((T9){ (void*)"Failed to accept from client.", 29 });
 ((T10){ ((void*)&(l17)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l18)), ((uint64_t)1ULL) }); })));
             goto L0_cont;
         }
         l19 = (l16).f0;
+        if (((bool)(!(_G4http7running)))) {
+            (void)(_G9net_posix12tcp_shutdown(l19, _G9net_posix9SHUT_RDWR));
+            (void)(_G9net_posix9tcp_close(l19));
+            goto L0_brk;
+        }
         l20 = _G9tls_posix10tls_accept(l8, l19);
         if (((bool)(((l20).f0) == (((void*)0ULL))))) {
-            (void)(_G4core7println(({ l22 = ((T622){ { ({ l21 = ((T9){ (void*)"TLS handshake failed.", 21 });
+            (void)(_G4core7println(({ l22 = ((T640){ { ({ l21 = ((T9){ (void*)"TLS handshake failed.", 21 });
 ((T10){ ((void*)&(l21)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l22)), ((uint64_t)1ULL) }); })));
             (void)(_G9net_posix12tcp_shutdown(l19, _G9net_posix9SHUT_RDWR));
@@ -5957,7 +6034,7 @@ uint32_t _G4http11serve_https(void* l0, T9 l1, T9 l2) {
         L0_cont: ;
     }
     L0_brk: ;
-    (void)(_G4core7println(({ l24 = ((T623){ { ({ l23 = ((T9){ (void*)"Shutting down.", 14 });
+    (void)(_G4core7println(({ l24 = ((T641){ { ({ l23 = ((T9){ (void*)"Shutting down.", 14 });
 ((T10){ ((void*)&(l23)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l24)), ((uint64_t)1ULL) }); })));
     (void)(SSL_CTX_free(l8));
@@ -5965,70 +6042,70 @@ uint32_t _G4http11serve_https(void* l0, T9 l1, T9 l2) {
     return ((uint32_t)0ULL);
 }
 
-T509 _G9gala_html4attr(T9 l0, T9 l1) {
-    return ((T509){ l0, l1 });
+T513 _G9gala_html4attr(T9 l0, T9 l1) {
+    return ((T513){ l0, l1 });
 }
 
-T510 _G9gala_html4text(T245 l0, T9 l1) {
-    return ((T510){ ((T9){ (void*)"", 0 }), l1, _G9mem_posix10make_sliceI3i649AllocatorE_229(((uint64_t)0ULL), l0), _G9mem_posix10make_sliceI3i649AllocatorE_230(((uint64_t)0ULL), l0) });
+T514 _G9gala_html4text(T245 l0, T9 l1) {
+    return ((T514){ ((T9){ (void*)"", 0 }), l1, _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l0), _G9mem_posix10make_sliceI3i649AllocatorE_230(((uint64_t)0ULL), l0) });
 }
 
-T510 _G9gala_html2el(T245 l0, T9 l1, T9 l2, T9 l3) {
+T514 _G9gala_html2el(T245 l0, T9 l1, T9 l2, T9 l3) {
     T9 l4; // inner
     uint64_t l5; // i
     T9 l6; // $iter
     uint64_t l7; // $i
-    T510 l8; // c
+    T514 l8; // c
     T9 l9; // at
     T9 l10; // $iter
     uint64_t l11; // $i
-    T509 l12; // x
+    T513 l12; // x
     l4 = _G9mem_posix10make_sliceI3i649AllocatorE_230((l3).f1, l0);
     l5 = ((uint64_t)0ULL);
     l6 = l3;
     l7 = ((uint64_t)0ULL);
     for (;;) {
         if (!(((bool)((int64_t)(l7) < (int64_t)((l6).f1))))) break;
-        l8 = (*(T510*)(((void*)((uint8_t*)((l6).f0) + (int64_t)(int64_t)(l7) * (int64_t)sizeof(T510)))));
-        (*(T510*)(((void*)((uint8_t*)((l4).f0) + (int64_t)(int64_t)(l5) * (int64_t)sizeof(T510))))) = l8;
+        l8 = (*(T514*)(((void*)((uint8_t*)((l6).f0) + (int64_t)(int64_t)(l7) * (int64_t)sizeof(T514)))));
+        (*(T514*)(((void*)((uint8_t*)((l4).f0) + (int64_t)(int64_t)(l5) * (int64_t)sizeof(T514))))) = l8;
         l5 = ((uint64_t)((l5) + (((uint64_t)1ULL))));
         L0_cont: ;
         l7 = ((uint64_t)((l7) + (((uint64_t)1ULL))));
     }
     L0_brk: ;
-    l9 = _G9mem_posix10make_sliceI3i649AllocatorE_229((l2).f1, l0);
+    l9 = _G9mem_posix10make_sliceI3i649AllocatorE_231((l2).f1, l0);
     l5 = ((uint64_t)0ULL);
     l10 = l2;
     l11 = ((uint64_t)0ULL);
     for (;;) {
         if (!(((bool)((int64_t)(l11) < (int64_t)((l10).f1))))) break;
-        l12 = (*(T509*)(((void*)((uint8_t*)((l10).f0) + (int64_t)(int64_t)(l11) * (int64_t)sizeof(T509)))));
-        (*(T509*)(((void*)((uint8_t*)((l9).f0) + (int64_t)(int64_t)(l5) * (int64_t)sizeof(T509))))) = l12;
+        l12 = (*(T513*)(((void*)((uint8_t*)((l10).f0) + (int64_t)(int64_t)(l11) * (int64_t)sizeof(T513)))));
+        (*(T513*)(((void*)((uint8_t*)((l9).f0) + (int64_t)(int64_t)(l5) * (int64_t)sizeof(T513))))) = l12;
         l5 = ((uint64_t)((l5) + (((uint64_t)1ULL))));
         L1_cont: ;
         l11 = ((uint64_t)((l11) + (((uint64_t)1ULL))));
     }
     L1_brk: ;
-    return ((T510){ l1, ((T9){ (void*)"", 0 }), l9, l4 });
+    return ((T514){ l1, ((T9){ (void*)"", 0 }), l9, l4 });
 }
 
-T510 _G9gala_html9with_attr(T245 l0, T510 l1, T9 l2) {
+T514 _G9gala_html9with_attr(T245 l0, T514 l1, T9 l2) {
     T9 l3; // at
     uint64_t l4; // i
     T9 l5; // $iter
     uint64_t l6; // $i
-    T509 l7; // x
+    T513 l7; // x
     T9 l8; // $iter
     uint64_t l9; // $i
-    T509 l10; // x
-    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_229(((uint64_t)((((l1).f2).f1) + ((l2).f1))), l0);
+    T513 l10; // x
+    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)((((l1).f2).f1) + ((l2).f1))), l0);
     l4 = ((uint64_t)0ULL);
     l5 = (l1).f2;
     l6 = ((uint64_t)0ULL);
     for (;;) {
         if (!(((bool)((int64_t)(l6) < (int64_t)((l5).f1))))) break;
-        l7 = (*(T509*)(((void*)((uint8_t*)((l5).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T509)))));
-        (*(T509*)(((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(T509))))) = l7;
+        l7 = (*(T513*)(((void*)((uint8_t*)((l5).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T513)))));
+        (*(T513*)(((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(T513))))) = l7;
         l4 = ((uint64_t)((l4) + (((uint64_t)1ULL))));
         L0_cont: ;
         l6 = ((uint64_t)((l6) + (((uint64_t)1ULL))));
@@ -6038,18 +6115,18 @@ T510 _G9gala_html9with_attr(T245 l0, T510 l1, T9 l2) {
     l9 = ((uint64_t)0ULL);
     for (;;) {
         if (!(((bool)((int64_t)(l9) < (int64_t)((l8).f1))))) break;
-        l10 = (*(T509*)(((void*)((uint8_t*)((l8).f0) + (int64_t)(int64_t)(l9) * (int64_t)sizeof(T509)))));
-        (*(T509*)(((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(T509))))) = l10;
+        l10 = (*(T513*)(((void*)((uint8_t*)((l8).f0) + (int64_t)(int64_t)(l9) * (int64_t)sizeof(T513)))));
+        (*(T513*)(((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(T513))))) = l10;
         l4 = ((uint64_t)((l4) + (((uint64_t)1ULL))));
         L1_cont: ;
         l9 = ((uint64_t)((l9) + (((uint64_t)1ULL))));
     }
     L1_brk: ;
-    return ((T510){ (l1).f0, (l1).f1, l3, (l1).f3 });
+    return ((T514){ (l1).f0, (l1).f1, l3, (l1).f3 });
 }
 
-T509 _G9gala_html5class(T245 l0, T9 l1) {
-    T444 l2; // sb
+T513 _G9gala_html5class(T245 l0, T9 l1) {
+    T447 l2; // sb
     uint64_t l3; // i
     T9 l4; // $iter
     uint64_t l5; // $i
@@ -6073,16 +6150,16 @@ T509 _G9gala_html5class(T245 l0, T9 l1) {
     return _G9gala_html4attr(((T9){ (void*)"class", 5 }), _G20string_builder_posix9sb_string(((void*)&(l2))));
 }
 
-T509 _G9gala_html5style(T245 l0, T9 l1) {
+T513 _G9gala_html5style(T245 l0, T9 l1) {
     T9 l2; // $box
-    T624 l3; // $va
-    T444 l4; // sb
+    T642 l3; // $va
+    T447 l4; // sb
     uint64_t l5; // i
     T9 l6; // $iter
     uint64_t l7; // $i
     T9 l8; // pair
     if (((bool)((((uint64_t)((int64_t)((l1).f1) % (int64_t)(((uint64_t)2ULL))))) != (((uint64_t)0ULL))))) {
-        (void)(_G4core5panic(({ l3 = ((T624){ { ({ l2 = ((T9){ (void*)"style() expects property/value pairs", 36 });
+        (void)(_G4core5panic(({ l3 = ((T642){ { ({ l2 = ((T9){ (void*)"style() expects property/value pairs", 36 });
 ((T10){ ((void*)&(l2)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l3)), ((uint64_t)1ULL) }); })));
     }
@@ -6110,64 +6187,64 @@ T509 _G9gala_html5style(T245 l0, T9 l1) {
     return _G9gala_html4attr(((T9){ (void*)"style", 5 }), _G20string_builder_posix9sb_string(((void*)&(l4))));
 }
 
-T510 _G9gala_html10tag_script(T245 l0, T9 l1) {
-    T625 l2; // $arr
+T514 _G9gala_html10tag_script(T245 l0, T9 l1) {
+    T643 l2; // $arr
     uint64_t l3; // $lo
     uint64_t l4; // $hi
-    l2 = ((T625){ { _G9gala_html4attr(((T9){ (void*)"src", 3 }), l1) } });
+    l2 = ((T643){ { _G9gala_html4attr(((T9){ (void*)"src", 3 }), l1) } });
     l3 = ((uint64_t)0ULL);
     l4 = ((uint64_t)1ULL);
-    return _G9gala_html2el(l0, ((T9){ (void*)"script", 6 }), ((T9){ ((void*)((uint8_t*)(((void*)&(l2))) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T509))), ((uint64_t)((l4) - (l3))) }), _G9mem_posix10make_sliceI3i649AllocatorE_230(((uint64_t)0ULL), l0));
+    return _G9gala_html2el(l0, ((T9){ (void*)"script", 6 }), ((T9){ ((void*)((uint8_t*)(((void*)&(l2))) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T513))), ((uint64_t)((l4) - (l3))) }), _G9mem_posix10make_sliceI3i649AllocatorE_230(((uint64_t)0ULL), l0));
 }
 
-T510 _G9gala_html6script(T245 l0, T9 l1) {
-    T626 l2; // $arr
+T514 _G9gala_html6script(T245 l0, T9 l1) {
+    T644 l2; // $arr
     uint64_t l3; // $lo
     uint64_t l4; // $hi
-    l2 = ((T626){ { _G9gala_html4text(l0, l1) } });
+    l2 = ((T644){ { _G9gala_html4text(l0, l1) } });
     l3 = ((uint64_t)0ULL);
     l4 = ((uint64_t)1ULL);
-    return _G9gala_html2el(l0, ((T9){ (void*)"script", 6 }), _G9mem_posix10make_sliceI3i649AllocatorE_229(((uint64_t)0ULL), l0), ((T9){ ((void*)((uint8_t*)(((void*)&(l2))) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T510))), ((uint64_t)((l4) - (l3))) }));
+    return _G9gala_html2el(l0, ((T9){ (void*)"script", 6 }), _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l0), ((T9){ ((void*)((uint8_t*)(((void*)&(l2))) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T514))), ((uint64_t)((l4) - (l3))) }));
 }
 
-T510 _G9gala_html3div(T245 l0, T9 l1) {
-    return _G9gala_html2el(l0, ((T9){ (void*)"div", 3 }), _G9mem_posix10make_sliceI3i649AllocatorE_229(((uint64_t)0ULL), l0), l1);
+T514 _G9gala_html3div(T245 l0, T9 l1) {
+    return _G9gala_html2el(l0, ((T9){ (void*)"div", 3 }), _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l0), l1);
 }
 
-T510 _G9gala_html4span(T245 l0, T9 l1) {
-    return _G9gala_html2el(l0, ((T9){ (void*)"span", 4 }), _G9mem_posix10make_sliceI3i649AllocatorE_229(((uint64_t)0ULL), l0), l1);
+T514 _G9gala_html4span(T245 l0, T9 l1) {
+    return _G9gala_html2el(l0, ((T9){ (void*)"span", 4 }), _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l0), l1);
 }
 
-T510 _G9gala_html6button(T245 l0, T510 l1, T9 l2) {
+T514 _G9gala_html6button(T245 l0, T514 l1, T9 l2) {
     T9 l3; // attrs
-    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_229(((uint64_t)0ULL), l0);
+    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l0);
     if (((bool)((int64_t)(((l1).f1).f1) > (int64_t)(((uint64_t)0ULL))))) {
-        l3 = _G9mem_posix10make_sliceI3i649AllocatorE_229(((uint64_t)1ULL), l0);
-        (*(T509*)(((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(T509))))) = _G9gala_html4attr(((T9){ (void*)"onclick", 7 }), (l1).f1);
+        l3 = _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)1ULL), l0);
+        (*(T513*)(((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(T513))))) = _G9gala_html4attr(((T9){ (void*)"onclick", 7 }), (l1).f1);
     }
     return _G9gala_html2el(l0, ((T9){ (void*)"button", 6 }), l3, l2);
 }
 
-T510 _G9gala_html6action(T245 l0, T9 l1) {
+T514 _G9gala_html6action(T245 l0, T9 l1) {
     return _G9gala_html4text(l0, l1);
 }
 
-T510 _G9gala_html4para(T245 l0, T9 l1) {
-    return _G9gala_html2el(l0, ((T9){ (void*)"p", 1 }), _G9mem_posix10make_sliceI3i649AllocatorE_229(((uint64_t)0ULL), l0), l1);
+T514 _G9gala_html4para(T245 l0, T9 l1) {
+    return _G9gala_html2el(l0, ((T9){ (void*)"p", 1 }), _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l0), l1);
 }
 
-T510 _G9gala_html2h1(T245 l0, T9 l1) {
-    return _G9gala_html2el(l0, ((T9){ (void*)"h1", 2 }), _G9mem_posix10make_sliceI3i649AllocatorE_229(((uint64_t)0ULL), l0), l1);
+T514 _G9gala_html2h1(T245 l0, T9 l1) {
+    return _G9gala_html2el(l0, ((T9){ (void*)"h1", 2 }), _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l0), l1);
 }
 
-T510 _G9gala_html3img(T245 l0, T9 l1) {
-    T625 l2; // $arr
+T514 _G9gala_html3img(T245 l0, T9 l1) {
+    T643 l2; // $arr
     uint64_t l3; // $lo
     uint64_t l4; // $hi
-    l2 = ((T625){ { _G9gala_html4attr(((T9){ (void*)"src", 3 }), l1) } });
+    l2 = ((T643){ { _G9gala_html4attr(((T9){ (void*)"src", 3 }), l1) } });
     l3 = ((uint64_t)0ULL);
     l4 = ((uint64_t)1ULL);
-    return _G9gala_html2el(l0, ((T9){ (void*)"img", 3 }), ((T9){ ((void*)((uint8_t*)(((void*)&(l2))) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T509))), ((uint64_t)((l4) - (l3))) }), _G9mem_posix10make_sliceI3i649AllocatorE_230(((uint64_t)0ULL), l0));
+    return _G9gala_html2el(l0, ((T9){ (void*)"img", 3 }), ((T9){ ((void*)((uint8_t*)(((void*)&(l2))) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T513))), ((uint64_t)((l4) - (l3))) }), _G9mem_posix10make_sliceI3i649AllocatorE_230(((uint64_t)0ULL), l0));
 }
 
 bool _G9gala_html11html_str_eq(T9 l0, T9 l1) {
@@ -6194,49 +6271,49 @@ bool _G9gala_html7is_void(T9 l0) {
     return ((bool)((((bool)((((bool)((((bool)((_G9gala_html11html_str_eq(l0, ((T9){ (void*)"img", 3 }))) || (_G9gala_html11html_str_eq(l0, ((T9){ (void*)"br", 2 })))))) || (_G9gala_html11html_str_eq(l0, ((T9){ (void*)"hr", 2 })))))) || (_G9gala_html11html_str_eq(l0, ((T9){ (void*)"meta", 4 })))))) || (_G9gala_html11html_str_eq(l0, ((T9){ (void*)"link", 4 })))));
 }
 
-T510 _G9gala_html8tag_head(T245 l0, T9 l1) {
-    return _G9gala_html2el(l0, ((T9){ (void*)"head", 4 }), _G9mem_posix10make_sliceI3i649AllocatorE_229(((uint64_t)0ULL), l0), l1);
+T514 _G9gala_html8tag_head(T245 l0, T9 l1) {
+    return _G9gala_html2el(l0, ((T9){ (void*)"head", 4 }), _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l0), l1);
 }
 
-T510 _G9gala_html8tag_body(T245 l0, T9 l1) {
-    return _G9gala_html2el(l0, ((T9){ (void*)"body", 4 }), _G9mem_posix10make_sliceI3i649AllocatorE_229(((uint64_t)0ULL), l0), l1);
+T514 _G9gala_html8tag_body(T245 l0, T9 l1) {
+    return _G9gala_html2el(l0, ((T9){ (void*)"body", 4 }), _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l0), l1);
 }
 
-T510 _G9gala_html9tag_title(T245 l0, T9 l1) {
-    T626 l2; // $arr
+T514 _G9gala_html9tag_title(T245 l0, T9 l1) {
+    T644 l2; // $arr
     uint64_t l3; // $lo
     uint64_t l4; // $hi
-    l2 = ((T626){ { _G9gala_html4text(l0, l1) } });
+    l2 = ((T644){ { _G9gala_html4text(l0, l1) } });
     l3 = ((uint64_t)0ULL);
     l4 = ((uint64_t)1ULL);
-    return _G9gala_html2el(l0, ((T9){ (void*)"title", 5 }), _G9mem_posix10make_sliceI3i649AllocatorE_229(((uint64_t)0ULL), l0), ((T9){ ((void*)((uint8_t*)(((void*)&(l2))) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T510))), ((uint64_t)((l4) - (l3))) }));
+    return _G9gala_html2el(l0, ((T9){ (void*)"title", 5 }), _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l0), ((T9){ ((void*)((uint8_t*)(((void*)&(l2))) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T514))), ((uint64_t)((l4) - (l3))) }));
 }
 
-T510 _G9gala_html12meta_charset(T245 l0) {
-    T625 l1; // $arr
+T514 _G9gala_html12meta_charset(T245 l0) {
+    T643 l1; // $arr
     uint64_t l2; // $lo
     uint64_t l3; // $hi
-    l1 = ((T625){ { _G9gala_html4attr(((T9){ (void*)"charset", 7 }), ((T9){ (void*)"utf-8", 5 })) } });
+    l1 = ((T643){ { _G9gala_html4attr(((T9){ (void*)"charset", 7 }), ((T9){ (void*)"utf-8", 5 })) } });
     l2 = ((uint64_t)0ULL);
     l3 = ((uint64_t)1ULL);
-    return _G9gala_html2el(l0, ((T9){ (void*)"meta", 4 }), ((T9){ ((void*)((uint8_t*)(((void*)&(l1))) + (int64_t)(int64_t)(l2) * (int64_t)sizeof(T509))), ((uint64_t)((l3) - (l2))) }), _G9mem_posix10make_sliceI3i649AllocatorE_230(((uint64_t)0ULL), l0));
+    return _G9gala_html2el(l0, ((T9){ (void*)"meta", 4 }), ((T9){ ((void*)((uint8_t*)(((void*)&(l1))) + (int64_t)(int64_t)(l2) * (int64_t)sizeof(T513))), ((uint64_t)((l3) - (l2))) }), _G9mem_posix10make_sliceI3i649AllocatorE_230(((uint64_t)0ULL), l0));
 }
 
-T510 _G9gala_html9html_page(T245 l0, T510 l1, T510 l2) {
+T514 _G9gala_html9html_page(T245 l0, T514 l1, T514 l2) {
     T9 l3; // kids
-    T625 l4; // $arr
+    T643 l4; // $arr
     uint64_t l5; // $lo
     uint64_t l6; // $hi
     l3 = _G9mem_posix10make_sliceI3i649AllocatorE_230(((uint64_t)2ULL), l0);
-    (*(T510*)(((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(T510))))) = l1;
-    (*(T510*)(((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(((uint64_t)1ULL)) * (int64_t)sizeof(T510))))) = l2;
-    l4 = ((T625){ { _G9gala_html4attr(((T9){ (void*)"lang", 4 }), ((T9){ (void*)"en", 2 })) } });
+    (*(T514*)(((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(((uint64_t)0ULL)) * (int64_t)sizeof(T514))))) = l1;
+    (*(T514*)(((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(((uint64_t)1ULL)) * (int64_t)sizeof(T514))))) = l2;
+    l4 = ((T643){ { _G9gala_html4attr(((T9){ (void*)"lang", 4 }), ((T9){ (void*)"en", 2 })) } });
     l5 = ((uint64_t)0ULL);
     l6 = ((uint64_t)1ULL);
-    return _G9gala_html2el(l0, ((T9){ (void*)"html", 4 }), ((T9){ ((void*)((uint8_t*)(((void*)&(l4))) + (int64_t)(int64_t)(l5) * (int64_t)sizeof(T509))), ((uint64_t)((l6) - (l5))) }), l3);
+    return _G9gala_html2el(l0, ((T9){ (void*)"html", 4 }), ((T9){ ((void*)((uint8_t*)(((void*)&(l4))) + (int64_t)(int64_t)(l5) * (int64_t)sizeof(T513))), ((uint64_t)((l6) - (l5))) }), l3);
 }
 
-void _G9gala_html11render_page(void* l0, T510 l1) {
+void _G9gala_html11render_page(void* l0, T514 l1) {
     (void)(_G20string_builder_posix9sb_append(l0, ((T9){ (void*)"<!DOCTYPE html>", 15 })));
     (void)(_G9gala_html6render(l0, l1));
 }
@@ -6279,13 +6356,13 @@ void _G9gala_html17sb_append_escaped(void* l0, T9 l1) {
     L0_brk: ;
 }
 
-void _G9gala_html6render(void* l0, T510 l1) {
+void _G9gala_html6render(void* l0, T514 l1) {
     T9 l2; // $iter
     uint64_t l3; // $i
-    T509 l4; // x
+    T513 l4; // x
     T9 l5; // $iter
     uint64_t l6; // $i
-    T510 l7; // k
+    T514 l7; // k
     if (((bool)((((l1).f0).f1) == (((uint64_t)0ULL))))) {
         (void)(_G9gala_html17sb_append_escaped(l0, (l1).f1));
         return;
@@ -6296,7 +6373,7 @@ void _G9gala_html6render(void* l0, T510 l1) {
     l3 = ((uint64_t)0ULL);
     for (;;) {
         if (!(((bool)((int64_t)(l3) < (int64_t)((l2).f1))))) break;
-        l4 = (*(T509*)(((void*)((uint8_t*)((l2).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T509)))));
+        l4 = (*(T513*)(((void*)((uint8_t*)((l2).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T513)))));
         (void)(_G20string_builder_posix9sb_append(l0, ((T9){ (void*)" ", 1 })));
         (void)(_G20string_builder_posix9sb_append(l0, (l4).f0));
         (void)(_G20string_builder_posix9sb_append(l0, ((T9){ (void*)"=\"", 2 })));
@@ -6314,7 +6391,7 @@ void _G9gala_html6render(void* l0, T510 l1) {
     l6 = ((uint64_t)0ULL);
     for (;;) {
         if (!(((bool)((int64_t)(l6) < (int64_t)((l5).f1))))) break;
-        l7 = (*(T510*)(((void*)((uint8_t*)((l5).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T510)))));
+        l7 = (*(T514*)(((void*)((uint8_t*)((l5).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T514)))));
         (void)(_G9gala_html6render(l0, l7));
         L1_cont: ;
         l6 = ((uint64_t)((l6) + (((uint64_t)1ULL))));
@@ -6325,23 +6402,23 @@ void _G9gala_html6render(void* l0, T510 l1) {
     (void)(_G20string_builder_posix9sb_append(l0, ((T9){ (void*)">", 1 })));
 }
 
-T538 _G9templates9empty_def(T245 l0) {
-    return ((T538){ ((T9){ (void*)"", 0 }), _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l0), ((T9){ (void*)"", 0 }), ((bool)0), ((T9){ (void*)"", 0 }) });
+T542 _G9templates9empty_def(T245 l0) {
+    return ((T542){ ((T9){ (void*)"", 0 }), _G9mem_posix10make_sliceI3i649AllocatorE_232(((uint64_t)0ULL), l0), ((T9){ (void*)"", 0 }), ((bool)0), ((T9){ (void*)"", 0 }) });
 }
 
-T539 _G9templates8env_make(T245 l0) {
-    return ((T539){ l0, _G9mem_posix10make_sliceI3i649AllocatorE_232(((uint64_t)256ULL), l0), ((uint64_t)0ULL), _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)64ULL), l0), ((uint64_t)0ULL) });
+T543 _G9templates8env_make(T245 l0) {
+    return ((T543){ l0, _G9mem_posix10make_sliceI3i649AllocatorE_233(((uint64_t)256ULL), l0), ((uint64_t)0ULL), _G9mem_posix10make_sliceI3i649AllocatorE_232(((uint64_t)64ULL), l0), ((uint64_t)0ULL) });
 }
 
 bool _G9templates8env_find(void* l0, T9 l1, void* l2) {
     uint64_t l3; // i
-    T538 l4; // d
-    l3 = ((uint64_t)((((*(T539*)(l0))).f2) - (((uint64_t)1ULL))));
+    T542 l4; // d
+    l3 = ((uint64_t)((((*(T543*)(l0))).f2) - (((uint64_t)1ULL))));
     for (;;) {
         if (!(((bool)((int64_t)(l3) >= (int64_t)(((uint64_t)0ULL)))))) break;
-        l4 = (*(T538*)(((void*)((uint8_t*)((((*(T539*)(l0))).f1).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T538)))));
+        l4 = (*(T542*)(((void*)((uint8_t*)((((*(T543*)(l0))).f1).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(T542)))));
         if (_G9gala_html11html_str_eq((l4).f0, l1)) {
-            (*(T538*)(l2)) = l4;
+            (*(T542*)(l2)) = l4;
             return ((bool)1);
         }
         l3 = ((uint64_t)((l3) - (((uint64_t)1ULL))));
@@ -6351,18 +6428,18 @@ bool _G9templates8env_find(void* l0, T9 l1, void* l2) {
     return ((bool)0);
 }
 
-void _G9templates7env_add(void* l0, T538 l1, T9 l2) {
+void _G9templates7env_add(void* l0, T542 l1, T9 l2) {
     T9 l3; // $box
     T9 l4; // $box
-    T627 l5; // $va
-    T538 l6; // old
+    T645 l5; // $va
+    T542 l6; // old
     T9 l7; // $box
     T9 l8; // $box
     T9 l9; // $box
     T9 l10; // $box
-    T628 l11; // $va
-    if (((bool)((int64_t)(((*(T539*)(l0))).f2) >= (int64_t)(((uint64_t)256ULL))))) {
-        (void)(_G4core7println(({ l5 = ((T627){ { ({ l3 = ((T9){ (void*)"gala: too many components, ignoring", 35 });
+    T646 l11; // $va
+    if (((bool)((int64_t)(((*(T543*)(l0))).f2) >= (int64_t)(((uint64_t)256ULL))))) {
+        (void)(_G4core7println(({ l5 = ((T645){ { ({ l3 = ((T9){ (void*)"gala: too many components, ignoring", 35 });
 ((T10){ ((void*)&(l3)), ((uint64_t)0ULL) }); }), ({ l4 = (l1).f0;
 ((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l5)), ((uint64_t)2ULL) }); })));
@@ -6370,41 +6447,41 @@ void _G9templates7env_add(void* l0, T538 l1, T9 l2) {
     }
     l6 = l1;
     if (_G9templates8env_find(l0, (l1).f0, ((void*)&(l6)))) {
-        (void)(_G4core7println(({ l11 = ((T628){ { ({ l7 = ((T9){ (void*)"gala: component", 15 });
+        (void)(_G4core7println(({ l11 = ((T646){ { ({ l7 = ((T9){ (void*)"gala: component", 15 });
 ((T10){ ((void*)&(l7)), ((uint64_t)0ULL) }); }), ({ l8 = (l1).f0;
 ((T10){ ((void*)&(l8)), ((uint64_t)0ULL) }); }), ({ l9 = ((T9){ (void*)"defined twice, using the one from", 33 });
 ((T10){ ((void*)&(l9)), ((uint64_t)0ULL) }); }), ({ l10 = l2;
 ((T10){ ((void*)&(l10)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l11)), ((uint64_t)4ULL) }); })));
     }
-    (*(T538*)(((void*)((uint8_t*)((((*(T539*)(l0))).f1).f0) + (int64_t)(int64_t)(((*(T539*)(l0))).f2) * (int64_t)sizeof(T538))))) = l1;
-    ((*(T539*)(l0))).f2 = ((uint64_t)((((*(T539*)(l0))).f2) + (((uint64_t)1ULL))));
+    (*(T542*)(((void*)((uint8_t*)((((*(T543*)(l0))).f1).f0) + (int64_t)(int64_t)(((*(T543*)(l0))).f2) * (int64_t)sizeof(T542))))) = l1;
+    ((*(T543*)(l0))).f2 = ((uint64_t)((((*(T543*)(l0))).f2) + (((uint64_t)1ULL))));
 }
 
 bool _G9templates15env_mark_loaded(void* l0, T9 l1) {
     uint64_t l2; // i
     T9 l3; // $box
     T9 l4; // $box
-    T629 l5; // $va
+    T647 l5; // $va
     l2 = ((uint64_t)0ULL);
     for (;;) {
-        if (!(((bool)((int64_t)(l2) < (int64_t)(((*(T539*)(l0))).f4))))) break;
-        if (_G9gala_html11html_str_eq((*(T9*)(((void*)((uint8_t*)((((*(T539*)(l0))).f3).f0) + (int64_t)(int64_t)(l2) * (int64_t)sizeof(T9))))), l1)) {
+        if (!(((bool)((int64_t)(l2) < (int64_t)(((*(T543*)(l0))).f4))))) break;
+        if (_G9gala_html11html_str_eq((*(T9*)(((void*)((uint8_t*)((((*(T543*)(l0))).f3).f0) + (int64_t)(int64_t)(l2) * (int64_t)sizeof(T9))))), l1)) {
             return ((bool)0);
         }
         l2 = ((uint64_t)((l2) + (((uint64_t)1ULL))));
         L0_cont: ;
     }
     L0_brk: ;
-    if (((bool)((int64_t)(((*(T539*)(l0))).f4) >= (int64_t)(((uint64_t)64ULL))))) {
-        (void)(_G4core7println(({ l5 = ((T629){ { ({ l3 = ((T9){ (void*)"gala: too many imported files, skipping", 39 });
+    if (((bool)((int64_t)(((*(T543*)(l0))).f4) >= (int64_t)(((uint64_t)64ULL))))) {
+        (void)(_G4core7println(({ l5 = ((T647){ { ({ l3 = ((T9){ (void*)"gala: too many imported files, skipping", 39 });
 ((T10){ ((void*)&(l3)), ((uint64_t)0ULL) }); }), ({ l4 = l1;
 ((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l5)), ((uint64_t)2ULL) }); })));
         return ((bool)0);
     }
-    (*(T9*)(((void*)((uint8_t*)((((*(T539*)(l0))).f3).f0) + (int64_t)(int64_t)(((*(T539*)(l0))).f4) * (int64_t)sizeof(T9))))) = l1;
-    ((*(T539*)(l0))).f4 = ((uint64_t)((((*(T539*)(l0))).f4) + (((uint64_t)1ULL))));
+    (*(T9*)(((void*)((uint8_t*)((((*(T543*)(l0))).f3).f0) + (int64_t)(int64_t)(((*(T543*)(l0))).f4) * (int64_t)sizeof(T9))))) = l1;
+    ((*(T543*)(l0))).f4 = ((uint64_t)((((*(T543*)(l0))).f4) + (((uint64_t)1ULL))));
     return ((bool)1);
 }
 
@@ -6430,7 +6507,7 @@ bool _G9templates9load_file(T245 l0, T9 l1, void* l2) {
         if (((bool)(((l3).f1) == (((uint64_t)0ULL))))) {
             return ((bool)0);
         }
-        l4 = ({ T9 bc106_s = l3; T9 bc106_d; __builtin_memcpy(&bc106_d, &bc106_s, sizeof(bc106_d)); bc106_d; });
+        l4 = ({ T9 bc107_s = l3; T9 bc107_d; __builtin_memcpy(&bc107_d, &bc107_s, sizeof(bc107_d)); bc107_d; });
         l5 = _G9templates10file_cache;
         (void)(_G9map_posix7map_putI4PMap6string6stringE(l5, _G9mem_posix12clone_string(l1, _G9mem_posix14heap_allocator()), l4));
         (*(T9*)(l2)) = l4;
@@ -6440,23 +6517,23 @@ bool _G9templates9load_file(T245 l0, T9 l1, void* l2) {
     if (((bool)(((l6).f1) == (((uint64_t)0ULL))))) {
         return ((bool)0);
     }
-    (*(T9*)(l2)) = ({ T9 bc107_s = l6; T9 bc107_d; __builtin_memcpy(&bc107_d, &bc107_s, sizeof(bc107_d)); bc107_d; });
+    (*(T9*)(l2)) = ({ T9 bc108_s = l6; T9 bc108_d; __builtin_memcpy(&bc108_d, &bc108_s, sizeof(bc108_d)); bc108_d; });
     return ((bool)1);
 }
 
 void _G9templates19template_cache_page(T9 l0) {
     T272 l1; // arena
-    T539 l2; // e
+    T543 l2; // e
     T9 l3; // ignored
     T9 l4; // $box
     T9 l5; // $box
-    T630 l6; // $va
+    T648 l6; // $va
     l1 = _G9mem_posix10arena_make(((uint64_t)((((uint64_t)1024ULL)) * (((uint64_t)1024ULL)))), _G9mem_posix14heap_allocator());
     l2 = _G9templates8env_make(_G9mem_posix15arena_allocator(((void*)&(l1))));
     (void)(_G9templates15env_mark_loaded(((void*)&(l2)), l0));
     l3 = ((T9){ (void*)"", 0 });
     if (((bool)(!(_G9templates9load_into(((void*)&(l2)), l0, ((void*)&(l3))))))) {
-        (void)(_G4core7println(({ l6 = ((T630){ { ({ l4 = ((T9){ (void*)"gala: couldn't cache page", 25 });
+        (void)(_G4core7println(({ l6 = ((T648){ { ({ l4 = ((T9){ (void*)"gala: couldn't cache page", 25 });
 ((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }), ({ l5 = l0;
 ((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l6)), ((uint64_t)2ULL) }); })));
@@ -6470,9 +6547,9 @@ void _G9templates21template_cache_enable(T9 l0) {
     uint64_t l3; // $i
     T9 l4; // p
     T9 l5; // $box
-    T631 l6; // $va
+    T649 l6; // $va
     if (((bool)((_G9templates10file_cache) == (((void*)0ULL))))) {
-        l1 = _G9mem_posix3newI9AllocatorE_234(_G9mem_posix14heap_allocator());
+        l1 = _G9mem_posix3newI9AllocatorE_235(_G9mem_posix14heap_allocator());
         (*(T346*)(l1)) = _G9map_posix8map_makeI3i6419fn_hk__string___u6432fn_ea__string__eb__string___bool9AllocatorE_270(((uint64_t)64ULL), ((void*)_G9map_posix8hash_str), ((void*)_G9map_posix6eq_str), _G9mem_posix14heap_allocator());
         _G9templates10file_cache = l1;
     }
@@ -6488,7 +6565,7 @@ void _G9templates21template_cache_enable(T9 l0) {
     }
     L0_brk: ;
     _G9templates13cache_filling = ((bool)0);
-    (void)(_G4core7println(({ l6 = ((T631){ { ({ l5 = ((T9){ (void*)"gala: template cache on", 23 });
+    (void)(_G4core7println(({ l6 = ((T649){ { ({ l5 = ((T9){ (void*)"gala: template cache on", 23 });
 ((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l6)), ((uint64_t)1ULL) }); })));
 }
@@ -6503,12 +6580,12 @@ T9 _G9templates3sub(T9 l0, uint64_t l1, uint64_t l2) {
     uint64_t l5; // $lo
     uint64_t l6; // $hi
     T9 l7; // part
-    l3 = ({ T9 bc108_s = l0; T9 bc108_d; __builtin_memcpy(&bc108_d, &bc108_s, sizeof(bc108_d)); bc108_d; });
+    l3 = ({ T9 bc109_s = l0; T9 bc109_d; __builtin_memcpy(&bc109_d, &bc109_s, sizeof(bc109_d)); bc109_d; });
     l4 = l3;
     l5 = l1;
     l6 = l2;
     l7 = ((T9){ ((void*)((uint8_t*)((l4).f0) + (int64_t)(int64_t)(l5) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l6) - (l5))) });
-    return ({ T9 bc109_s = l7; T9 bc109_d; __builtin_memcpy(&bc109_d, &bc109_s, sizeof(bc109_d)); bc109_d; });
+    return ({ T9 bc110_s = l7; T9 bc110_d; __builtin_memcpy(&bc110_d, &bc110_s, sizeof(bc110_d)); bc110_d; });
 }
 
 bool _G9templates14is_ident_start(uint8_t l0) {
@@ -6525,8 +6602,8 @@ bool _G9templates8is_space(uint8_t l0) {
 
 void _G9templates7skip_ws(void* l0) {
     for (;;) {
-        if (!(((bool)((((bool)((int64_t)(((*(T536*)(l0))).f1) < (int64_t)((((*(T536*)(l0))).f0).f1)))) && (_G9templates8is_space((*(uint8_t*)(((void*)((uint8_t*)((((*(T536*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T536*)(l0))).f1) * (int64_t)sizeof(uint8_t))))))))))) break;
-        ((*(T536*)(l0))).f1 = ((uint64_t)((((*(T536*)(l0))).f1) + (((uint64_t)1ULL))));
+        if (!(((bool)((((bool)((int64_t)(((*(T540*)(l0))).f1) < (int64_t)((((*(T540*)(l0))).f0).f1)))) && (_G9templates8is_space((*(uint8_t*)(((void*)((uint8_t*)((((*(T540*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T540*)(l0))).f1) * (int64_t)sizeof(uint8_t))))))))))) break;
+        ((*(T540*)(l0))).f1 = ((uint64_t)((((*(T540*)(l0))).f1) + (((uint64_t)1ULL))));
         L0_cont: ;
     }
     L0_brk: ;
@@ -6534,27 +6611,27 @@ void _G9templates7skip_ws(void* l0) {
 
 T9 _G9templates10read_ident(void* l0) {
     uint64_t l1; // start
-    l1 = ((*(T536*)(l0))).f1;
+    l1 = ((*(T540*)(l0))).f1;
     for (;;) {
-        if (!(((bool)((((bool)((int64_t)(((*(T536*)(l0))).f1) < (int64_t)((((*(T536*)(l0))).f0).f1)))) && (_G9templates13is_ident_char((*(uint8_t*)(((void*)((uint8_t*)((((*(T536*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T536*)(l0))).f1) * (int64_t)sizeof(uint8_t))))))))))) break;
-        ((*(T536*)(l0))).f1 = ((uint64_t)((((*(T536*)(l0))).f1) + (((uint64_t)1ULL))));
+        if (!(((bool)((((bool)((int64_t)(((*(T540*)(l0))).f1) < (int64_t)((((*(T540*)(l0))).f0).f1)))) && (_G9templates13is_ident_char((*(uint8_t*)(((void*)((uint8_t*)((((*(T540*)(l0))).f0).f0) + (int64_t)(int64_t)(((*(T540*)(l0))).f1) * (int64_t)sizeof(uint8_t))))))))))) break;
+        ((*(T540*)(l0))).f1 = ((uint64_t)((((*(T540*)(l0))).f1) + (((uint64_t)1ULL))));
         L0_cont: ;
     }
     L0_brk: ;
-    return _G9templates3sub(((*(T536*)(l0))).f0, l1, ((*(T536*)(l0))).f1);
+    return _G9templates3sub(((*(T540*)(l0))).f0, l1, ((*(T540*)(l0))).f1);
 }
 
 bool _G9templates6cur_at(void* l0, T9 l1) {
     uint64_t l2; // n
     uint64_t l3; // i
     l2 = (l1).f1;
-    if (((bool)((int64_t)(((uint64_t)((((*(T536*)(l0))).f1) + (l2)))) > (int64_t)((((*(T536*)(l0))).f0).f1)))) {
+    if (((bool)((int64_t)(((uint64_t)((((*(T540*)(l0))).f1) + (l2)))) > (int64_t)((((*(T540*)(l0))).f0).f1)))) {
         return ((bool)0);
     }
     l3 = ((uint64_t)0ULL);
     for (;;) {
         if (!(((bool)((int64_t)(l3) < (int64_t)(l2))))) break;
-        if (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T536*)(l0))).f0).f0) + (int64_t)(int64_t)(((uint64_t)((((*(T536*)(l0))).f1) + (l3)))) * (int64_t)sizeof(uint8_t)))))) != ((*(uint8_t*)(((void*)((uint8_t*)((l1).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(uint8_t))))))))) {
+        if (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((((*(T540*)(l0))).f0).f0) + (int64_t)(int64_t)(((uint64_t)((((*(T540*)(l0))).f1) + (l3)))) * (int64_t)sizeof(uint8_t)))))) != ((*(uint8_t*)(((void*)((uint8_t*)((l1).f0) + (int64_t)(int64_t)(l3) * (int64_t)sizeof(uint8_t))))))))) {
             return ((bool)0);
         }
         l3 = ((uint64_t)((l3) + (((uint64_t)1ULL))));
@@ -6565,12 +6642,12 @@ bool _G9templates6cur_at(void* l0, T9 l1) {
 }
 
 bool _G9templates7line_is(T9 l0, uint64_t l1, T9 l2) {
-    T536 l3; // cur
-    l3 = ((T536){ l0, l1 });
+    T540 l3; // cur
+    l3 = ((T540){ l0, l1 });
     return _G9templates6cur_at(((void*)&(l3)), l2);
 }
 
-bool _G9templates9scope_get(T537 l0, T9 l1, void* l2) {
+bool _G9templates9scope_get(T541 l0, T9 l1, void* l2) {
     uint64_t l3; // i
     l3 = ((uint64_t)0ULL);
     for (;;) {
@@ -6586,21 +6663,21 @@ bool _G9templates9scope_get(T537 l0, T9 l1, void* l2) {
     return ((bool)0);
 }
 
-T537 _G9templates11empty_scope(T245 l0) {
-    return ((T537){ _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l0), _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), l0) });
+T541 _G9templates11empty_scope(T245 l0) {
+    return ((T541){ _G9mem_posix10make_sliceI3i649AllocatorE_232(((uint64_t)0ULL), l0), _G9mem_posix10make_sliceI3i649AllocatorE_232(((uint64_t)0ULL), l0) });
 }
 
 void _G9templates13comment_error(void* l0, T9 l1, T9 l2) {
     T9 l3; // $box
     T9 l4; // $box
     T9 l5; // $box
-    T632 l6; // $va
+    T650 l6; // $va
     (void)(_G20string_builder_posix9sb_append(l0, ((T9){ (void*)"<!-- gala: ", 11 })));
     (void)(_G20string_builder_posix9sb_append(l0, l1));
     (void)(_G20string_builder_posix9sb_append(l0, ((T9){ (void*)" ", 1 })));
     (void)(_G20string_builder_posix9sb_append(l0, l2));
     (void)(_G20string_builder_posix9sb_append(l0, ((T9){ (void*)" -->", 4 })));
-    (void)(_G4core7println(({ l6 = ((T632){ { ({ l3 = ((T9){ (void*)"gala:", 5 });
+    (void)(_G4core7println(({ l6 = ((T650){ { ({ l3 = ((T9){ (void*)"gala:", 5 });
 ((T10){ ((void*)&(l3)), ((uint64_t)0ULL) }); }), ({ l4 = l1;
 ((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }), ({ l5 = l2;
 ((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }) } });
@@ -6617,21 +6694,21 @@ bool _G9templates16parse_param_list(T245 l0, void* l1, void* l2) {
     T9 l9; // $sl
     uint64_t l10; // $lo
     uint64_t l11; // $hi
-    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)32ULL), l0);
+    l3 = _G9mem_posix10make_sliceI3i649AllocatorE_232(((uint64_t)32ULL), l0);
     l4 = ((uint64_t)0ULL);
     l5 = ((T9){ (void*)"", 0 });
     l6 = ((bool)0);
     l7 = ((bool)0);
     for (;;) {
-        if (!(((bool)((int64_t)(((*(T536*)(l1))).f1) < (int64_t)((((*(T536*)(l1))).f0).f1))))) break;
+        if (!(((bool)((int64_t)(((*(T540*)(l1))).f1) < (int64_t)((((*(T540*)(l1))).f0).f1))))) break;
         (void)(_G9templates7skip_ws(l1));
         if (_G9templates6cur_at(l1, ((T9){ (void*)")", 1 }))) {
-            ((*(T536*)(l1))).f1 = ((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)1ULL))));
+            ((*(T540*)(l1))).f1 = ((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)1ULL))));
             l7 = ((bool)1);
             goto L0_brk;
         }
         if (_G9templates6cur_at(l1, ((T9){ (void*)"..", 2 }))) {
-            ((*(T536*)(l1))).f1 = ((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)2ULL))));
+            ((*(T540*)(l1))).f1 = ((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)2ULL))));
             l5 = _G9templates10read_ident(l1);
             if (((bool)(((l5).f1) == (((uint64_t)0ULL))))) {
                 return ((bool)0);
@@ -6647,10 +6724,10 @@ bool _G9templates16parse_param_list(T245 l0, void* l1, void* l2) {
         }
         (void)(_G9templates7skip_ws(l1));
         if (_G9templates6cur_at(l1, ((T9){ (void*)",", 1 }))) {
-            ((*(T536*)(l1))).f1 = ((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)1ULL))));
+            ((*(T540*)(l1))).f1 = ((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)1ULL))));
         } else {
             if (_G9templates6cur_at(l1, ((T9){ (void*)")", 1 }))) {
-                ((*(T536*)(l1))).f1 = ((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)1ULL))));
+                ((*(T540*)(l1))).f1 = ((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)1ULL))));
                 l7 = ((bool)1);
                 goto L0_brk;
             } else {
@@ -6666,17 +6743,17 @@ bool _G9templates16parse_param_list(T245 l0, void* l1, void* l2) {
     l9 = l3;
     l10 = ((uint64_t)0ULL);
     l11 = l4;
-    ((*(T538*)(l2))).f1 = ((T9){ ((void*)((uint8_t*)((l9).f0) + (int64_t)(int64_t)(l10) * (int64_t)sizeof(T9))), ((uint64_t)((l11) - (l10))) });
-    ((*(T538*)(l2))).f2 = l5;
-    ((*(T538*)(l2))).f3 = l6;
+    ((*(T542*)(l2))).f1 = ((T9){ ((void*)((uint8_t*)((l9).f0) + (int64_t)(int64_t)(l10) * (int64_t)sizeof(T9))), ((uint64_t)((l11) - (l10))) });
+    ((*(T542*)(l2))).f2 = l5;
+    ((*(T542*)(l2))).f3 = l6;
     return ((bool)1);
 }
 
 uint64_t _G9templates9parse_def(T245 l0, T9 l1, uint64_t l2, void* l3) {
-    T536 l4; // cur
+    T540 l4; // cur
     T9 l5; // name
-    T538 l6; // d
-    l4 = ((T536){ l1, ((uint64_t)((l2) + (((uint64_t)4ULL)))) });
+    T542 l6; // d
+    l4 = ((T540){ l1, ((uint64_t)((l2) + (((uint64_t)4ULL)))) });
     (void)(_G9templates7skip_ws(((void*)&(l4))));
     l5 = _G9templates10read_ident(((void*)&(l4)));
     if (((bool)((((bool)(((l5).f1) == (((uint64_t)0ULL))))) || (((bool)(!(_G9templates6cur_at(((void*)&(l4)), ((T9){ (void*)"(", 1 }))))))))) {
@@ -6697,21 +6774,21 @@ uint64_t _G9templates9parse_def(T245 l0, T9 l1, uint64_t l2, void* l3) {
     if (((bool)((int64_t)((l4).f1) < (int64_t)((l1).f1)))) {
         (l4).f1 = ((uint64_t)(((l4).f1) + (((uint64_t)1ULL))));
     }
-    (*(T538*)(l3)) = l6;
+    (*(T542*)(l3)) = l6;
     return (l4).f1;
 }
 
 uint64_t _G9templates17parse_page_params(T245 l0, T9 l1, void* l2) {
-    T536 l3; // cur
+    T540 l3; // cur
     T9 l4; // $box
-    T633 l5; // $va
-    l3 = ((T536){ l1, ((uint64_t)0ULL) });
+    T651 l5; // $va
+    l3 = ((T540){ l1, ((uint64_t)0ULL) });
     if (((bool)(!(_G9templates6cur_at(((void*)&(l3)), ((T9){ (void*)"@(", 2 })))))) {
         return ((uint64_t)0ULL);
     }
     (l3).f1 = ((uint64_t)(((l3).f1) + (((uint64_t)2ULL))));
     if (((bool)(!(_G9templates16parse_param_list(l0, ((void*)&(l3)), l2))))) {
-        (void)(_G4core7println(({ l5 = ((T633){ { ({ l4 = ((T9){ (void*)"gala: bad @(...) parameter list at the top of the page", 54 });
+        (void)(_G4core7println(({ l5 = ((T651){ { ({ l4 = ((T9){ (void*)"gala: bad @(...) parameter list at the top of the page", 54 });
 ((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l5)), ((uint64_t)1ULL) }); })));
         return ((uint64_t)0ULL);
@@ -6732,10 +6809,10 @@ bool _G9templates9load_into(void* l0, T9 l1, void* l2) {
     T9 l3; // src
     T9 l4; // $box
     T9 l5; // $box
-    T634 l6; // $va
+    T652 l6; // $va
     l3 = ((T9){ (void*)"", 0 });
-    if (((bool)(!(_G9templates9load_file(((*(T539*)(l0))).f0, l1, ((void*)&(l3))))))) {
-        (void)(_G4core7println(({ l6 = ((T634){ { ({ l4 = ((T9){ (void*)"gala: can't read", 16 });
+    if (((bool)(!(_G9templates9load_file(((*(T543*)(l0))).f0, l1, ((void*)&(l3))))))) {
+        (void)(_G4core7println(({ l6 = ((T652){ { ({ l4 = ((T9){ (void*)"gala: can't read", 16 });
 ((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }), ({ l5 = l1;
 ((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l6)), ((uint64_t)2ULL) }); })));
@@ -6759,27 +6836,27 @@ void _G9templates9scan_file(void* l0, T9 l1, T9 l2, void* l3) {
     uint64_t l5; // ls
     uint64_t l6; // pre_end
     bool l7; // have_def
-    T538 l8; // cur_def
+    T542 l8; // cur_def
     uint64_t l9; // body_start
     bool l10; // first_def
     uint64_t l11; // le
-    T536 l12; // cur
+    T540 l12; // cur
     T9 l13; // $box
     T9 l14; // $box
     T9 l15; // $box
-    T635 l16; // $va
+    T653 l16; // $va
     uint64_t l17; // start
     uint64_t l18; // next
     T9 l19; // $box
     T9 l20; // $box
     T9 l21; // $box
     uint64_t l22; // $box
-    T636 l23; // $va
+    T654 l23; // $va
     l4 = (l2).f1;
     l5 = ((uint64_t)0ULL);
     l6 = l4;
     l7 = ((bool)0);
-    l8 = _G9templates9empty_def(((*(T539*)(l0))).f0);
+    l8 = _G9templates9empty_def(((*(T543*)(l0))).f0);
     l9 = ((uint64_t)0ULL);
     l10 = ((bool)1);
     for (;;) {
@@ -6801,9 +6878,9 @@ void _G9templates9scan_file(void* l0, T9 l1, T9 l2, void* l3) {
                 l6 = l5;
                 l10 = ((bool)0);
             }
-            l18 = _G9templates9parse_def(((*(T539*)(l0))).f0, l2, l5, ((void*)&(l8)));
+            l18 = _G9templates9parse_def(((*(T543*)(l0))).f0, l2, l5, ((void*)&(l8)));
             if (((bool)((int64_t)(l18) < (int64_t)(((uint64_t)0ULL))))) {
-                (void)(_G4core7println(({ l23 = ((T636){ { ({ l19 = ((T9){ (void*)"gala: bad @def in", 17 });
+                (void)(_G4core7println(({ l23 = ((T654){ { ({ l19 = ((T9){ (void*)"gala: bad @def in", 17 });
 ((T10){ ((void*)&(l19)), ((uint64_t)0ULL) }); }), ({ l20 = l1;
 ((T10){ ((void*)&(l20)), ((uint64_t)0ULL) }); }), ({ l21 = ((T9){ (void*)"at byte", 7 });
 ((T10){ ((void*)&(l21)), ((uint64_t)0ULL) }); }), ({ l22 = l5;
@@ -6815,7 +6892,7 @@ void _G9templates9scan_file(void* l0, T9 l1, T9 l2, void* l3) {
             }
         } else {
             if (_G9templates7line_is(l2, l5, ((T9){ (void*)"@import ", 8 }))) {
-                l12 = ((T536){ l2, ((uint64_t)((l5) + (((uint64_t)8ULL)))) });
+                l12 = ((T540){ l2, ((uint64_t)((l5) + (((uint64_t)8ULL)))) });
                 for (;;) {
                     if (!(((bool)((((bool)((int64_t)((l12).f1) < (int64_t)(l11)))) && (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((l2).f0) + (int64_t)(int64_t)((l12).f1) * (int64_t)sizeof(uint8_t)))))) == (_G9templates2ch(((T9){ (void*)" ", 1 })))))))))) break;
                     (l12).f1 = ((uint64_t)(((l12).f1) + (((uint64_t)1ULL))));
@@ -6833,7 +6910,7 @@ void _G9templates9scan_file(void* l0, T9 l1, T9 l2, void* l3) {
                     L3_brk: ;
                     (void)(_G9templates11import_file(l0, _G9templates3sub(l2, l17, (l12).f1)));
                 } else {
-                    (void)(_G4core7println(({ l16 = ((T635){ { ({ l13 = ((T9){ (void*)"gala: bad @import in", 20 });
+                    (void)(_G4core7println(({ l16 = ((T653){ { ({ l13 = ((T9){ (void*)"gala: bad @import in", 20 });
 ((T10){ ((void*)&(l13)), ((uint64_t)0ULL) }); }), ({ l14 = l1;
 ((T10){ ((void*)&(l14)), ((uint64_t)0ULL) }); }), ({ l15 = ((T9){ (void*)"(expected a quoted path)", 24 });
 ((T10){ ((void*)&(l15)), ((uint64_t)0ULL) }); }) } });
@@ -6852,7 +6929,7 @@ void _G9templates9scan_file(void* l0, T9 l1, T9 l2, void* l3) {
     (*(T9*)(l3)) = _G9templates3sub(l2, ((uint64_t)0ULL), l6);
 }
 
-bool _G9templates10parse_args(void* l0, void* l1, T537 l2, uint64_t l3, void* l4) {
+bool _G9templates10parse_args(void* l0, void* l1, T541 l2, uint64_t l3, void* l4) {
     T9 l5; // tmp
     uint64_t l6; // n
     T9 l7; // $sl
@@ -6862,12 +6939,12 @@ bool _G9templates10parse_args(void* l0, void* l1, T537 l2, uint64_t l3, void* l4
     T9 l11; // $sl
     uint64_t l12; // $lo
     uint64_t l13; // $hi
-    ((*(T536*)(l1))).f1 = ((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)1ULL))));
-    l5 = _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)32ULL), ((*(T539*)(l0))).f0);
+    ((*(T540*)(l1))).f1 = ((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)1ULL))));
+    l5 = _G9mem_posix10make_sliceI3i649AllocatorE_232(((uint64_t)32ULL), ((*(T543*)(l0))).f0);
     l6 = ((uint64_t)0ULL);
     (void)(_G9templates7skip_ws(l1));
     if (_G9templates6cur_at(l1, ((T9){ (void*)")", 1 }))) {
-        ((*(T536*)(l1))).f1 = ((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)1ULL))));
+        ((*(T540*)(l1))).f1 = ((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)1ULL))));
         l7 = l5;
         l8 = ((uint64_t)0ULL);
         l9 = ((uint64_t)0ULL);
@@ -6875,7 +6952,7 @@ bool _G9templates10parse_args(void* l0, void* l1, T537 l2, uint64_t l3, void* l4
         return ((bool)1);
     }
     for (;;) {
-        if (!(((bool)((int64_t)(((*(T536*)(l1))).f1) < (int64_t)((((*(T536*)(l1))).f0).f1))))) break;
+        if (!(((bool)((int64_t)(((*(T540*)(l1))).f1) < (int64_t)((((*(T540*)(l1))).f0).f1))))) break;
         if (((bool)((int64_t)(l6) >= (int64_t)(((uint64_t)32ULL))))) {
             return ((bool)0);
         }
@@ -6887,10 +6964,10 @@ bool _G9templates10parse_args(void* l0, void* l1, T537 l2, uint64_t l3, void* l4
         l6 = ((uint64_t)((l6) + (((uint64_t)1ULL))));
         (void)(_G9templates7skip_ws(l1));
         if (_G9templates6cur_at(l1, ((T9){ (void*)",", 1 }))) {
-            ((*(T536*)(l1))).f1 = ((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)1ULL))));
+            ((*(T540*)(l1))).f1 = ((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)1ULL))));
         } else {
             if (_G9templates6cur_at(l1, ((T9){ (void*)")", 1 }))) {
-                ((*(T536*)(l1))).f1 = ((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)1ULL))));
+                ((*(T540*)(l1))).f1 = ((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)1ULL))));
                 l11 = l5;
                 l12 = ((uint64_t)0ULL);
                 l13 = l6;
@@ -6906,35 +6983,35 @@ bool _G9templates10parse_args(void* l0, void* l1, T537 l2, uint64_t l3, void* l4
     return ((bool)0);
 }
 
-bool _G9templates9parse_arg(void* l0, void* l1, T537 l2, uint64_t l3, void* l4) {
+bool _G9templates9parse_arg(void* l0, void* l1, T541 l2, uint64_t l3, void* l4) {
     uint8_t l5; // c
-    T444 l6; // vsb
+    T447 l6; // vsb
     uint8_t l7; // d
     uint8_t l8; // esc
     T9 l9; // name
-    T538 l10; // def
+    T542 l10; // def
     T9 l11; // args
-    T444 l12; // tmp
+    T447 l12; // tmp
     T9 l13; // name
     (void)(_G9templates7skip_ws(l1));
-    if (((bool)((int64_t)(((*(T536*)(l1))).f1) >= (int64_t)((((*(T536*)(l1))).f0).f1)))) {
+    if (((bool)((int64_t)(((*(T540*)(l1))).f1) >= (int64_t)((((*(T540*)(l1))).f0).f1)))) {
         return ((bool)0);
     }
-    l5 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T536*)(l1))).f0).f0) + (int64_t)(int64_t)(((*(T536*)(l1))).f1) * (int64_t)sizeof(uint8_t)))));
+    l5 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T540*)(l1))).f0).f0) + (int64_t)(int64_t)(((*(T540*)(l1))).f1) * (int64_t)sizeof(uint8_t)))));
     if (((bool)((l5) == (_G9templates2ch(((T9){ (void*)"\"", 1 })))))) {
-        ((*(T536*)(l1))).f1 = ((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)1ULL))));
-        l6 = _G20string_builder_posix7sb_make(((*(T539*)(l0))).f0);
+        ((*(T540*)(l1))).f1 = ((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)1ULL))));
+        l6 = _G20string_builder_posix7sb_make(((*(T543*)(l0))).f0);
         for (;;) {
-            if (!(((bool)((int64_t)(((*(T536*)(l1))).f1) < (int64_t)((((*(T536*)(l1))).f0).f1))))) break;
-            l7 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T536*)(l1))).f0).f0) + (int64_t)(int64_t)(((*(T536*)(l1))).f1) * (int64_t)sizeof(uint8_t)))));
+            if (!(((bool)((int64_t)(((*(T540*)(l1))).f1) < (int64_t)((((*(T540*)(l1))).f0).f1))))) break;
+            l7 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T540*)(l1))).f0).f0) + (int64_t)(int64_t)(((*(T540*)(l1))).f1) * (int64_t)sizeof(uint8_t)))));
             if (((bool)((l7) == (_G9templates2ch(((T9){ (void*)"\"", 1 })))))) {
-                ((*(T536*)(l1))).f1 = ((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)1ULL))));
+                ((*(T540*)(l1))).f1 = ((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)1ULL))));
                 (*(T9*)(l4)) = _G20string_builder_posix9sb_string(((void*)&(l6)));
                 return ((bool)1);
             }
-            if (((bool)((((bool)((l7) == (_G9templates2ch(((T9){ (void*)"\\", 1 })))))) && (((bool)((int64_t)(((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)1ULL))))) < (int64_t)((((*(T536*)(l1))).f0).f1))))))) {
-                ((*(T536*)(l1))).f1 = ((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)1ULL))));
-                l8 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T536*)(l1))).f0).f0) + (int64_t)(int64_t)(((*(T536*)(l1))).f1) * (int64_t)sizeof(uint8_t)))));
+            if (((bool)((((bool)((l7) == (_G9templates2ch(((T9){ (void*)"\\", 1 })))))) && (((bool)((int64_t)(((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)1ULL))))) < (int64_t)((((*(T540*)(l1))).f0).f1))))))) {
+                ((*(T540*)(l1))).f1 = ((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)1ULL))));
+                l8 = (*(uint8_t*)(((void*)((uint8_t*)((((*(T540*)(l1))).f0).f0) + (int64_t)(int64_t)(((*(T540*)(l1))).f1) * (int64_t)sizeof(uint8_t)))));
                 if (((bool)((l8) == (_G9templates2ch(((T9){ (void*)"n", 1 })))))) {
                     (void)(_G20string_builder_posix9sb_append(((void*)&(l6)), ((T9){ (void*)"\012", 1 })));
                 } else {
@@ -6943,27 +7020,27 @@ bool _G9templates9parse_arg(void* l0, void* l1, T537 l2, uint64_t l3, void* l4) 
             } else {
                 (void)(_G20string_builder_posix14sb_append_byte(((void*)&(l6)), l7));
             }
-            ((*(T536*)(l1))).f1 = ((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)1ULL))));
+            ((*(T540*)(l1))).f1 = ((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)1ULL))));
             L0_cont: ;
         }
         L0_brk: ;
         return ((bool)0);
     }
     if (((bool)((l5) == (_G9templates2ch(((T9){ (void*)"@", 1 })))))) {
-        ((*(T536*)(l1))).f1 = ((uint64_t)((((*(T536*)(l1))).f1) + (((uint64_t)1ULL))));
+        ((*(T540*)(l1))).f1 = ((uint64_t)((((*(T540*)(l1))).f1) + (((uint64_t)1ULL))));
         l9 = _G9templates10read_ident(l1);
         if (((bool)((((bool)(((l9).f1) == (((uint64_t)0ULL))))) || (((bool)(!(_G9templates6cur_at(l1, ((T9){ (void*)"(", 1 }))))))))) {
             return ((bool)0);
         }
-        l10 = _G9templates9empty_def(((*(T539*)(l0))).f0);
+        l10 = _G9templates9empty_def(((*(T543*)(l0))).f0);
         if (((bool)(!(_G9templates8env_find(l0, l9, ((void*)&(l10))))))) {
             return ((bool)0);
         }
-        l11 = _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), ((*(T539*)(l0))).f0);
+        l11 = _G9mem_posix10make_sliceI3i649AllocatorE_232(((uint64_t)0ULL), ((*(T543*)(l0))).f0);
         if (((bool)(!(_G9templates10parse_args(l0, l1, l2, l3, ((void*)&(l11))))))) {
             return ((bool)0);
         }
-        l12 = _G20string_builder_posix7sb_make(((*(T539*)(l0))).f0);
+        l12 = _G20string_builder_posix7sb_make(((*(T543*)(l0))).f0);
         (void)(_G9templates16render_component(l0, ((void*)&(l12)), l10, l11, ((uint64_t)((l3) + (((uint64_t)1ULL))))));
         (*(T9*)(l4)) = _G20string_builder_posix9sb_string(((void*)&(l12)));
         return ((bool)1);
@@ -6975,7 +7052,7 @@ bool _G9templates9parse_arg(void* l0, void* l1, T537 l2, uint64_t l3, void* l4) 
     return ((bool)0);
 }
 
-void _G9templates16render_component(void* l0, void* l1, T538 l2, T9 l3, uint64_t l4) {
+void _G9templates16render_component(void* l0, void* l1, T542 l2, T9 l3, uint64_t l4) {
     T245 l5; // a
     uint64_t l6; // np
     uint64_t l7; // total
@@ -6986,29 +7063,29 @@ void _G9templates16render_component(void* l0, void* l1, T538 l2, T9 l3, uint64_t
     T9 l12; // $box
     T9 l13; // $box
     T9 l14; // $box
-    T637 l15; // $va
+    T655 l15; // $va
     T9 l16; // $box
     T9 l17; // $box
     T9 l18; // $box
     uint64_t l19; // $box
     T9 l20; // $box
     uint64_t l21; // $box
-    T638 l22; // $va
-    T444 l23; // vsb
+    T656 l22; // $va
+    T447 l23; // vsb
     uint64_t l24; // j
-    T537 l25; // scope
+    T541 l25; // scope
     if (((bool)((int64_t)(l4) > (int64_t)(((uint64_t)16ULL))))) {
         (void)(_G9templates13comment_error(l1, ((T9){ (void*)"component nesting too deep:", 27 }), (l2).f0));
         return;
     }
-    l5 = ((*(T539*)(l0))).f0;
+    l5 = ((*(T543*)(l0))).f0;
     l6 = ((l2).f1).f1;
     l7 = l6;
     if ((l2).f3) {
         l7 = ((uint64_t)((l7) + (((uint64_t)1ULL))));
     }
-    l8 = _G9mem_posix10make_sliceI3i649AllocatorE_231(l7, l5);
-    l9 = _G9mem_posix10make_sliceI3i649AllocatorE_231(l7, l5);
+    l8 = _G9mem_posix10make_sliceI3i649AllocatorE_232(l7, l5);
+    l9 = _G9mem_posix10make_sliceI3i649AllocatorE_232(l7, l5);
     l10 = ((uint64_t)0ULL);
     for (;;) {
         if (!(((bool)((int64_t)(l10) < (int64_t)(l6))))) break;
@@ -7017,7 +7094,7 @@ void _G9templates16render_component(void* l0, void* l1, T538 l2, T9 l3, uint64_t
             (*(T9*)(((void*)((uint8_t*)((l9).f0) + (int64_t)(int64_t)(l10) * (int64_t)sizeof(T9))))) = (*(T9*)(((void*)((uint8_t*)((l3).f0) + (int64_t)(int64_t)(l10) * (int64_t)sizeof(T9)))));
         } else {
             (*(T9*)(((void*)((uint8_t*)((l9).f0) + (int64_t)(int64_t)(l10) * (int64_t)sizeof(T9))))) = ((T9){ (void*)"", 0 });
-            (void)(_G4core7println(({ l15 = ((T637){ { ({ l11 = ((T9){ (void*)"gala: @", 7 });
+            (void)(_G4core7println(({ l15 = ((T655){ { ({ l11 = ((T9){ (void*)"gala: @", 7 });
 ((T10){ ((void*)&(l11)), ((uint64_t)0ULL) }); }), ({ l12 = (l2).f0;
 ((T10){ ((void*)&(l12)), ((uint64_t)0ULL) }); }), ({ l13 = ((T9){ (void*)"missing argument", 16 });
 ((T10){ ((void*)&(l13)), ((uint64_t)0ULL) }); }), ({ l14 = (*(T9*)(((void*)((uint8_t*)(((l2).f1).f0) + (int64_t)(int64_t)(l10) * (int64_t)sizeof(T9)))));
@@ -7045,7 +7122,7 @@ void _G9templates16render_component(void* l0, void* l1, T538 l2, T9 l3, uint64_t
         (*(T9*)(((void*)((uint8_t*)((l9).f0) + (int64_t)(int64_t)(l6) * (int64_t)sizeof(T9))))) = _G20string_builder_posix9sb_string(((void*)&(l23)));
     } else {
         if (((bool)((int64_t)((l3).f1) > (int64_t)(l6)))) {
-            (void)(_G4core7println(({ l22 = ((T638){ { ({ l16 = ((T9){ (void*)"gala: @", 7 });
+            (void)(_G4core7println(({ l22 = ((T656){ { ({ l16 = ((T9){ (void*)"gala: @", 7 });
 ((T10){ ((void*)&(l16)), ((uint64_t)0ULL) }); }), ({ l17 = (l2).f0;
 ((T10){ ((void*)&(l17)), ((uint64_t)0ULL) }); }), ({ l18 = ((T9){ (void*)"got", 3 });
 ((T10){ ((void*)&(l18)), ((uint64_t)0ULL) }); }), ({ l19 = (l3).f1;
@@ -7055,20 +7132,20 @@ void _G9templates16render_component(void* l0, void* l1, T538 l2, T9 l3, uint64_t
 ((T9){ ((void*)&(l22)), ((uint64_t)6ULL) }); })));
         }
     }
-    l25 = ((T537){ l8, l9 });
+    l25 = ((T541){ l8, l9 });
     (void)(_G9templates11render_text(l0, l1, (l2).f4, l25, l4));
 }
 
-uint64_t _G9templates8try_call(void* l0, void* l1, T9 l2, uint64_t l3, uint64_t l4, T537 l5, uint64_t l6) {
-    T536 l7; // cur
+uint64_t _G9templates8try_call(void* l0, void* l1, T9 l2, uint64_t l3, uint64_t l4, T541 l5, uint64_t l6) {
+    T540 l7; // cur
     T9 l8; // name
-    T538 l9; // def
+    T542 l9; // def
     T9 l10; // $box
     T9 l11; // $box
     T9 l12; // $box
-    T639 l13; // $va
+    T657 l13; // $va
     T9 l14; // args
-    l7 = ((T536){ l2, ((uint64_t)((l3) + (((uint64_t)1ULL)))) });
+    l7 = ((T540){ l2, ((uint64_t)((l3) + (((uint64_t)1ULL)))) });
     if (((bool)((((bool)((int64_t)((l7).f1) >= (int64_t)((l2).f1)))) || (((bool)(!(_G9templates14is_ident_start((*(uint8_t*)(((void*)((uint8_t*)((l2).f0) + (int64_t)(int64_t)((l7).f1) * (int64_t)sizeof(uint8_t))))))))))))) {
         return ((uint64_t)(0u - (((uint64_t)1ULL))));
     }
@@ -7076,9 +7153,9 @@ uint64_t _G9templates8try_call(void* l0, void* l1, T9 l2, uint64_t l3, uint64_t 
     if (((bool)(!(_G9templates6cur_at(((void*)&(l7)), ((T9){ (void*)"(", 1 })))))) {
         return ((uint64_t)(0u - (((uint64_t)1ULL))));
     }
-    l9 = _G9templates9empty_def(((*(T539*)(l0))).f0);
+    l9 = _G9templates9empty_def(((*(T543*)(l0))).f0);
     if (((bool)(!(_G9templates8env_find(l0, l8, ((void*)&(l9))))))) {
-        (void)(_G4core7println(({ l13 = ((T639){ { ({ l10 = ((T9){ (void*)"gala: no component", 18 });
+        (void)(_G4core7println(({ l13 = ((T657){ { ({ l10 = ((T9){ (void*)"gala: no component", 18 });
 ((T10){ ((void*)&(l10)), ((uint64_t)0ULL) }); }), ({ l11 = l8;
 ((T10){ ((void*)&(l11)), ((uint64_t)0ULL) }); }), ({ l12 = ((T9){ (void*)"- leaving as text (missing @import\?)", 36 });
 ((T10){ ((void*)&(l12)), ((uint64_t)0ULL) }); }) } });
@@ -7086,7 +7163,7 @@ uint64_t _G9templates8try_call(void* l0, void* l1, T9 l2, uint64_t l3, uint64_t 
         return ((uint64_t)(0u - (((uint64_t)1ULL))));
     }
     (void)(_G20string_builder_posix9sb_append(l1, _G9templates3sub(l2, l4, l3)));
-    l14 = _G9mem_posix10make_sliceI3i649AllocatorE_231(((uint64_t)0ULL), ((*(T539*)(l0))).f0);
+    l14 = _G9mem_posix10make_sliceI3i649AllocatorE_232(((uint64_t)0ULL), ((*(T543*)(l0))).f0);
     if (((bool)(!(_G9templates10parse_args(l0, ((void*)&(l7)), l5, l6, ((void*)&(l14))))))) {
         (void)(_G9templates13comment_error(l1, ((T9){ (void*)"bad arguments in call to", 24 }), l8));
         return (l7).f1;
@@ -7095,15 +7172,15 @@ uint64_t _G9templates8try_call(void* l0, void* l1, T9 l2, uint64_t l3, uint64_t 
     return (l7).f1;
 }
 
-uint64_t _G9templates7try_var(void* l0, T9 l1, uint64_t l2, uint64_t l3, T537 l4) {
+uint64_t _G9templates7try_var(void* l0, T9 l1, uint64_t l2, uint64_t l3, T541 l4) {
     bool l5; // is_raw
-    T536 l6; // cur
+    T540 l6; // cur
     T9 l7; // closer
     T9 l8; // name
     T9 l9; // v
     bool l10; // found
     l5 = ((bool)((((bool)((int64_t)(((uint64_t)((l2) + (((uint64_t)2ULL))))) < (int64_t)((l1).f1)))) && (((bool)(((*(uint8_t*)(((void*)((uint8_t*)((l1).f0) + (int64_t)(int64_t)(((uint64_t)((l2) + (((uint64_t)2ULL))))) * (int64_t)sizeof(uint8_t)))))) == (_G9templates2ch(((T9){ (void*)"{", 1 }))))))));
-    l6 = ((T536){ l1, ((uint64_t)((l2) + (((uint64_t)2ULL)))) });
+    l6 = ((T540){ l1, ((uint64_t)((l2) + (((uint64_t)2ULL)))) });
     l7 = ((T9){ (void*)"}}", 2 });
     if (l5) {
         (l6).f1 = ((uint64_t)((l2) + (((uint64_t)3ULL))));
@@ -7134,7 +7211,7 @@ uint64_t _G9templates7try_var(void* l0, T9 l1, uint64_t l2, uint64_t l3, T537 l4
     return (l6).f1;
 }
 
-void _G9templates11render_text(void* l0, void* l1, T9 l2, T537 l3, uint64_t l4) {
+void _G9templates11render_text(void* l0, void* l1, T9 l2, T541 l3, uint64_t l4) {
     uint64_t l5; // n
     uint64_t l6; // i
     uint64_t l7; // lit
@@ -7212,7 +7289,7 @@ T9 _G9templates15anys_to_strings(T245 l0, T9 l1) {
     T9 l4; // $iter
     uint64_t l5; // $i
     T10 l6; // v
-    l2 = _G9mem_posix10make_sliceI3i649AllocatorE_231((l1).f1, l0);
+    l2 = _G9mem_posix10make_sliceI3i649AllocatorE_232((l1).f1, l0);
     l3 = ((uint64_t)0ULL);
     l4 = l1;
     l5 = ((uint64_t)0ULL);
@@ -7229,11 +7306,11 @@ T9 _G9templates15anys_to_strings(T245 l0, T9 l1) {
 }
 
 bool _G9templates20render_template_file(T245 l0, T9 l1, T9 l2, void* l3) {
-    T539 l4; // e
+    T543 l4; // e
     T9 l5; // page
-    T538 l6; // pagedef
+    T542 l6; // pagedef
     uint64_t l7; // start
-    T444 l8; // sb
+    T447 l8; // sb
     l4 = _G9templates8env_make(l0);
     (void)(_G9templates15env_mark_loaded(((void*)&(l4)), l1));
     l5 = ((T9){ (void*)"", 0 });
@@ -7250,32 +7327,75 @@ bool _G9templates20render_template_file(T245 l0, T9 l1, T9 l2, void* l3) {
     return ((bool)1);
 }
 
-T466 _G9templates12res_template(void* l0, T9 l1, T9 l2) {
+T469 _G9templates12res_template(void* l0, T9 l1, T9 l2) {
     T9 l3; // page
     T9 l4; // args
     l3 = ((T9){ (void*)"", 0 });
-    l4 = _G9templates15anys_to_strings(((*(T465*)(l0))).f5, l2);
-    if (((bool)(!(_G9templates20render_template_file(((*(T465*)(l0))).f5, l1, l4, ((void*)&(l3))))))) {
+    l4 = _G9templates15anys_to_strings(((*(T468*)(l0))).f5, l2);
+    if (((bool)(!(_G9templates20render_template_file(((*(T468*)(l0))).f5, l1, l4, ((void*)&(l3))))))) {
         return _G4http8res_text(((T9){ (void*)"template not found", 18 }), ((uint64_t)500ULL));
     }
     return _G4http8res_html(l3, ((uint64_t)200ULL));
 }
 
-T9 _G4main14slice_from_ptr(void* l0, uint64_t l1) {
-    return ({ T577 bc110_s = ((T577){ l0, l1 }); T9 bc110_d; __builtin_memcpy(&bc110_d, &bc110_s, sizeof(bc110_d)); bc110_d; });
+bool _G9templates21render_component_file(T245 l0, T9 l1, T9 l2, T9 l3, void* l4) {
+    T543 l5; // e
+    T9 l6; // ignored
+    T542 l7; // def
+    T9 l8; // $box
+    T9 l9; // $box
+    T9 l10; // $box
+    T9 l11; // $box
+    T658 l12; // $va
+    T447 l13; // sb
+    l5 = _G9templates8env_make(l0);
+    (void)(_G9templates15env_mark_loaded(((void*)&(l5)), l1));
+    l6 = ((T9){ (void*)"", 0 });
+    if (((bool)(!(_G9templates9load_into(((void*)&(l5)), l1, ((void*)&(l6))))))) {
+        return ((bool)0);
+    }
+    l7 = _G9templates9empty_def(l0);
+    if (((bool)(!(_G9templates8env_find(((void*)&(l5)), l2, ((void*)&(l7))))))) {
+        (void)(_G4core7println(({ l12 = ((T658){ { ({ l8 = ((T9){ (void*)"gala: no component", 18 });
+((T10){ ((void*)&(l8)), ((uint64_t)0ULL) }); }), ({ l9 = l2;
+((T10){ ((void*)&(l9)), ((uint64_t)0ULL) }); }), ({ l10 = ((T9){ (void*)"in", 2 });
+((T10){ ((void*)&(l10)), ((uint64_t)0ULL) }); }), ({ l11 = l1;
+((T10){ ((void*)&(l11)), ((uint64_t)0ULL) }); }) } });
+((T9){ ((void*)&(l12)), ((uint64_t)4ULL) }); })));
+        return ((bool)0);
+    }
+    l13 = _G20string_builder_posix7sb_make(l0);
+    (void)(_G9templates16render_component(((void*)&(l5)), ((void*)&(l13)), l7, l3, ((uint64_t)0ULL)));
+    (*(T9*)(l4)) = _G20string_builder_posix9sb_string(((void*)&(l13)));
+    return ((bool)1);
 }
 
-T510 _G4main11pink_button(T245 l0, T9 l1, T510 l2) {
-    T640 l3; // $va
-    T641 l4; // $va
+T469 _G9templates13res_component(void* l0, T9 l1, T9 l2, T9 l3) {
+    T9 l4; // args
+    T9 l5; // out
+    l4 = _G9templates15anys_to_strings(((*(T468*)(l0))).f5, l3);
+    l5 = ((T9){ (void*)"", 0 });
+    if (((bool)(!(_G9templates21render_component_file(((*(T468*)(l0))).f5, l1, l2, l4, ((void*)&(l5))))))) {
+        return _G4http8res_text(((T9){ (void*)"component not found", 19 }), ((uint64_t)404ULL));
+    }
+    return _G4http8res_html(l5, ((uint64_t)200ULL));
+}
+
+T9 _G4main14slice_from_ptr(void* l0, uint64_t l1) {
+    return ({ T583 bc111_s = ((T583){ l0, l1 }); T9 bc111_d; __builtin_memcpy(&bc111_d, &bc111_s, sizeof(bc111_d)); bc111_d; });
+}
+
+T514 _G4main11pink_button(T245 l0, T9 l1, T514 l2) {
+    T659 l3; // $va
+    T660 l4; // $va
     T9 l5; // $box
     T9 l6; // $box
-    T642 l7; // $va
-    T643 l8; // $va
-    T644 l9; // $va
-    return _G9gala_html9with_attr(l0, _G9gala_html6button(l0, l2, ({ l4 = ((T641){ { _G9gala_html4span(l0, ({ l3 = ((T640){ { _G9gala_html4text(l0, l1) } });
+    T661 l7; // $va
+    T662 l8; // $va
+    T663 l9; // $va
+    return _G9gala_html9with_attr(l0, _G9gala_html6button(l0, l2, ({ l4 = ((T660){ { _G9gala_html4span(l0, ({ l3 = ((T659){ { _G9gala_html4text(l0, l1) } });
 ((T9){ ((void*)&(l3)), ((uint64_t)1ULL) }); })) } });
-((T9){ ((void*)&(l4)), ((uint64_t)1ULL) }); })), ({ l9 = ((T644){ { _G9gala_html5class(l0, ({ l8 = ((T643){ { _G9mem_posix6aprint(l0, ({ l7 = ((T642){ { ({ l5 = ((T9){ (void*)"border-{}", 9 });
+((T9){ ((void*)&(l4)), ((uint64_t)1ULL) }); })), ({ l9 = ((T663){ { _G9gala_html5class(l0, ({ l8 = ((T662){ { _G9mem_posix6aprint(l0, ({ l7 = ((T661){ { ({ l5 = ((T9){ (void*)"border-{}", 9 });
 ((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }), ({ l6 = ((T9){ (void*)"pink-300", 8 });
 ((T10){ ((void*)&(l6)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l7)), ((uint64_t)2ULL) }); })), ((T9){ (void*)"px-4", 4 }), ((T9){ (void*)"py-1", 4 }), ((T9){ (void*)"border", 6 }), ((T9){ (void*)"rounded-xl", 10 }), ((T9){ (void*)"min-h-8", 7 }), ((T9){ (void*)"min-w-24", 8 }), ((T9){ (void*)"flex", 4 }), ((T9){ (void*)"items-center", 12 }), ((T9){ (void*)"justify-center", 14 }) } });
@@ -7283,39 +7403,39 @@ T510 _G4main11pink_button(T245 l0, T9 l1, T510 l2) {
 ((T9){ ((void*)&(l9)), ((uint64_t)1ULL) }); }));
 }
 
-T466 _G4main11handle_home(void* l0) {
+T469 _G4main11handle_home(void* l0) {
     T245 l1; // a
-    T645 l2; // $va
-    T646 l3; // $va
-    T647 l4; // $va
-    T648 l5; // $va
-    T649 l6; // $va
-    T650 l7; // $va
-    T651 l8; // $va
-    T510 l9; // body_container
-    T652 l10; // $va
-    T510 l11; // head
-    T653 l12; // $va
-    T654 l13; // $va
-    T655 l14; // $va
-    T656 l15; // $va
-    T510 l16; // body
-    T510 l17; // page
-    T444 l18; // b
-    l1 = ((*(T465*)(l0))).f5;
-    l9 = _G9gala_html9with_attr(l1, _G9gala_html3div(l1, ({ l6 = ((T649){ { _G9gala_html9with_attr(l1, _G9gala_html2h1(l1, ({ l2 = ((T645){ { _G9gala_html4text(l1, ((T9){ (void*)"Hello", 5 })) } });
-((T9){ ((void*)&(l2)), ((uint64_t)1ULL) }); })), ({ l4 = ((T647){ { _G9gala_html5class(l1, ({ l3 = ((T646){ { ((T9){ (void*)"text-4xl", 8 }) } });
+    T664 l2; // $va
+    T665 l3; // $va
+    T666 l4; // $va
+    T667 l5; // $va
+    T668 l6; // $va
+    T669 l7; // $va
+    T670 l8; // $va
+    T514 l9; // body_container
+    T671 l10; // $va
+    T514 l11; // head
+    T672 l12; // $va
+    T673 l13; // $va
+    T674 l14; // $va
+    T675 l15; // $va
+    T514 l16; // body
+    T514 l17; // page
+    T447 l18; // b
+    l1 = ((*(T468*)(l0))).f5;
+    l9 = _G9gala_html9with_attr(l1, _G9gala_html3div(l1, ({ l6 = ((T668){ { _G9gala_html9with_attr(l1, _G9gala_html2h1(l1, ({ l2 = ((T664){ { _G9gala_html4text(l1, ((T9){ (void*)"Hello", 5 })) } });
+((T9){ ((void*)&(l2)), ((uint64_t)1ULL) }); })), ({ l4 = ((T666){ { _G9gala_html5class(l1, ({ l3 = ((T665){ { ((T9){ (void*)"text-4xl", 8 }) } });
 ((T9){ ((void*)&(l3)), ((uint64_t)1ULL) }); })) } });
-((T9){ ((void*)&(l4)), ((uint64_t)1ULL) }); })), _G9gala_html4para(l1, ({ l5 = ((T648){ { _G9gala_html4text(l1, ((T9){ (void*)"Josh", 4 })) } });
+((T9){ ((void*)&(l4)), ((uint64_t)1ULL) }); })), _G9gala_html4para(l1, ({ l5 = ((T667){ { _G9gala_html4text(l1, ((T9){ (void*)"Josh", 4 })) } });
 ((T9){ ((void*)&(l5)), ((uint64_t)1ULL) }); })), _G4main11pink_button(l1, ((T9){ (void*)"Hello, World!", 13 }), _G9gala_html6action(l1, ((T9){ (void*)"console.log('hello')", 20 }))) } });
-((T9){ ((void*)&(l6)), ((uint64_t)3ULL) }); })), ({ l8 = ((T651){ { _G9gala_html5class(l1, ({ l7 = ((T650){ { ((T9){ (void*)"bg-black", 8 }), ((T9){ (void*)"m-0", 3 }), ((T9){ (void*)"p-2", 3 }) } });
+((T9){ ((void*)&(l6)), ((uint64_t)3ULL) }); })), ({ l8 = ((T670){ { _G9gala_html5class(l1, ({ l7 = ((T669){ { ((T9){ (void*)"bg-black", 8 }), ((T9){ (void*)"m-0", 3 }), ((T9){ (void*)"p-2", 3 }) } });
 ((T9){ ((void*)&(l7)), ((uint64_t)3ULL) }); })) } });
 ((T9){ ((void*)&(l8)), ((uint64_t)1ULL) }); }));
-    l11 = _G9gala_html8tag_head(l1, ({ l10 = ((T652){ { _G9gala_html9tag_title(l1, ((T9){ (void*)"hello from gala!", 16 })), _G9gala_html10tag_script(l1, ((T9){ (void*)"https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4", 51 })) } });
+    l11 = _G9gala_html8tag_head(l1, ({ l10 = ((T671){ { _G9gala_html9tag_title(l1, ((T9){ (void*)"hello from gala!", 16 })), _G9gala_html10tag_script(l1, ((T9){ (void*)"https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4", 51 })) } });
 ((T9){ ((void*)&(l10)), ((uint64_t)2ULL) }); }));
-    l16 = _G9gala_html9with_attr(l1, _G9gala_html8tag_body(l1, ({ l12 = ((T653){ { l9 } });
-((T9){ ((void*)&(l12)), ((uint64_t)1ULL) }); })), ({ l15 = ((T656){ { _G9gala_html5class(l1, ({ l13 = ((T654){ { ((T9){ (void*)"bg-black", 8 }), ((T9){ (void*)"text-white", 10 }) } });
-((T9){ ((void*)&(l13)), ((uint64_t)2ULL) }); })), _G9gala_html5style(l1, ({ l14 = ((T655){ { ((T9){ (void*)"font-family", 11 }), ((T9){ (void*)"\"Cascadia Code\", monospace", 26 }) } });
+    l16 = _G9gala_html9with_attr(l1, _G9gala_html8tag_body(l1, ({ l12 = ((T672){ { l9 } });
+((T9){ ((void*)&(l12)), ((uint64_t)1ULL) }); })), ({ l15 = ((T675){ { _G9gala_html5class(l1, ({ l13 = ((T673){ { ((T9){ (void*)"bg-black", 8 }), ((T9){ (void*)"text-white", 10 }) } });
+((T9){ ((void*)&(l13)), ((uint64_t)2ULL) }); })), _G9gala_html5style(l1, ({ l14 = ((T674){ { ((T9){ (void*)"font-family", 11 }), ((T9){ (void*)"\"Cascadia Code\", monospace", 26 }) } });
 ((T9){ ((void*)&(l14)), ((uint64_t)2ULL) }); })) } });
 ((T9){ ((void*)&(l15)), ((uint64_t)2ULL) }); }));
     l17 = _G9gala_html9html_page(l1, l11, l16);
@@ -7324,104 +7444,303 @@ T466 _G4main11handle_home(void* l0) {
     return _G4http8res_html(_G20string_builder_posix9sb_string(((void*)&(l18))), ((uint64_t)200ULL));
 }
 
-T466 _G4main12handle_image(void* l0) {
+T469 _G4main12handle_image(void* l0) {
     return _G4http8res_file(l0, ((T9){ (void*)"./apple.png", 11 }), ((T9){ (void*)"", 0 }));
 }
 
-T466 _G4main11handle_html(void* l0) {
-    return _G4http8res_file(l0, ((T9){ (void*)"./index.html", 12 }), ((T9){ (void*)"", 0 }));
+T469 _G4main11handle_html(void* l0) {
+    T9 l1; // $box
+    T676 l2; // $va
+    return _G9templates12res_template(l0, ((T9){ (void*)"./index.html", 12 }), ({ l2 = ((T676){ { ({ l1 = ((T9){ (void*)"Papge!", 6 });
+((T10){ ((void*)&(l1)), ((uint64_t)0ULL) }); }) } });
+((T9){ ((void*)&(l2)), ((uint64_t)1ULL) }); }));
 }
 
-T466 _G4main15handle_endpoint(void* l0) {
+T469 _G4main15handle_endpoint(void* l0) {
     return _G4http8res_file(l0, ((T9){ (void*)"./comp_1.html", 13 }), ((T9){ (void*)"", 0 }));
 }
 
-T466 _G4main11handle_hits(void* l0) {
+T469 _G4main11handle_hits(void* l0) {
     void* l1; // st
     T9 l2; // $box
     uint64_t l3; // $box
-    T657 l4; // $va
-    l1 = ({ void* bc111_s = ((*(T465*)(l0))).f6; void* bc111_d; __builtin_memcpy(&bc111_d, &bc111_s, sizeof(bc111_d)); bc111_d; });
-    ((*(T580*)(l1))).f0 = ((uint64_t)((((*(T580*)(l1))).f0) + (((uint64_t)1ULL))));
-    return _G4http8res_text(_G9mem_posix6aprint(((*(T465*)(l0))).f5, ({ l4 = ((T657){ { ({ l2 = ((T9){ (void*)"hits: {}", 8 });
-((T10){ ((void*)&(l2)), ((uint64_t)0ULL) }); }), ({ l3 = ((*(T580*)(l1))).f0;
+    T677 l4; // $va
+    l1 = ({ void* bc112_s = ((*(T468*)(l0))).f6; void* bc112_d; __builtin_memcpy(&bc112_d, &bc112_s, sizeof(bc112_d)); bc112_d; });
+    ((*(T586*)(l1))).f0 = ((uint64_t)((((*(T586*)(l1))).f0) + (((uint64_t)1ULL))));
+    return _G4http8res_text(_G9mem_posix6aprint(((*(T468*)(l0))).f5, ({ l4 = ((T677){ { ({ l2 = ((T9){ (void*)"hits: {}", 8 });
+((T10){ ((void*)&(l2)), ((uint64_t)0ULL) }); }), ({ l3 = ((*(T586*)(l1))).f0;
 ((T10){ ((void*)&(l3)), ((uint64_t)2ULL) }); }) } });
 ((T9){ ((void*)&(l4)), ((uint64_t)2ULL) }); })), ((uint64_t)200ULL));
 }
 
-T466 _G4main11handle_echo(void* l0) {
+T469 _G4main11handle_echo(void* l0) {
     T9 l1; // name
     T9 l2; // $box
     T9 l3; // $box
-    T658 l4; // $va
-    T340 l5; // json
+    T678 l4; // $va
+    T338 l5; // json
     T9 l6; // $box
     double l7; // $box
-    T659 l8; // $va
+    T679 l8; // $va
     l1 = ((T9){ (void*)"", 0 });
     if (_G4http9req_query(l0, ((T9){ (void*)"name", 4 }), ((void*)&(l1)))) {
-        (void)(_G4core7println(({ l4 = ((T658){ { ({ l2 = ((T9){ (void*)"name:", 5 });
+        (void)(_G4core7println(({ l4 = ((T678){ { ({ l2 = ((T9){ (void*)"name:", 5 });
 ((T10){ ((void*)&(l2)), ((uint64_t)0ULL) }); }), ({ l3 = l1;
 ((T10){ ((void*)&(l3)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l4)), ((uint64_t)2ULL) }); })));
     }
-    l5 = ((T340){ ((uint32_t)0ULL), ((T9){ (void*)"", 0 }), ((double)0), ((void*)0ULL) });
+    l5 = ((T338){ ((uint32_t)0ULL), ((T9){ (void*)"", 0 }), ((double)0), ((void*)0ULL) });
     if (((bool)(!(_G4http8req_json(l0, ((void*)&(l5))))))) {
         return _G4http8res_text(((T9){ (void*)"Invalid JSON", 12 }), ((uint64_t)400ULL));
     }
     if (((bool)(!(_G9map_posix9map_get_mI3Map6string10PJsonValueE((*(T336*)((l5).f3)), ((T9){ (void*)"value", 5 }), ((void*)&(l5))))))) {
         return _G4http8res_text(((T9){ (void*)"Missing value", 13 }), ((uint64_t)400ULL));
     }
-    (void)(_G4core7println(({ l8 = ((T659){ { ({ l6 = ((T9){ (void*)"Value:", 6 });
+    (void)(_G4core7println(({ l8 = ((T679){ { ({ l6 = ((T9){ (void*)"Value:", 6 });
 ((T10){ ((void*)&(l6)), ((uint64_t)0ULL) }); }), ({ l7 = (l5).f2;
 ((T10){ ((void*)&(l7)), ((uint64_t)5ULL) }); }) } });
 ((T9){ ((void*)&(l8)), ((uint64_t)2ULL) }); })));
     return _G4http8res_text(((T9){ (void*)"ok", 2 }), ((uint64_t)200ULL));
 }
 
-T466 _G4main13handle_static(void* l0) {
+T469 _G4main13handle_static(void* l0) {
     return _G4http10res_static(l0, ((T9){ (void*)"./static", 8 }), ((T9){ (void*)"/static/", 8 }));
 }
 
-T466 _G4main11handle_quit(void* l0) {
+T469 _G4main11handle_quit(void* l0) {
     T9 l1; // $box
-    T660 l2; // $va
+    T680 l2; // $va
     _G4http7running = ((bool)0);
-    (void)(_G4core7println(({ l2 = ((T660){ { ({ l1 = ((T9){ (void*)"shutting down.", 14 });
+    (void)(_G4core7println(({ l2 = ((T680){ { ({ l1 = ((T9){ (void*)"shutting down.", 14 });
 ((T10){ ((void*)&(l1)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l2)), ((uint64_t)1ULL) }); })));
     return _G4http8res_text(((T9){ (void*)"Shutting down", 13 }), ((uint64_t)200ULL));
 }
 
-T466 _G4main12handle_index(void* l0) {
+T469 _G4main12handle_index(void* l0) {
     T9 l1; // $box
-    T661 l2; // $va
-    return _G9templates12res_template(l0, ((T9){ (void*)"index.html", 10 }), ({ l2 = ((T661){ { ({ l1 = ((T9){ (void*)"Worl, Hello!", 12 });
+    T681 l2; // $va
+    return _G9templates12res_template(l0, ((T9){ (void*)"index.html", 10 }), ({ l2 = ((T681){ { ({ l1 = ((T9){ (void*)"Worl, Hello!", 12 });
+((T10){ ((void*)&(l1)), ((uint64_t)0ULL) }); }) } });
+((T9){ ((void*)&(l2)), ((uint64_t)1ULL) }); }));
+}
+
+T469 _G4main13handle_button(void* l0) {
+    void* l1; // st
+    T9 l2; // $box
+    uint64_t l3; // $box
+    T682 l4; // $va
+    T9 l5; // $box
+    T683 l6; // $va
+    l1 = ({ void* bc113_s = ((*(T468*)(l0))).f6; void* bc113_d; __builtin_memcpy(&bc113_d, &bc113_s, sizeof(bc113_d)); bc113_d; });
+    ((*(T586*)(l1))).f0 = ((uint64_t)((((*(T586*)(l1))).f0) + (((uint64_t)1ULL))));
+    return _G9templates13res_component(l0, ((T9){ (void*)"components/ui.html", 18 }), ((T9){ (void*)"pink_button", 11 }), ({ l6 = ((T683){ { ({ l5 = _G9mem_posix6aprint(((*(T468*)(l0))).f5, ({ l4 = ((T682){ { ({ l2 = ((T9){ (void*)"hits: {}", 8 });
+((T10){ ((void*)&(l2)), ((uint64_t)0ULL) }); }), ({ l3 = ((*(T586*)(l1))).f0;
+((T10){ ((void*)&(l3)), ((uint64_t)2ULL) }); }) } });
+((T9){ ((void*)&(l4)), ((uint64_t)2ULL) }); }));
+((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }) } });
+((T9){ ((void*)&(l6)), ((uint64_t)1ULL) }); }));
+}
+
+T469 _G4main11handle_ball(void* l0) {
+    void* l1; // st
+    uint64_t l2; // n
+    T9 l3; // answer
+    T9 l4; // $box
+    T684 l5; // $va
+    l1 = ({ void* bc114_s = ((*(T468*)(l0))).f6; void* bc114_d; __builtin_memcpy(&bc114_d, &bc114_s, sizeof(bc114_d)); bc114_d; });
+    ((*(T586*)(l1))).f0 = ((uint64_t)((((*(T586*)(l1))).f0) + (((uint64_t)1ULL))));
+    l2 = ((uint64_t)((int64_t)(((*(T586*)(l1))).f0) % (int64_t)(((uint64_t)5ULL))));
+    l3 = ((T9){ (void*)"Yes", 3 });
+    if (((bool)((l2) == (((uint64_t)1ULL))))) {
+        l3 = ((T9){ (void*)"Ask again later", 15 });
+    }
+    if (((bool)((l2) == (((uint64_t)2ULL))))) {
+        l3 = ((T9){ (void*)"Definitely not", 14 });
+    }
+    if (((bool)((l2) == (((uint64_t)3ULL))))) {
+        l3 = ((T9){ (void*)"Signs point to yes", 18 });
+    }
+    if (((bool)((l2) == (((uint64_t)4ULL))))) {
+        l3 = ((T9){ (void*)"Cannot predict now", 18 });
+    }
+    return _G9templates13res_component(l0, ((T9){ (void*)"components/ui.html", 18 }), ((T9){ (void*)"ball_button", 11 }), ({ l5 = ((T684){ { ({ l4 = l3;
+((T10){ ((void*)&(l4)), ((uint64_t)0ULL) }); }) } });
+((T9){ ((void*)&(l5)), ((uint64_t)1ULL) }); }));
+}
+
+T9 _G4main9todo_text(uint64_t l0) {
+    uint64_t l1; // base
+    uint64_t l2; // $lo
+    uint64_t l3; // $hi
+    l1 = ((uint64_t)((l0) * (((uint64_t)200ULL))));
+    l2 = l1;
+    l3 = ((uint64_t)((l1) + ((_G4main8todo_len).v[l0])));
+    return ({ T9 bc115_s = ((T9){ ((void*)((uint8_t*)(((void*)&(_G4main8todo_buf))) + (int64_t)(int64_t)(l2) * (int64_t)sizeof(uint8_t))), ((uint64_t)((l3) - (l2))) }); T9 bc115_d; __builtin_memcpy(&bc115_d, &bc115_s, sizeof(bc115_d)); bc115_d; });
+}
+
+T469 _G4main12render_todos(void* l0) {
+    T245 l1; // a
+    T447 l2; // b
+    uint64_t l3; // i
+    T9 l4; // _style
+    T9 l5; // $box
+    uint64_t l6; // $box
+    T9 l7; // $box
+    T9 l8; // $box
+    uint64_t l9; // $box
+    T685 l10; // $va
+    T9 l11; // row
+    l1 = ((*(T468*)(l0))).f5;
+    l2 = _G20string_builder_posix7sb_make(l1);
+    l3 = ((uint64_t)0ULL);
+    for (;;) {
+        if (!(((bool)((int64_t)(l3) < (int64_t)(_G4main10todo_count))))) break;
+        l4 = ((T9){ (void*)"", 0 });
+        if ((_G4main9todo_done).v[l3]) {
+            l4 = ((T9){ (void*)"line-through opacity-50", 23 });
+        }
+        l11 = _G9mem_posix6aprint(l1, ({ l10 = ((T685){ { ({ l5 = ((T9){ (void*)"<div class=\"flex gap-2 items-center py-1\"><span hx-get=\"/todo/toggle\?id={}\" hx-target=\"#todos\" class=\"cursor-pointer {}\">{}</span><span hx-get=\"/todo/del\?id={}\" hx-target=\"#todos\" class=\"cursor-pointer text-pink-300\">x</span></div>", 231 });
+((T10){ ((void*)&(l5)), ((uint64_t)0ULL) }); }), ({ l6 = l3;
+((T10){ ((void*)&(l6)), ((uint64_t)2ULL) }); }), ({ l7 = l4;
+((T10){ ((void*)&(l7)), ((uint64_t)0ULL) }); }), ({ l8 = _G4main9todo_text(l3);
+((T10){ ((void*)&(l8)), ((uint64_t)0ULL) }); }), ({ l9 = l3;
+((T10){ ((void*)&(l9)), ((uint64_t)2ULL) }); }) } });
+((T9){ ((void*)&(l10)), ((uint64_t)5ULL) }); }));
+        (void)(_G20string_builder_posix9sb_append(((void*)&(l2)), l11));
+        l3 = ((uint64_t)((l3) + (((uint64_t)1ULL))));
+        L0_cont: ;
+    }
+    L0_brk: ;
+    return _G4http8res_html(_G20string_builder_posix9sb_string(((void*)&(l2))), ((uint64_t)200ULL));
+}
+
+T469 _G4main15handle_todo_add(void* l0) {
+    T9 l1; // _text
+    uint64_t l2; // base
+    uint64_t l3; // n
+    uint64_t l4; // i
+    l1 = ((T9){ (void*)"", 0 });
+    if (((bool)((((bool)((((bool)((_G4http9req_query(l0, ((T9){ (void*)"text", 4 }), ((void*)&(l1)))) && (((bool)((int64_t)((l1).f1) > (int64_t)(((uint64_t)0ULL)))))))) && (((bool)((int64_t)((l1).f1) <= (int64_t)(((uint64_t)200ULL)))))))) && (((bool)((int64_t)(_G4main10todo_count) < (int64_t)(((uint64_t)64ULL)))))))) {
+        l2 = ((uint64_t)((_G4main10todo_count) * (((uint64_t)200ULL))));
+        l3 = (l1).f1;
+        l4 = ((uint64_t)0ULL);
+        for (;;) {
+            if (!(((bool)((int64_t)(l4) < (int64_t)(l3))))) break;
+            (_G4main8todo_buf).v[((uint64_t)((l2) + (l4)))] = (*(uint8_t*)(((void*)((uint8_t*)((l1).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(uint8_t)))));
+            l4 = ((uint64_t)((l4) + (((uint64_t)1ULL))));
+            L0_cont: ;
+        }
+        L0_brk: ;
+        (_G4main8todo_len).v[_G4main10todo_count] = l3;
+        (_G4main9todo_done).v[_G4main10todo_count] = ((bool)0);
+        _G4main10todo_count = ((uint64_t)((_G4main10todo_count) + (((uint64_t)1ULL))));
+    }
+    return _G4main12render_todos(l0);
+}
+
+T469 _G4main18handle_todo_toggle(void* l0) {
+    T9 l1; // s
+    uint64_t l2; // id
+    l1 = ((T9){ (void*)"", 0 });
+    l2 = ((uint64_t)0ULL);
+    if (((bool)((((bool)((((bool)((_G4http9req_query(l0, ((T9){ (void*)"id", 2 }), ((void*)&(l1)))) && (_G4main9parse_i64(l1, ((void*)&(l2))))))) && (((bool)((int64_t)(l2) >= (int64_t)(((uint64_t)0ULL)))))))) && (((bool)((int64_t)(l2) < (int64_t)(_G4main10todo_count))))))) {
+        (_G4main9todo_done).v[l2] = ((bool)(!((_G4main9todo_done).v[l2])));
+    }
+    return _G4main12render_todos(l0);
+}
+
+T469 _G4main15handle_todo_del(void* l0) {
+    T9 l1; // s
+    uint64_t l2; // id
+    uint64_t l3; // j
+    uint64_t l4; // n
+    uint64_t l5; // k
+    l1 = ((T9){ (void*)"", 0 });
+    l2 = ((uint64_t)0ULL);
+    if (((bool)((((bool)((((bool)((_G4http9req_query(l0, ((T9){ (void*)"id", 2 }), ((void*)&(l1)))) && (_G4main9parse_i64(l1, ((void*)&(l2))))))) && (((bool)((int64_t)(l2) >= (int64_t)(((uint64_t)0ULL)))))))) && (((bool)((int64_t)(l2) < (int64_t)(_G4main10todo_count))))))) {
+        l3 = l2;
+        for (;;) {
+            if (!(((bool)((int64_t)(l3) < (int64_t)(((uint64_t)((_G4main10todo_count) - (((uint64_t)1ULL))))))))) break;
+            l4 = (_G4main8todo_len).v[((uint64_t)((l3) + (((uint64_t)1ULL))))];
+            l5 = ((uint64_t)0ULL);
+            for (;;) {
+                if (!(((bool)((int64_t)(l5) < (int64_t)(l4))))) break;
+                (_G4main8todo_buf).v[((uint64_t)((((uint64_t)((l3) * (((uint64_t)200ULL))))) + (l5)))] = (_G4main8todo_buf).v[((uint64_t)((((uint64_t)((((uint64_t)((l3) + (((uint64_t)1ULL))))) * (((uint64_t)200ULL))))) + (l5)))];
+                l5 = ((uint64_t)((l5) + (((uint64_t)1ULL))));
+                L1_cont: ;
+            }
+            L1_brk: ;
+            (_G4main8todo_len).v[l3] = l4;
+            (_G4main9todo_done).v[l3] = (_G4main9todo_done).v[((uint64_t)((l3) + (((uint64_t)1ULL))))];
+            l3 = ((uint64_t)((l3) + (((uint64_t)1ULL))));
+            L0_cont: ;
+        }
+        L0_brk: ;
+        _G4main10todo_count = ((uint64_t)((_G4main10todo_count) - (((uint64_t)1ULL))));
+    }
+    return _G4main12render_todos(l0);
+}
+
+T469 _G4main16handle_todo_page(void* l0) {
+    T9 l1; // $box
+    T686 l2; // $va
+    return _G9templates12res_template(l0, ((T9){ (void*)"todo.html", 9 }), ({ l2 = ((T686){ { ({ l1 = ((T9){ (void*)"Todos", 5 });
 ((T10){ ((void*)&(l1)), ((uint64_t)0ULL) }); }) } });
 ((T9){ ((void*)&(l2)), ((uint64_t)1ULL) }); }));
 }
 
 uint32_t gala_main(void) {
-    T662 l0; // $va
-    T580 l1; // state
-    T468 l2; // s
-    uint32_t l3; // c
-    (void)(_G9templates21template_cache_enable(({ l0 = ((T662){ { ((T9){ (void*)"components/ui.html", 18 }) } });
-((T9){ ((void*)&(l0)), ((uint64_t)1ULL) }); })));
-    l1 = ((T580){ ((uint64_t)0ULL) });
-    l2 = _G4http16http_server_make(((uint16_t)8000ULL), ((void*)&(l1)));
-    (void)(_G4http8http_get(((void*)&(l2)), ((T9){ (void*)"/", 1 }), ((void*)_G4main11handle_home)));
-    (void)(_G4http8http_get(((void*)&(l2)), ((T9){ (void*)"/i", 2 }), ((void*)_G4main12handle_image)));
-    (void)(_G4http8http_get(((void*)&(l2)), ((T9){ (void*)"/page", 5 }), ((void*)_G4main11handle_html)));
-    (void)(_G4http8http_get(((void*)&(l2)), ((T9){ (void*)"/index", 6 }), ((void*)_G4main12handle_index)));
-    (void)(_G4http8http_get(((void*)&(l2)), ((T9){ (void*)"/endpoint", 9 }), ((void*)_G4main15handle_endpoint)));
-    (void)(_G4http8http_get(((void*)&(l2)), ((T9){ (void*)"/hits", 5 }), ((void*)_G4main11handle_hits)));
-    (void)(_G4http9http_post(((void*)&(l2)), ((T9){ (void*)"/echo", 5 }), ((void*)_G4main11handle_echo)));
-    (void)(_G4http8http_get(((void*)&(l2)), ((T9){ (void*)"/quit", 5 }), ((void*)_G4main11handle_quit)));
-    (void)(_G4http17http_route_prefix(((void*)&(l2)), ((T9){ (void*)"GET", 3 }), ((T9){ (void*)"/static/", 8 }), ((void*)_G4main13handle_static)));
-    l3 = _G4http10serve_http(((void*)&(l2)));
-    (void)(_G4http16http_server_free(((void*)&(l2))));
-    return l3;
+    T586 l0; // state
+    T471 l1; // s
+    uint32_t l2; // c
+    l0 = ((T586){ ((uint64_t)0ULL) });
+    l1 = _G4http16http_server_make(((uint16_t)8000ULL), ((void*)&(l0)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/", 1 }), ((void*)_G4main11handle_html)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/i", 2 }), ((void*)_G4main12handle_image)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/page", 5 }), ((void*)_G4main11handle_html)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/index", 6 }), ((void*)_G4main12handle_index)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/endpoint", 9 }), ((void*)_G4main15handle_endpoint)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/button", 7 }), ((void*)_G4main13handle_button)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/hits", 5 }), ((void*)_G4main11handle_hits)));
+    (void)(_G4http9http_post(((void*)&(l1)), ((T9){ (void*)"/echo", 5 }), ((void*)_G4main11handle_echo)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/quit", 5 }), ((void*)_G4main11handle_quit)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/ball", 5 }), ((void*)_G4main11handle_ball)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/todo", 5 }), ((void*)_G4main16handle_todo_page)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/todo/list", 10 }), ((void*)_G4main12render_todos)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/todo/add", 9 }), ((void*)_G4main15handle_todo_add)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/todo/toggle", 12 }), ((void*)_G4main18handle_todo_toggle)));
+    (void)(_G4http8http_get(((void*)&(l1)), ((T9){ (void*)"/todo/del", 9 }), ((void*)_G4main15handle_todo_del)));
+    (void)(_G4http17http_route_prefix(((void*)&(l1)), ((T9){ (void*)"GET", 3 }), ((T9){ (void*)"/static/", 8 }), ((void*)_G4main13handle_static)));
+    l2 = _G4http10serve_http(((void*)&(l1)));
+    (void)(_G4http16http_server_free(((void*)&(l1))));
+    return l2;
+}
+
+bool _G4main9parse_i64(T9 l0, void* l1) {
+    uint64_t l2; // n
+    uint64_t l3; // v
+    uint64_t l4; // i
+    uint64_t l5; // c
+    l2 = (l0).f1;
+    if (((bool)((((bool)((l2) == (((uint64_t)0ULL))))) || (((bool)((int64_t)(l2) > (int64_t)(((uint64_t)18ULL)))))))) {
+        return ((bool)0);
+    }
+    l3 = ((uint64_t)0ULL);
+    l4 = ((uint64_t)0ULL);
+    for (;;) {
+        if (!(((bool)((int64_t)(l4) < (int64_t)(l2))))) break;
+        l5 = ((uint64_t)((*(uint8_t*)(((void*)((uint8_t*)((l0).f0) + (int64_t)(int64_t)(l4) * (int64_t)sizeof(uint8_t)))))));
+        if (((bool)((((bool)((int64_t)(l5) < (int64_t)(((uint64_t)48ULL))))) || (((bool)((int64_t)(l5) > (int64_t)(((uint64_t)57ULL)))))))) {
+            return ((bool)0);
+        }
+        l3 = ((uint64_t)((((uint64_t)((l3) * (((uint64_t)10ULL))))) + (((uint64_t)((l5) - (((uint64_t)48ULL)))))));
+        l4 = ((uint64_t)((l4) + (((uint64_t)1ULL))));
+        L0_cont: ;
+    }
+    L0_brk: ;
+    (*(uint64_t*)(l1)) = l3;
+    return ((bool)1);
 }
 
 void gala_init_globals(void) {

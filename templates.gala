@@ -813,3 +813,36 @@ fn res_template(r: ^Request, path: string, data: ..any): Response {
     }
     return res_html(page);
 }
+// Renders a single component from a file into a new string owned by `a`.
+// The file's @imports are followed, so the component can call others.
+// False if the file can't be loaded or has no component called `name`.
+fn render_component_file(a: Allocator, path: string, name: string, args: []string, out: ^string): bool {
+    e := env_make(a);
+    env_mark_loaded(&e, path);
+    ignored := "";
+    if !load_into(&e, path, &ignored) {
+        return false;
+    }
+
+    def := empty_def(a);
+    if !env_find(&e, name, &def) {
+        println("gala: no component", name, "in", path);
+        return false;
+    }
+
+    sb := sb_make(a);
+    render_component(&e, &sb, def, args, 0);
+    out^ = sb_string(&sb);
+    return true;
+}
+
+// For handlers (htmx fragments, etc.):
+//     return res_component(r, "components/ui.html", "pink_button", "Go");
+fn res_component(r: ^Request, path: string, name: string, data: ..any): Response {
+    args := anys_to_strings(r^.a, data);
+    out := "";
+    if !render_component_file(r^.a, path, name, args, &out) {
+        return res_text("component not found", 404);
+    }
+    return res_html(out);
+}

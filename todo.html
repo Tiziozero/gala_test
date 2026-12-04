@@ -1,0 +1,17 @@
+@(title)
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>{{title}}</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.8"></script>
+  </head>
+  <body class="bg-black text-white p-4" style="font-family: 'Cascadia Code', monospace">
+    <h1 class="text-3xl mb-4">Todos</h1>
+    <form hx-get="/todo/add" hx-target="#todos" hx-on::after-request="this.reset()" class="flex gap-2 mb-4">
+      <input name="text" placeholder="What needs doing?" class="bg-transparent border border-pink-300 rounded-xl px-3 py-1">
+      <button class="border border-pink-300 rounded-xl px-4 py-1">Add</button>
+    </form>
+    <div id="todos" hx-get="/todo/list" hx-trigger="load"></div>
+  </body>
+</html>

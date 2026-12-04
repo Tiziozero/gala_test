@@ -15,6 +15,7 @@ body {
   <body class="bg-black text-white p-2">
     <p hx-get="/endpoint" hx-target="#d1" hx-swap="innerHTML">Hello, World!</p>
     <div id="d1"></div>
-    @card("Hi", @pink_button("Go"))
+    @card("Hi", @pink_button("Go"), "/page")
+    @ball_button("Ask the 8-ball")
   </body>
 </html>

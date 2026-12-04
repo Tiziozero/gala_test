@@ -1,5 +1,7 @@
-@def card(title, body)
-<div class="p-2 border rounded-2xl rounded"><h2>{{title}}</h2>{{{body}}}</div>
+@def card(title, body, ref)
+<a href={{ref}} class="w-min h-min"><div class="p-2 border rounded-2xl rounded"><h2>{{title}}</h2>{{{body}}}</div></a>
 
 @def pink_button(label, ..cls)
-<button class="border-pink-300 border rounded-xl px-4 py-1 {{cls}}">{{label}}</button>
+<button hx-get="/button" hx-swap="outerHTML" class="border-pink-300 border rounded-xl px-4 py-1 {{cls}}">{{label}}</button>
+@def ball_button(label)
+<button hx-get="/ball" hx-swap="outerHTML" class="border-pink-300 border rounded-xl px-4 py-1">{{label}}</button>
