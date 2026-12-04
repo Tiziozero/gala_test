@@ -98,8 +98,16 @@ fn handle_home(r: ^Request): Response {
 fn handle_image(r: ^Request): Response {
     return res_file(r, "./apple.png");
 }
+
+// Renders the pink_button component to a string, then hands that string to
+// the page. Values passed in as `any` are escaped by {{x}}, so index.html
+// should use {{{v}}} (or whatever name its @(...) line gives it) for this one.
 fn handle_html(r: ^Request): Response {
-    return res_template(r, "./index.html", "Papge!");
+    v := "";
+    if !render_component_file(r^.a, "components/ui.html", "pink_button", &v, "Hello, World!") {
+        return res_text("component not found", 404);
+    }
+    return res_template(r, "./index.html", "Home!", v);
 }
 fn handle_endpoint(r: ^Request): Response {
     return res_file(r, "./comp_1.html");
@@ -246,7 +254,6 @@ fn main(): i32 {
     state := AppState{ hits = 0 };
     s := http_server_make(8000, cast(rawptr)(&state));
 
-    // http_get(&s, "/", handle_home);
     http_get(&s, "/", handle_html);
     http_get(&s, "/i", handle_image);
     http_get(&s, "/page", handle_html);
@@ -286,3 +293,4 @@ fn parse_i64(s: string, out: ^i64): bool {
     out^ = v;
     return true;
 }
+

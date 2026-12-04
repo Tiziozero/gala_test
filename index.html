@@ -1,4 +1,4 @@
-@(title)
+@(title, body)
 @import "components/ui.html"
 <!DOCTYPE html>
 <html>
@@ -13,9 +13,8 @@ body {
     </style>
   </head>
   <body class="bg-black text-white p-2">
-    <p hx-get="/endpoint" hx-target="#d1" hx-swap="innerHTML">Hello, World!</p>
+    @pink_button(<span hx-get="/endpoint" hx-target="#d1" hx-swap="innerHTML">Hello, World!</span>)
     <div id="d1"></div>
-    @card("Hi", @pink_button("Go"), "/page")
-    @ball_button("Ask the 8-ball")
+    {{{body}}}
   </body>
 </html>
