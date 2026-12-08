@@ -3,6 +3,8 @@
 // Relies on the platform imports (core, net, tls, mem, map, io, json) done before it.
 
 @if(WINDOWS) {
+import "core/strings.gala";
+import "core/fmt.gala";
 import "core/core_windows.gala";
 import "core/net_windows.gala";
 import "core/tls_windows.gala";
@@ -13,8 +15,12 @@ import "core/io_windows.gala";
 import "core/json_windows.gala";
 import "core/threads_windows.gala";
 import "core/string_builder_windows.gala";
+import "core/io.gala";
 } else {
+import "core/io.gala";
 import "core/core.gala";
+import "core/fmt.gala";
+import "core/strings.gala";
 import "core/net.gala";
 import "core/tls.gala";
 import "core/mem.gala";
@@ -324,7 +330,7 @@ fn http_parse_head(head: []byte, r: ^Request, a: Allocator): bool {
     query := rest;
 
     headers := new::<Map::<string, string>>(a);
-    headers^ = map_make::<string, string>(128, hash_str, eq_str, a);
+    headers^ = map_make::<string, string>(128, a);
 
     while true {
         line := http_request_next_line(&request);
@@ -452,8 +458,8 @@ fn http_default_not_found(r: ^Request): Response {
 fn http_server_make(port: u16, ctx: rawptr): HttpServer {
     return HttpServer{
         port = port,
-        routes = map_make::<string, Handler>(64, hash_str, eq_str, heap_allocator()),
-        prefixes = map_make::<string, Handler>(16, hash_str, eq_str, heap_allocator()),
+        routes = map_make::<string, Handler>(64, heap_allocator()),
+        prefixes = map_make::<string, Handler>(16, heap_allocator()),
         not_found = http_default_not_found,
         ctx = ctx,
     };

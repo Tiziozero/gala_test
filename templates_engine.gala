@@ -25,6 +25,9 @@
 } else {
     import "core/string_builder_posix.gala";
     import "core/core.gala";
+    import "core/io.gala";
+    import "core/fmt.gala";
+    import "core/strings.gala";
     import "core/mem.gala";
     import "core/map_posix.gala";
     import "core/io_posix.gala";
@@ -191,7 +194,7 @@ fn load_file(a: Allocator, path: string, out: ^string): bool {
 fn cache_start() {
     if file_cache == 0 {
         m := new::<Map::<string, string>>(heap_allocator());
-        m^ = map_make::<string, string>(64, hash_str, eq_str, heap_allocator());
+        m^ = map_make::<string, string>(64, heap_allocator());
         file_cache = cast(rawptr)m;
     }
     cache_filling = true;
@@ -237,12 +240,12 @@ fn is_ident_char(c: byte): bool {
     return is_ident_start(c) || (c >= ch("0") && c <= ch("9"));
 }
 
-fn is_space(c: byte): bool {
+fn temp_is_space(c: byte): bool {
     return c == ch(" ") || c == ch("\n") || c == ch("\t") || c == ch("\r");
 }
 
 fn skip_ws(cur: ^Cursor) {
-    while cur^.pos < len(cur^.s) && is_space(cur^.s[cur^.pos]) {
+    while cur^.pos < len(cur^.s) && temp_is_space(cur^.s[cur^.pos]) {
         cur^.pos += 1;
     }
 }
@@ -643,7 +646,7 @@ fn parse_html_arg(e: ^Env, cur: ^Cursor, out: ^string): bool {
         // Check whether this is a self-closing element.
         last := tag_end - 1;
 
-        while last >= name_start && is_space(cur^.s[last]) {
+        while last >= name_start && temp_is_space(cur^.s[last]) {
             last -= 1;
         }
 

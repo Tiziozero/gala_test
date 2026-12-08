@@ -21,7 +21,8 @@ import "core/map_posix.gala";
 import "core/io_posix.gala";
 import "core/json_posix.gala";
 import "core/threads_posix.gala";
-import "core/string_builder_posix.gala";
+import "core/strings.gala";
+import "core/fmt.gala";
 }
 BG_COLOR :: "bg-black"
 TEXT_COLOR :: "text-white"
@@ -278,19 +279,3 @@ fn main(): i32 {
     http_server_free(&s);
     return c;
 }
-
-fn parse_i64(s: string, out: ^i64): bool {
-    n := len(s);
-    if n == 0 || n > 18 { return false; }  // empty, or too long to overflow safely
-    v: i64 = 0;
-    i := 0;
-    while i < n {
-        c := cast(i64)s[i];
-        if c < 48 || c > 57 { return false; }  // not '0'..'9'
-        v = v * 10 + (c - 48);
-        i += 1;
-    }
-    out^ = v;
-    return true;
-}
-

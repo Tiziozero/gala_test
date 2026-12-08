@@ -1,10 +1,12 @@
 @if(WINDOWS) {
-    import "core/string_builder_windows.gala";
-    import "core/core_windows.gala";
-    import "core/mem_windows.gala";
-} else {
-    import "core/string_builder_posix.gala";
+    import "core/strings.gala";
     import "core/core.gala";
+    import "core/fmt.gala";
+    import "core/mem.gala";
+} else {
+    import "core/strings.gala";
+    import "core/core.gala";
+    import "core/fmt.gala";
     import "core/mem.gala";
 }
 

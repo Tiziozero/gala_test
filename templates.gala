@@ -37,6 +37,8 @@
 } else {
     import "core/string_builder_posix.gala";
     import "core/core.gala";
+    import "core/strings.gala";
+    import "core/fmt.gala";
     import "core/mem.gala";
     import "core/map_posix.gala";
     import "core/io_posix.gala";
