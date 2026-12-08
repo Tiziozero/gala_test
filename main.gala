@@ -150,14 +150,14 @@ fn handle_quit(r: ^Request): Response {
 }
 
 fn handle_index(r: ^Request): Response {
-    return res_template(r, "index.html", "Worl, Hello!");
+    return res_template(r, "index.html", "World, Hello!");
 }
 
 fn handle_button(r: ^Request): Response {
     st := transmute(^AppState)r^.ctx;
     st^.hits += 1;
     return res_component(r, "components/ui.html", "pink_button",
-    aprint(r^.a, "hits: {}", st^.hits));
+            aprint(r^.a, "hits: {}", st^.hits));
 }
 fn handle_ball(r: ^Request): Response {
     st := transmute(^AppState)r^.ctx;
@@ -249,11 +249,35 @@ fn handle_todo_page(r: ^Request): Response {
     return res_template(r, "todo.html", "Todos");
 }
 
+fn render_contents(a: Allocator): string {
+    builder := sb_make(a)
+    keys     := map_keys(store^, a)
+    values  := map_values(store^, a)
+    for k, i in keys {
+        v := values[i]
+        println(k, v, i)
+        out := ""
+        args := ([2]any{k, v})[:]
+        assert(render_component_any(a, "components/ui.html", "tab", args, &out))
+        sb_append(&builder, out)
+    }
+    return sb_string(&builder)
+}
 
+
+store: ^Map::<string, string> = 0;
 fn main(): i32 {
+    a := heap_allocator()
+    store = new::<Map::<string, string>>(a);
+    store^ = map_make::<string, string>(128, a);
+
+    map_put(store, "a", "this is a")
+    map_put(store, "b", "this is b")
+    map_put(store, "c", "this is c")
+    println(render_contents(a))
     // template_cache_enable("components/ui.html");
     state := AppState{ hits = 0 };
-    s := http_server_make(8000, cast(rawptr)(&state));
+    s := http_server_make(8080, cast(rawptr)(&state));
 
     http_get(&s, "/", handle_html);
     http_get(&s, "/i", handle_image);
@@ -277,5 +301,6 @@ fn main(): i32 {
     // c := serve_https(&s, "tls/cert.pem", "tls/key.pem");
 
     http_server_free(&s);
+    map_free(store)
     return c;
 }
