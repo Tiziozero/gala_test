@@ -127,7 +127,7 @@ fn span(a: Allocator, contents:..Comp): Comp {
     return el(a, "span", make_slice::<Attr>(0, a), contents);
 }
 fn button(a: Allocator, contents:..Comp,
-          onclick: Comp = {"", "", ([0]Attr{})[:], ([0]Comp{})[:]}): Comp {
+          onclick: Comp = {"", "", ([1]Attr{})[:], ([1]Comp{})[:]}): Comp {
 
     attrs := make_slice::<Attr>(0, a);
 

@@ -75,178 +75,15 @@ todo_len:=[64]i64{};       // MAX_TODOS
 todo_done:=[64]bool{};     // MAX_TODOS
 todo_count: i64 = 0;
 
-fn handle_home(r: ^Request): Response {
-    a := r^.a;
-    body_container := with_attr(a,
-        div(a, with_attr(a, h1(a, text(a, "Hello")), class(a, "text-4xl")),
-            para(a, text(a, "Josh")),
-            pink_button(a, "Hello, World!", action(a, "console.log('hello')")),
-        ), class(a, "bg-black", "m-0", "p-2"));
-
-    head := tag_head(a, tag_title(a, "hello from gala!"),
-        tag_script(a, "https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"))
-
-    body := with_attr(a, tag_body(a, body_container),
-                        class(a, "bg-black", "text-white"),
-                        style(a, "font-family",
-                                "\"Cascadia Code\", monospace",))
-    page := html_page(a, head, body);
-    b := sb_make(a);
-    render(&b, page);
-    return res_html(sb_string(&b));
-}
-
-fn handle_image(r: ^Request): Response {
-    return res_file(r, "./apple.png");
-}
-
-// Renders the pink_button component to a string, then hands that string to
-// the page. Values passed in as `any` are escaped by {{x}}, so index.html
-// should use {{{v}}} (or whatever name its @(...) line gives it) for this one.
-fn handle_html(r: ^Request): Response {
-    v := "";
-    if !render_component_file(r^.a, "components/ui.html", "pink_button", &v, "Hello, World!") {
-        return res_text("component not found", 404);
-    }
-    return res_template(r, "./index.html", "Home!", v);
-}
-fn handle_endpoint(r: ^Request): Response {
-    return res_file(r, "./comp_1.html");
-}
-
-fn handle_hits(r: ^Request): Response {
-    st := transmute(^AppState)r^.ctx;
-    st^.hits += 1;
-    return res_text(aprint(r^.a, "hits: {}", st^.hits));
-}
-
-// POST /echo with {"value": 123}; also reads ?name=... if present.
-fn handle_echo(r: ^Request): Response {
-    name := "";
-    if req_query(r, "name", &name) {
-        println("name:", name);
-    }
-
-    json := JsonValue{0, "", 0, 0};
-    if !req_json(r, &json) {
-        return res_text("Invalid JSON", 400);
-    }
-    if !map_get_m(json.obj^, "value", &json) {
-        return res_text("Missing value", 400);
-    }
-    println("Value:", json.num);
-    return res_text("ok");
-}
-
 fn handle_static(r: ^Request): Response {
     return res_static(r, "./static", "/static/");
 }
 
-// Debug only: remove before exposing the server publicly.
-fn handle_quit(r: ^Request): Response {
-    running = false;
-    println("shutting down.");
-    return res_text("Shutting down");
-}
-
-fn handle_index(r: ^Request): Response {
-    return res_template(r, "index.html", "World, Hello!");
-}
-
-fn handle_button(r: ^Request): Response {
-    st := transmute(^AppState)r^.ctx;
-    st^.hits += 1;
-    return res_component(r, "components/ui.html", "pink_button",
-            aprint(r^.a, "hits: {}", st^.hits));
-}
-fn handle_ball(r: ^Request): Response {
-    st := transmute(^AppState)r^.ctx;
-    st^.hits += 1;
-
-    n := st^.hits % 5;
-    answer := "Yes";
-    if n == 1 { answer = "Ask again later"; }
-    if n == 2 { answer = "Definitely not"; }
-    if n == 3 { answer = "Signs point to yes"; }
-    if n == 4 { answer = "Cannot predict now"; }
-
-    return res_component(r, "components/ui.html", "ball_button", answer);
-}
-
-
-// ---------------------------------------------------------------- todos
-
-// A view into the global buffer. No copy, no allocation.
-fn todo_text(i: i64): string {
-    base := i * TEXT_CAP;
-    return transmute(string)(todo_buf[base:base + todo_len[i]]);
-}
-
-fn render_todos(r: ^Request): Response {
-    a := r^.a;                  // request arena: only for building the response
-    b := sb_make(a);
-    i: i64 = 0;
-    while i < todo_count {
-        _style := "";
-        if todo_done[i] { _style = "line-through opacity-50"; }
-        row := af(a, "<div class=\"flex gap-2 items-center py-1\"><span hx-get=\"/todo/toggle?id={}\" hx-target=\"#todos\" class=\"cursor-pointer {}\">{}</span><span hx-get=\"/todo/del?id={}\" hx-target=\"#todos\" class=\"cursor-pointer text-pink-300\">x</span></div>",
-            i, _style, todo_text(i), i);
-        sb_append(&b, row);   // name is a guess: use your builder's append function
-        i += 1;
-    }
-    return res_html(sb_string(&b));
-}
-
-fn handle_todo_add(r: ^Request): Response {
-    _text := "";
-    if req_query(r, "text", &_text) && len(_text) > 0 && len(_text) <= TEXT_CAP && todo_count < MAX_TODOS {
-        base := todo_count * TEXT_CAP;
-        n := len(_text);
-        i: i64 = 0;
-        while i < n {
-            todo_buf[base + i] = _text[i];   // copy bytes out of the request buffer
-            i += 1;
-        }
-        todo_len[todo_count] = n;
-        todo_done[todo_count] = false;
-        todo_count += 1;
-    }
-    return render_todos(r);
-}
-
-fn handle_todo_toggle(r: ^Request): Response {
-    s := "";
-    id: i64 = 0;
-    if req_query(r, "id", &s) && parse_i64(s, &id) && id >= 0 && id < todo_count {
-        todo_done[id] = !todo_done[id];
-    }
-    return render_todos(r);
-}
-
-fn handle_todo_del(r: ^Request): Response {
-    s := "";
-    id: i64 = 0;
-    if req_query(r, "id", &s) && parse_i64(s, &id) && id >= 0 && id < todo_count {
-        j := id;
-        while j < todo_count - 1 {
-            // shift slot j+1 down into slot j
-            n := todo_len[j + 1];
-            k: i64 = 0;
-            while k < n {
-                todo_buf[j * TEXT_CAP + k] = todo_buf[(j + 1) * TEXT_CAP + k];
-                k += 1;
-            }
-            todo_len[j] = n;
-            todo_done[j] = todo_done[j + 1];
-            j += 1;
-        }
-        todo_count -= 1;
-    }
-    return render_todos(r);
-}
-
-fn handle_todo_page(r: ^Request): Response {
-    return res_template(r, "todo.html", "Todos");
+fn handle_html(r: ^Request): Response {
+    stats := render_contents(r^.a)
+    args := ([1]any{stats})[:]
+    assert(render_component_any(r^.a, "components/ui.html", "tab_container", args, &stats))
+    return res_template(r, "./index.html", "Home!", stats);
 }
 
 fn render_contents(a: Allocator): string {
@@ -280,20 +117,6 @@ fn main(): i32 {
     s := http_server_make(8080, cast(rawptr)(&state));
 
     http_get(&s, "/", handle_html);
-    http_get(&s, "/i", handle_image);
-    http_get(&s, "/page", handle_html);
-    http_get(&s, "/index", handle_index);
-    http_get(&s, "/endpoint", handle_endpoint);
-    http_get(&s, "/button", handle_button);
-    http_get(&s, "/hits", handle_hits);
-    http_post(&s, "/echo", handle_echo);
-    http_get(&s, "/quit", handle_quit);
-    http_get(&s, "/ball", handle_ball);
-    http_get(&s, "/todo", handle_todo_page);
-    http_get(&s, "/todo/list", render_todos);
-    http_get(&s, "/todo/add", handle_todo_add);
-    http_get(&s, "/todo/toggle", handle_todo_toggle);
-    http_get(&s, "/todo/del", handle_todo_del);
     http_route_prefix(&s, "GET", "/static/", handle_static);
 
     // Pick one:

@@ -342,7 +342,7 @@ fn http_parse_head(head: []byte, r: ^Request, a: Allocator): bool {
     }
 
     r^ = Request{ method = method, path = path, query = query, headers = headers,
-                  body = ([0]byte{})[:], a = a, ctx = 0, user = 0, };
+                  body = ([1]byte{})[:], a = a, ctx = 0, user = 0, };
     return true;
 }
 
@@ -528,7 +528,7 @@ fn handle_connection(c: ^ConnData) {
     allocator := arena_allocator(&arena);
 
     req := Request{ method = "", path = "", query = "", headers = 0,
-                    body = ([0]byte{})[:], a = allocator, ctx = 0, user = 0, };
+                    body = ([1]byte{})[:], a = allocator, ctx = 0, user = 0, };
 
     status := http_read_request(c, allocator, &req);
     if status != 0 {
